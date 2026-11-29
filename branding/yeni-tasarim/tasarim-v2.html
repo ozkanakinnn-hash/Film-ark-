@@ -1,0 +1,192 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><style>
+:root{--bg:#0B0B0F;--s1:#141319;--s2:#1C1B22;--line:rgba(255,255,255,.07);--gold:#E9B949;--crim:#D63447;--teal:#2EC4B6;--t1:#F6F2EA;--t2:#ABA49A;--t3:#6F6A63}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#060608;font-family:Inter,sans-serif;color:var(--t1);-webkit-font-smoothing:antialiased}
+.stage{width:520px;height:1000px;display:grid;place-items:center;
+ background:radial-gradient(60% 45% at 50% 40%,rgba(233,185,73,.10),transparent 70%),#060608}
+.phone{width:390px;height:844px;border-radius:48px;background:var(--bg);position:relative;overflow:hidden;
+ box-shadow:0 0 0 9px #141318,0 0 0 10px #2b2930,0 50px 100px rgba(0,0,0,.7)}
+.status{height:48px;display:flex;justify-content:space-between;align-items:center;padding:4px 30px 0;font-size:15px;font-weight:600;position:relative;z-index:3}
+.bat{width:25px;height:12px;border:1.5px solid rgba(246,242,234,.8);border-radius:4px;position:relative}
+.bat::after{content:"";position:absolute;inset:1.5px 5px 1.5px 1.5px;background:var(--t1);border-radius:1.5px}
+.pad{padding:0 20px;position:relative;z-index:2}
+.disp{font-family:'Inter Display'}
+.lbl{font-size:12px;font-weight:600;letter-spacing:.2px;color:var(--t3)}
+.ib{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.06);border:1px solid var(--line)}
+.ib svg{width:19px;height:19px;fill:none;stroke:var(--t1);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.glass{background:rgba(11,11,15,.45);backdrop-filter:blur(14px);border-color:rgba(255,255,255,.12)}
+.btn{height:56px;border-radius:18px;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:700;font-size:16px;letter-spacing:-.1px}
+.btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+.gold{background:var(--gold);color:#17120A;box-shadow:0 12px 32px -8px rgba(233,185,73,.55),inset 0 1px 0 rgba(255,255,255,.45)}
+.ghost{background:var(--s1);border:1px solid var(--line);color:var(--t1)}
+.nav{position:absolute;left:0;right:0;bottom:0;height:92px;padding:10px 26px 0;display:flex;justify-content:space-between;
+ background:linear-gradient(180deg,rgba(11,11,15,0),rgba(11,11,15,.92) 30%);z-index:4}
+.nav .it{width:64px;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11px;font-weight:600;color:var(--t3);padding-top:14px}
+.nav .it svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.nav .it.on{color:var(--t1)} .nav .it.on::after{content:"";width:4px;height:4px;border-radius:2px;background:var(--gold);margin-top:-1px}
+.hi{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:134px;height:5px;border-radius:3px;background:var(--t1);z-index:5}
+.chip{height:38px;padding:0 16px;border-radius:19px;display:inline-flex;align-items:center;font-size:13.5px;font-weight:600;color:var(--t2);background:var(--s1);border:1px solid var(--line);white-space:nowrap}
+.chip.on{background:var(--t1);color:#0B0B0F;border-color:var(--t1)}
+.poster{border-radius:14px;overflow:hidden;position:relative;box-shadow:0 10px 24px -10px rgba(0,0,0,.8)}
+.poster svg{display:block;width:100%;height:100%}
+.meta{display:flex;align-items:center;gap:8px;color:var(--t2);font-size:14px}
+.meta i{width:3px;height:3px;border-radius:50%;background:var(--t3)}
+.star{color:var(--gold);font-weight:700}
+</style></head><body>
+
+<!-- ============ 1 HOME ============ -->
+<div class="stage" id="s1"><div class="phone">
+ <div class="status"><span>21:04</span><span class="bat"></span></div>
+ <div class="pad">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px">
+   <div style="display:flex;align-items:center;gap:10px"><span class="logo" data-s="30"></span><span class="disp" style="font-weight:700;font-size:18px;letter-spacing:-.3px">Ne İzlesek?</span></div>
+   <div style="display:flex;gap:10px"><div class="ib"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></div><div class="ib"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div></div>
+  </div>
+  <div class="lbl" style="margin-top:28px">Cuma akşamı</div>
+  <div class="disp" style="font-weight:800;font-size:42px;line-height:1;letter-spacing:-1.6px;margin-top:8px">Bu akşam<br><span style="color:var(--gold)">ne izlesek?</span></div>
+  <div style="display:flex;gap:8px;margin-top:22px"><span class="chip on">Film</span><span class="chip">Dizi</span><span class="chip">Özel listem</span></div>
+
+  <div style="margin-top:18px;height:214px;border-radius:26px;position:relative;overflow:hidden;background:linear-gradient(135deg,#1D1A20,#121116);border:1px solid var(--line)">
+   <div style="position:absolute;right:-138px;top:-28px;width:270px;height:270px" class="wheelmini"></div>
+   <div style="position:absolute;inset:0;background:radial-gradient(70% 90% at 100% 50%,rgba(233,185,73,.12),transparent 70%)"></div>
+   <div style="position:absolute;left:22px;top:22px;width:190px">
+    <div class="lbl" style="color:var(--gold)">Karar çarkı</div>
+    <div class="disp" style="font-weight:700;font-size:23px;line-height:1.12;letter-spacing:-.6px;margin-top:6px">Seçimi çarka bırak</div>
+    <div style="color:var(--t2);font-size:13.5px;margin-top:6px">8 film hazır · Gerilim, Dram</div>
+   </div>
+   <div class="btn gold" style="position:absolute;left:22px;bottom:22px;width:150px;height:50px;border-radius:16px;font-size:15px"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg>Çevir</div>
+  </div>
+
+  <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:28px">
+   <span class="disp" style="font-weight:700;font-size:19px;letter-spacing:-.3px">Yeni çıkanlar</span><span style="color:var(--t2);font-size:13.5px;font-weight:600">Tümü</span>
+  </div>
+  <div style="display:flex;gap:12px;margin-top:14px;margin-right:-20px">
+   <div style="width:104px"><div class="poster" style="height:154px" data-p="train"></div><div style="font-size:13px;font-weight:600;margin-top:8px">Gece Treni</div></div>
+   <div style="width:104px"><div class="poster" style="height:154px" data-p="shore"></div><div style="font-size:13px;font-weight:600;margin-top:8px">Kızıl Sahil</div></div>
+   <div style="width:104px"><div class="poster" style="height:154px" data-p="deep"></div><div style="font-size:13px;font-weight:600;margin-top:8px">Derin Mavi</div></div>
+   <div style="width:104px"><div class="poster" style="height:154px" data-p="dune"></div></div>
+  </div>
+ </div>
+ NAV
+</div></div>
+
+<!-- ============ 2 WHEEL ============ -->
+<div class="stage" id="s2"><div class="phone">
+ <div class="status"><span>21:05</span><span class="bat"></span></div>
+ <div class="pad">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px">
+   <div class="ib"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></div>
+   <span class="disp" style="font-weight:700;font-size:17px">Karar çarkı</span>
+   <div class="ib"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></div>
+  </div>
+  <div style="display:flex;gap:8px;margin-top:22px;margin-right:-20px;overflow:hidden"><span class="chip on">Tümü</span><span class="chip">Gerilim</span><span class="chip">Dram</span><span class="chip">Bilim Kurgu</span><span class="chip">Komedi</span></div>
+  <div class="wheelbig" style="width:350px;height:350px;margin:38px auto 0"></div>
+  <div style="text-align:center;margin-top:34px">
+   <div class="disp" style="font-weight:800;font-size:26px;letter-spacing:-.8px">Hazırsan çevir</div>
+   <div style="color:var(--t2);font-size:14px;margin-top:6px">8 film · Beğenmezsen 1 veto hakkın var</div>
+  </div>
+  <div class="btn gold" style="margin-top:26px"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg>Çarkı çevir</div>
+  <div style="text-align:center;color:var(--t3);font-size:12.5px;margin-top:14px">ya da telefonu salla</div>
+ </div>
+ <div class="hi"></div>
+</div></div>
+
+<!-- ============ 3 RESULT ============ -->
+<div class="stage" id="s3"><div class="phone">
+ <div class="poster" style="position:absolute;left:0;right:0;top:0;height:500px;border-radius:0;box-shadow:none" data-p="shore"></div>
+ <div style="position:absolute;left:0;right:0;top:250px;height:260px;background:linear-gradient(180deg,rgba(11,11,15,0),rgba(11,11,15,.75) 50%,var(--bg) 85%);z-index:1"></div>
+ <div class="status"><span>21:05</span><span class="bat"></span></div>
+ <div class="pad">
+  <div style="display:flex;justify-content:space-between;margin-top:6px">
+   <div class="ib glass"><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></div>
+   <div class="ib glass"><svg viewBox="0 0 24 24"><path d="M12 3v13M7 8l5-5 5 5"/><path d="M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg></div>
+  </div>
+  <div style="margin-top:300px">
+   <span style="display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px;border-radius:14px;background:rgba(233,185,73,.14);color:var(--gold);font-size:12.5px;font-weight:700"><span class="logo" data-s="14"></span>Çarkın seçimi</span>
+   <div class="disp" style="font-weight:800;font-size:38px;letter-spacing:-1.4px;margin-top:12px;line-height:1">Kızıl Sahil</div>
+   <div class="meta" style="margin-top:10px"><span class="star">★ 7.2</span><i></i>2026<i></i>Dram, Gerilim<i></i>1 sa 58 dk</div>
+   <div style="color:var(--t2);font-size:14px;line-height:1.5;margin-top:14px">Kasabaya dönen bir fotoğrafçı, yıllar önce kapanan bir kaybolma dosyasının izini sahildeki eski bir kulübede bulur.</div>
+   <div style="display:flex;align-items:center;gap:8px;margin-top:14px;font-size:13px;color:var(--t2)"><span style="color:var(--t3)">İzle:</span><span style="color:var(--t1);font-weight:600">Netflix</span><i style="width:3px;height:3px;border-radius:2px;background:var(--t3)"></i><span style="color:var(--t1);font-weight:600">Prime Video</span></div>
+   <div class="btn gold" style="margin-top:20px"><svg viewBox="0 0 24 24" style="fill:currentColor;stroke:none"><path d="M8 5v14l11-7z"/></svg>Fragmanı izle</div>
+   <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px">
+    <div class="btn ghost" style="height:50px;font-size:14.5px"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>İzledim</div>
+    <div class="btn ghost" style="height:50px;font-size:14.5px"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Veto · 1</div>
+   </div>
+   <div style="display:flex;justify-content:center;align-items:center;gap:6px;color:var(--t3);font-size:10.5px;margin-top:14px"><b style="font-size:9px;padding:2px 5px;border-radius:4px;background:linear-gradient(90deg,#90cea1,#01b4e4);color:#0d253f">TMDB</b>Veriler TMDB'den alınır</div>
+  </div>
+ </div>
+ <div class="hi"></div>
+</div></div>
+
+<script>
+const LOGO=(s,c1='#E9B949',c2='#D63447')=>`<svg width="${s*.69}" height="${s}" viewBox="0 0 228 330" style="display:block"><g transform="translate(-142,-82)"><path d="M166,196 A90,90 0 1,1 256,286 L256,306" stroke="${c1}" stroke-width="48" stroke-linecap="round" fill="none"/><path d="M296,196 L245,225.44 L245,166.56 Z" fill="${c1}" stroke="${c1}" stroke-width="12" stroke-linejoin="round"/><path d="M226,356 L286,356 L256,404 Z" fill="${c2}" stroke="${c2}" stroke-width="16" stroke-linejoin="round"/></g></svg>`;
+document.querySelectorAll('.logo').forEach(e=>e.innerHTML=LOGO(+e.dataset.s));
+const NAV=`<div class="nav">
+<div class="it on"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Keşfet</div>
+<div class="it"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/><path d="M12 3v6.5M12 14.5V21M3 12h6.5M14.5 12H21"/></svg>Çark</div>
+<div class="it"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>Geçmiş</div>
+<div class="it"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg>Listem</div></div><div class="hi"></div>`;
+document.querySelectorAll('.phone').forEach(p=>p.innerHTML=p.innerHTML.replace('NAV',NAV));
+
+// ---- illustrated posters (original art) ----
+const stars=(n,seed,h)=>{let s='',x=seed;for(let i=0;i<n;i++){x=(x*9301+49297)%233280;const a=x/233280;x=(x*9301+49297)%233280;const b=x/233280;s+=`<circle cx="${a*200}" cy="${b*h}" r="${.4+((a*7)%1)*.9}" fill="#fff" opacity="${.3+b*.6}"/>`;}return s};
+const P={
+shore:`<defs><linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a0d1a"/><stop offset=".45" stop-color="#8f2335"/><stop offset=".62" stop-color="#f08a4b"/><stop offset=".63" stop-color="#3a1420"/><stop offset="1" stop-color="#120a0e"/></linearGradient>
+ <radialGradient id="sg"><stop offset="0" stop-color="#ffd9a0"/><stop offset=".5" stop-color="#ffb066" stop-opacity=".7"/><stop offset="1" stop-color="#ff8a4a" stop-opacity="0"/></radialGradient></defs>
+ <rect width="200" height="300" fill="url(#a)"/><circle cx="118" cy="182" r="70" fill="url(#sg)"/><circle cx="118" cy="182" r="24" fill="#ffe3b0"/>
+ <rect y="188" width="200" height="112" fill="#1d0c13"/>
+ ${[0,1,2,3,4,5,6,7].map(i=>`<rect x="${70+Math.sin(i*1.7)*12-i*2}" y="${192+i*7}" width="${96-i*6}" height="${1.4}" rx=".7" fill="#ffb27a" opacity="${.8-i*.09}"/>`).join('')}
+ <path d="M0 250 C50 236 90 244 130 256 S190 262 200 258 V300 H0Z" fill="#0c0609"/>
+ <g fill="#0c0609"><rect x="42" y="214" width="5" height="22" rx="2"/><circle cx="44.5" cy="210" r="4"/><path d="M42 218 l-5 9 M47 218 l4 8" stroke="#0c0609" stroke-width="2"/></g>
+ <path d="M150 238 l14 -16 l14 16 z M153 238 h22 v14 h-22z" fill="#0c0609"/><rect x="161" y="242" width="5" height="6" fill="#ffb066"/>`,
+deep:`<defs><linearGradient id="d" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3aa6b0"/><stop offset=".35" stop-color="#0f4e66"/><stop offset="1" stop-color="#030e18"/></linearGradient>
+ <linearGradient id="r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bff4ee" stop-opacity=".45"/><stop offset="1" stop-color="#bff4ee" stop-opacity="0"/></linearGradient></defs>
+ <rect width="200" height="300" fill="url(#d)"/>
+ ${[[40,18],[90,26],[140,16],[170,22]].map(([x,w])=>`<path d="M${x} 0 L${x+w} 0 L${x+w*3} 300 L${x-w} 300Z" fill="url(#r)" opacity=".5"/>`).join('')}
+ <g transform="translate(96 160) rotate(-25)" fill="#02080e"><ellipse cx="0" cy="0" rx="7" ry="20"/><circle cx="0" cy="-24" r="6"/><path d="M-4 18 l-10 24 l5 2 l9 -20z M4 18 l8 25 l5 -2 l-8 -24z"/><rect x="-11" y="-14" width="6" height="16" rx="3"/></g>
+ ${[0,1,2,3,4,5].map(i=>`<circle cx="${100+Math.sin(i)*6}" cy="${120-i*14}" r="${1.2+i*.4}" fill="none" stroke="#cdf7f0" stroke-opacity=".6"/>`).join('')}
+ <path d="M0 270 Q30 250 60 268 T120 262 T200 270 V300H0Z" fill="#010508"/>`,
+train:`<defs><linearGradient id="n" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070b1c"/><stop offset=".7" stop-color="#1b2550"/><stop offset="1" stop-color="#2d2a55"/></linearGradient></defs>
+ <rect width="200" height="300" fill="url(#n)"/>${stars(70,7,200)}
+ <circle cx="146" cy="70" r="22" fill="#f4ecd2"/><circle cx="155" cy="64" r="20" fill="#0a0f24" opacity=".0"/>
+ <circle cx="146" cy="70" r="40" fill="#f4ecd2" opacity=".07"/>
+ <path d="M0 230 L200 230 L200 300 L0 300Z" fill="#05060e"/>
+ ${[0,1,2,3,4,5].map(i=>`<path d="M${i*40} 300 L${i*40} 236 Q${i*40+20} 252 ${i*40+40} 236 L${i*40+40} 300" fill="none" stroke="#090b18" stroke-width="5"/>`).join('')}
+ <rect x="0" y="226" width="200" height="6" fill="#090b18"/>
+ <g><rect x="18" y="196" width="150" height="28" rx="4" fill="#0b0d1a"/><path d="M168 196 h12 q10 0 14 14 l0 14 h-26z" fill="#0b0d1a"/>
+ ${[0,1,2,3,4,5,6,7].map(i=>`<rect x="${26+i*17}" y="203" width="11" height="9" rx="1.5" fill="#ffcc6b" opacity="${i%3==1?.55:.95}"/>`).join('')}
+ <circle cx="190" cy="214" r="2.5" fill="#fff3c4"/></g>
+ <path d="M18 196 q-20 -30 -10 -60 q8 -20 -6 -40" stroke="#c9c6e0" stroke-opacity=".12" stroke-width="14" fill="none" stroke-linecap="round"/>`,
+dune:`<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6d38a"/><stop offset=".5" stop-color="#e09a45"/><stop offset="1" stop-color="#7a3d17"/></linearGradient></defs>
+ <rect width="200" height="300" fill="url(#g)"/><circle cx="70" cy="120" r="34" fill="#fff1cf" opacity=".9"/>
+ <path d="M0 200 Q60 160 120 196 T200 186 V300H0Z" fill="#b3602a"/><path d="M0 240 Q80 205 140 238 T200 232 V300H0Z" fill="#7e3d18"/><path d="M0 270 Q100 250 200 272 V300H0Z" fill="#4a210c"/>
+ <g fill="#3a1909" transform="translate(128 182)"><rect x="-1" y="-14" width="3" height="10"/><circle cx=".5" cy="-17" r="3"/><path d="M-9 -4 h20 l-3 7 h-14z"/><rect x="-8" y="3" width="2" height="8"/><rect x="7" y="3" width="2" height="8"/></g>`
+};
+document.querySelectorAll('[data-p]').forEach(e=>e.innerHTML=`<svg viewBox="0 0 200 300" preserveAspectRatio="xMidYMid slice">${P[e.dataset.p]}</svg>`);
+
+// ---- wheel ----
+function wheel(size,labels,hl){
+ const c=175,R=168,n=8;const films=['Kızıl Sahil','Derin Mavi','Gece Treni','Altın Saat','Sessiz Ev','Kâğıt Ay','Son Tango','Mor Yıldız'];
+ let s=`<svg width="${size}" height="${size}" viewBox="0 0 350 350"><defs>
+ <radialGradient id="hlg" cx="50%" cy="50%" r="50%"><stop offset=".3" stop-color="#E9B949" stop-opacity=".0"/><stop offset="1" stop-color="#E9B949" stop-opacity=".95"/></radialGradient>
+ <radialGradient id="vig"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></radialGradient>
+ <filter id="b"><feGaussianBlur stdDeviation="10"/></filter></defs>
+ <circle cx="${c}" cy="${c}" r="${R}" fill="none" stroke="#E9B949" stroke-opacity=".25" stroke-width="16" filter="url(#b)"/>`;
+ for(let i=0;i<n;i++){const a0=(-90-22.5+i*45)*Math.PI/180,a1=a0+Math.PI/4;
+  const p=(r,a)=>`${c+r*Math.cos(a)},${c+r*Math.sin(a)}`;
+  const on=i===hl;
+  s+=`<path d="M${c},${c} L${p(R,a0)} A${R},${R} 0 0,1 ${p(R,a1)} Z" fill="${on?'#E9B949':(i%2?'#18171D':'#211F27')}"/>`;
+  if(labels){const deg=(a0+a1)/2*180/Math.PI,nd=((deg%360)+360)%360,fl=nd>90&&nd<270;
+   s+=`<g transform="translate(${c},${c}) rotate(${fl?deg+180:deg})"><text x="${fl?-(R-24):(R-24)}" y="5" text-anchor="${fl?'start':'end'}" font-family="Inter" font-weight="${on?800:600}" font-size="14" fill="${on?'#17120A':'#D9D3C8'}">${films[i]}</text></g>`;}
+  s+=`<line x1="${c}" y1="${c}" x2="${c+R*Math.cos(a0)}" y2="${c+R*Math.sin(a0)}" stroke="#0B0B0F" stroke-width="2"/>`;
+ }
+ s+=`<circle cx="${c}" cy="${c}" r="${R}" fill="url(#vig)"/><circle cx="${c}" cy="${c}" r="${R}" fill="none" stroke="#E9B949" stroke-width="2.5"/>`;
+ for(let i=0;i<32;i++){const a=i*11.25*Math.PI/180;s+=`<circle cx="${c+(R-7)*Math.cos(a)}" cy="${c+(R-7)*Math.sin(a)}" r="1.6" fill="#E9B949" opacity="${i%2?.35:.8}"/>`;}
+ s+=`<circle cx="${c}" cy="${c}" r="46" fill="#0E0D12" stroke="rgba(233,185,73,.55)" stroke-width="1.5"/><circle cx="${c}" cy="${c}" r="58" fill="none" stroke="#0B0B0F" stroke-opacity=".6" stroke-width="10"/>`;
+ s+=`<g transform="translate(${c-19},${c-27})">${LOGO(54).replace('<svg','<svg x="0" y="0"')}</g>`;
+ s+=`<path d="M${c-14},-4 L${c+14},-4 L${c},22 Z" fill="#D63447" stroke="#D63447" stroke-width="6" stroke-linejoin="round"/>`;
+ return s+'</svg>';
+}
+document.querySelector('.wheelbig').innerHTML=wheel(350,true,0);
+document.querySelector('.wheelmini').innerHTML=wheel(270,false,-1);
+</script></body></html>
