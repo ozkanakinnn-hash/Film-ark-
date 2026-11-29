@@ -112,12 +112,13 @@ object WheelThemeManager {
         val needleCrimson = listOf(lerp(brandCrimson, Color.White, 0.22f), brandCrimson, lerp(brandCrimson, Color.Black, 0.25f))
 
         return if (palette.isDark) {
-            // Koyu Tema ("Noir Sinema"): logo gibi noir zemin üstünde altın ve kızıl dilimler
+            // Koyu Tema ("Noir Sinema 2.0"): iki noir ton dönüşümlü; altın yalnızca kazanan dilimde
+            // parlar (WheelCanvas), böylece sonuç tek bakışta okunur.
             val slices = listOf(
-                Color(0xFF1D1A23),                                  // Noir
-                brandGold,                                          // Logo altını
-                Color(0xFF2E2734),                                  // Patlıcan noir
-                lerp(brandCrimson, Color.Black, 0.35f)              // Koyu kadife kızıl
+                Color(0xFF221F28),                                  // Noir açık
+                Color(0xFF17161C),                                  // Noir koyu
+                Color(0xFF25222B),                                  // Noir açık (hafif sıcak)
+                Color(0xFF19181E)                                   // Noir koyu (hafif soğuk)
             )
 
             WheelVisualTheme(
@@ -125,10 +126,10 @@ object WheelThemeManager {
                 themeLabel = "Noir Sinema Çarkı",
                 isDark = true,
                 sliceColors = slices,
-                dividerColor = brandGold.copy(alpha = 0.35f),
+                dividerColor = Color(0xFF0B0B0F),
                 outerRimColor = brandGold,
                 outerRimAccentColor = primaryDark,
-                marqueeLitBulbColor = Color(0xFFFFF8E7),
+                marqueeLitBulbColor = Color(0xFFFFF1CC),
                 marqueeDimBulbColor = primaryDark,
                 innerVignetteColor = Color(0x80000000),
                 hubGradientColors = noirHubGradient,
@@ -145,12 +146,12 @@ object WheelThemeManager {
                 lightSliceTextColor = Color(0xFFFFFBF2)
             )
         } else {
-            // Açık Tema ("Matine Fildişi"): fildişi ve kum zeminde kehribar altın ve kızıl dilimler
+            // Açık Tema ("Matine Fildişi"): fildişi ve kum tonları dönüşümlü; vurgu kazanan dilimde
             val slices = listOf(
-                Color(0xFFFFF9EE),                                  // Fildişi
-                brandGold,                                          // Kehribar altın
-                Color(0xFFEFE3CF),                                  // Kum
-                brandCrimson                                        // Kızıl
+                Color(0xFFFFFAF1),                                  // Fildişi
+                Color(0xFFF0E6D5),                                  // Kum
+                Color(0xFFFBF4E8),                                  // Krem
+                Color(0xFFEDE1CD)                                   // Koyu kum
             )
 
             WheelVisualTheme(

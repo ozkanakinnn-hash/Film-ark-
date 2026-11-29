@@ -133,10 +133,12 @@ fun WheelCanvas(
         ),
         label = "projector_beam_rotation"
     )
+    val context = androidx.compose.ui.platform.LocalContext.current
     val textPaint = remember {
         Paint().apply {
             textAlign = Paint.Align.RIGHT
-            typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
+            typeface = runCatching { androidx.core.content.res.ResourcesCompat.getFont(context, R.font.inter_semibold) }
+                .getOrNull() ?: Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
             isAntiAlias = true
         }
     }
@@ -286,11 +288,13 @@ fun WheelCanvas(
                     val winStartAngle = winningIndex * sweepAngle - 90f
                     val winBaseColor = animatedSliceColors[winningIndex]
                     val winRadius = outerRadius + (4.dp.toPx() * revealProgress.coerceAtMost(1f))
-                    val brightWinColor = lerp(winBaseColor, rimGold, 0.24f + pulsePhase * 0.14f)
+                    // Noir 2.0: kazanan dilim tamamen logo altınına dolar (tek vurgu rengi)
+                    val goldFill = lerp(winBaseColor, rimGold, revealProgress.coerceIn(0f, 1f))
+                    val goldLight = lerp(goldFill, Color.White, 0.10f + pulsePhase * 0.06f)
 
                     drawArc(
                         brush = Brush.radialGradient(
-                            colors = listOf(brightWinColor, winBaseColor),
+                            colors = listOf(goldLight, goldFill),
                             center = center,
                             radius = winRadius
                         ),
@@ -304,13 +308,13 @@ fun WheelCanvas(
 
                     // Luminous golden-white winner slice wedge outline
                     drawArc(
-                        color = Color.White.copy(alpha = 0.85f),
+                        color = Color.White.copy(alpha = 0.45f),
                         startAngle = winStartAngle,
                         sweepAngle = sweepAngle,
                         useCenter = true,
                         topLeft = Offset(center.x - winRadius, center.y - winRadius),
                         size = Size(winRadius * 2f, winRadius * 2f),
-                        style = Stroke(width = 3.2.dp.toPx())
+                        style = Stroke(width = 1.5.dp.toPx())
                     )
 
                     // Celebratory rim sparkles hugging the winning slice
@@ -337,7 +341,7 @@ fun WheelCanvas(
                     val midAngle = (i * sweepAngle + sweepAngle / 2f) - 90f
                     val movieTitle = if (i < movies.size) movies[i].title else "Film #${i + 1}"
                     val truncated = if (movieTitle.length > 16) movieTitle.take(14) + ".." else movieTitle
-                    val sliceColor = animatedSliceColors[i]
+                    val sliceColor = if (isWinnerSlice) rimGold else animatedSliceColors[i]
                     val contrastText = wheelTheme.sliceTextColorFor(sliceColor)
 
                     textPaint.textSize = if (isWinnerSlice) computedTextSize * 1.07f else computedTextSize
@@ -353,10 +357,15 @@ fun WheelCanvas(
                         wheelTheme.sliceTextShadowArgbFor(sliceColor)
                     )
 
-                    rotate(degrees = midAngle, pivot = center) {
+                    // Sol yarıdaki yazılar ters durmasın: dilim açısı (dönüşle birlikte) 90°–270° arasındaysa
+                    // yazıyı 180° çevirip merkeze doğru hizala.
+                    val screenAngle = (((midAngle + currentRotation) % 360f) + 360f) % 360f
+                    val flip = screenAngle > 90f && screenAngle < 270f
+                    rotate(degrees = if (flip) midAngle + 180f else midAngle, pivot = center) {
+                        textPaint.textAlign = if (flip) Paint.Align.LEFT else Paint.Align.RIGHT
                         drawContext.canvas.nativeCanvas.drawText(
                             truncated,
-                            center.x + outerRadius - textMargin,
+                            if (flip) center.x - outerRadius + textMargin else center.x + outerRadius - textMargin,
                             center.y + (computedTextSize / 3f),
                             textPaint
                         )

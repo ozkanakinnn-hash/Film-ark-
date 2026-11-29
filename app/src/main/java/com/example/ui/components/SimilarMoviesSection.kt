@@ -71,7 +71,7 @@ fun SimilarMoviesSection(
             .fillMaxWidth()
             .border(
                 width = 1.2.dp,
-                brush = Brush.verticalGradient(listOf(ElectricCyan, NeonPurple)),
+                brush = Brush.verticalGradient(listOf(CinemaBorder, CinemaBorder)),
                 shape = RoundedCornerShape(22.dp)
             )
             .testTag("similar_movies_module"),
@@ -116,7 +116,7 @@ fun SimilarMoviesSection(
                 Surface(
                     color = Color(0x3306B6D4),
                     shape = RoundedCornerShape(8.dp),
-                    border = BorderStroke(1.dp, ElectricCyan)
+                    border = BorderStroke(1.dp, CinemaBorder)
                 ) {
                     Text(
                         text = "${recommendations.size} Alternatif",

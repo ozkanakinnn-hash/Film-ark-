@@ -1,5 +1,9 @@
 package com.example
 
+import androidx.compose.material.icons.outlined.Home
+import androidx.compose.material.icons.outlined.Album
+import androidx.compose.material.icons.outlined.History
+import androidx.compose.material.icons.outlined.BookmarkBorder
 import android.content.Intent
 import android.os.Bundle
 import android.widget.Toast
@@ -207,7 +211,41 @@ fun DecisionApp(
         modifier = Modifier.fillMaxSize(),
         containerColor = Color.Transparent,
         contentWindowInsets = WindowInsets.safeDrawing,
-        snackbarHost = { SnackbarHost(snackbarHostState) }
+        snackbarHost = { SnackbarHost(snackbarHostState) },
+        bottomBar = {
+            // Noir 2.0 alt menüsü yalnızca ana sekmelerde; çark akışı (filtre → çark → sonuç) tam ekran kalır.
+            val tabScreens = setOf(Screen.HOME, Screen.HISTORY, Screen.CUSTOM_LISTS)
+            if (currentScreen in tabScreens) {
+                com.example.ui.components.NoirBottomBar(
+                    items = listOf(
+                        com.example.ui.components.NoirNavItem(
+                            key = "home", label = "Keşfet",
+                            icon = androidx.compose.material.icons.Icons.Outlined.Home,
+                            selected = currentScreen == Screen.HOME,
+                            onClick = { viewModel.navigateTo(Screen.HOME) }
+                        ),
+                        com.example.ui.components.NoirNavItem(
+                            key = "wheel", label = "Çark",
+                            icon = androidx.compose.material.icons.Icons.Outlined.Album,
+                            selected = false,
+                            onClick = { viewModel.startSoloFlow() }
+                        ),
+                        com.example.ui.components.NoirNavItem(
+                            key = "history", label = "Geçmiş",
+                            icon = androidx.compose.material.icons.Icons.Outlined.History,
+                            selected = currentScreen == Screen.HISTORY,
+                            onClick = { viewModel.navigateTo(Screen.HISTORY) }
+                        ),
+                        com.example.ui.components.NoirNavItem(
+                            key = "lists", label = "Listem",
+                            icon = androidx.compose.material.icons.Icons.Outlined.BookmarkBorder,
+                            selected = currentScreen == Screen.CUSTOM_LISTS,
+                            onClick = { viewModel.openCustomLists() }
+                        )
+                    )
+                )
+            }
+        }
     ) { innerPadding ->
         AnimatedContent(
             targetState = currentScreen,
@@ -228,6 +266,8 @@ fun DecisionApp(
                         isDarkTheme = isDarkTheme,
                         dailyNewReleases = dailyNewReleases,
                         dailyFeedDateLabel = dailyFeedDateLabel,
+                        contentKindFilter = contentKindFilter,
+                        onContentKindChange = { viewModel.setContentKindFilter(it) },
                         onRefreshNewReleases = { viewModel.refreshDailyMovieFeed(forceRefresh = true) },
                         onNewReleaseMovieClick = { movie -> viewModel.openMovieInWheelFromShowcase(movie) },
                         watchLaterIds = watchLaterIds,

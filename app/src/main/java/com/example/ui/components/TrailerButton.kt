@@ -22,6 +22,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -49,24 +52,18 @@ object TrailerLauncher {
 fun TrailerButton(
     movie: Movie,
     modifier: Modifier = Modifier,
-    accent: Color = Color(0xFFD63447)
+    @Suppress("UNUSED_PARAMETER") accent: Color = Color(0xFFD63447)
 ) {
     val key = movie.trailerKey ?: return
     val context = LocalContext.current
-    OutlinedButton(
+    // Noir 2.0: fragman sonuç ekranının birincil eylemi — altın dolgu. Video yine dışarıda (YouTube) açılır.
+    NoirPrimaryButton(
+        text = "Fragmanı izle",
+        icon = Icons.Default.PlayArrow,
         onClick = { TrailerLauncher.open(context, key) },
-        shape = RoundedCornerShape(14.dp),
-        border = BorderStroke(1.2.dp, accent),
         modifier = modifier
             .fillMaxWidth()
-            .height(52.dp)
+            .semantics { contentDescription = "Fragmanı izle, YouTube'da açılır" }
             .testTag("trailer_button")
-    ) {
-        Icon(Icons.Default.PlayCircle, contentDescription = null, tint = accent, modifier = Modifier.size(22.dp))
-        Spacer(modifier = Modifier.width(8.dp))
-        Column(horizontalAlignment = Alignment.Start) {
-            Text(text = "Resmi Fragmanı İzle", color = TextPrimary, fontWeight = FontWeight.Bold, fontSize = 14.sp)
-            Text(text = "YouTube'da açılır", color = TextSecondary, fontSize = 10.sp)
-        }
-    }
+    )
 }

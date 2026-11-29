@@ -43,6 +43,7 @@ First-time setup on a fresh machine (e.g. a cloud session):
 - Entry: `MainActivity.kt` (repos init, `LocalReduceMotion`, `AnimatedContent` routing; every `Screen` needs a `depth`). State: `ui/viewmodel/DecisionViewModel.kt`.
 - Data: `data/local/AppDatabase.kt` (Room v5, migrations 1→5), `data/repository/*` (DB writes on `Dispatchers.IO.limitedParallelism(1)` — keep it), `data/backup/BackupManager.kt` (restore MERGES, never deletes).
 - UI: `ui/screens/*`, `ui/components/*`, `ui/theme/*`. Screen roots are transparent (`CinematicBackdrop` behind them). New decorative animations must check `LocalReduceMotion.current`; `GenreRevealOverlay` uses one finite `Animatable`, no infinite transitions.
+- Design: "Noir Sinema 2.0" — reuse `ui/components/NoirComponents.kt` (one gold primary action per screen, Inter fonts in `res/font`). Pre-redesign code lives on branch `kurtarma/tasarim-oncesi` (`docs/KURTARMA.md`); if the user says "kurtarma kaydına dön", follow that doc.
 - Catalog: `GeneratedMovies.kt` / `GeneratedSeries.kt` / `catalog/catalog.json` are GENERATED (tools/tmdb_*_build.py) — never edit by hand.
 - Hard rules: no fabricated "trending" data; platforms shown by name only (no brand colors/logos, "HBO Max" not BluTV); trailers via `ACTION_VIEW` only (no embedded player); TMDB attribution card/logo must stay; manifest permissions INTERNET / ACCESS_NETWORK_STATE / VIBRATE; HTTPS only; widget provider handles only `APPWIDGET_UPDATE`.
 - Throwaway Robolectric smoke/visual tests must be deleted afterwards.

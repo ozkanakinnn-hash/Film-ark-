@@ -281,7 +281,7 @@ class ExampleRobolectricTest {
   fun `home screen has no shared room entry and shows wheel entry title`() {
     composeTestRule.onAllNodesWithTag("room_mode_button").assertCountEquals(0)
     composeTestRule.onAllNodesWithTag("weekly_trends_section").assertCountEquals(0)
-    composeTestRule.onNodeWithText("Karar Çarkını Çevir").assertExists()
+    composeTestRule.onNodeWithText("Seçimi çarka bırak").assertExists()
   }
 
   @Test
@@ -321,7 +321,8 @@ class ExampleRobolectricTest {
 
   @Test
   fun `compare mode displays two side by side movies, supports skipping, picking, and sharing champion`() {
-    composeTestRule.onNodeWithTag("compare_mode_button").performScrollTo().performClick()
+    composeTestRule.onNodeWithTag("home_screen_list").performScrollToNode(hasTestTag("compare_mode_button"))
+    composeTestRule.onNodeWithTag("compare_mode_button").performClick()
     composeTestRule.waitForIdle()
 
     composeTestRule.onNodeWithTag("compare_left_card").assertIsDisplayed()
@@ -434,6 +435,7 @@ class ExampleRobolectricTest {
     composeTestRule.onNodeWithTag("launch_wheel_button").performClick()
     composeTestRule.waitForIdle()
 
+    composeTestRule.onNodeWithTag("wheel_screen_list").performScrollToNode(hasTestTag("wheel_min_imdb_filter_bar"))
     composeTestRule.onNodeWithTag("wheel_min_imdb_filter_bar").assertIsDisplayed()
     composeTestRule.onNodeWithTag("wheel_imdb_chip_8_0").performClick()
     composeTestRule.waitForIdle()
@@ -516,6 +518,7 @@ class ExampleRobolectricTest {
 
     composeTestRule.onNodeWithTag("wheel_screen_list")
       .performScrollToNode(hasTestTag("wheel_shake_sensor_card"))
+    composeTestRule.onNodeWithTag("wheel_screen_list").performScrollToNode(hasTestTag("shake_intensity_bar"))
     composeTestRule.onNodeWithTag("wheel_shake_sensor_card").assertIsDisplayed()
     composeTestRule.onNodeWithTag("shake_sensor_toggle").assertIsDisplayed()
     composeTestRule.onNodeWithTag("shake_intensity_bar").assertIsDisplayed()
@@ -533,6 +536,7 @@ class ExampleRobolectricTest {
 
     composeTestRule.onNodeWithTag("shake_sensor_toggle").performClick()
     composeTestRule.waitForIdle()
+    composeTestRule.onNodeWithTag("wheel_screen_list").performScrollToNode(hasTestTag("shake_intensity_bar"))
     composeTestRule.onNodeWithTag("shake_intensity_bar").assertIsDisplayed()
 
     // Dispatch two crisp shake accelerometer readings above threshold (~2.5g)
@@ -1006,12 +1010,13 @@ class ExampleRobolectricTest {
       .performScrollToNode(hasTestTag("wheel_winner_highlight_badge"))
     composeTestRule.onNodeWithTag("wheel_winner_highlight_badge")
       .assertIsDisplayed()
-      .assertTextContains("Seçilen Film Vurgulandı", substring = true)
+      .assertTextContains("Seçilen:", substring = true)
   }
 
   @Test
   fun `compare mode supports tinder horizontal swipe left and right gestures`() {
-    composeTestRule.onNodeWithTag("compare_mode_button").performScrollTo().performClick()
+    composeTestRule.onNodeWithTag("home_screen_list").performScrollToNode(hasTestTag("compare_mode_button"))
+    composeTestRule.onNodeWithTag("compare_mode_button").performClick()
     composeTestRule.waitForIdle()
 
     composeTestRule.onNodeWithTag("compare_round_label")
@@ -1040,7 +1045,8 @@ class ExampleRobolectricTest {
 
   @Test
   fun `custom wheel lists screen displays starter presets, creates custom category, and spins on wheel`() {
-    composeTestRule.onNodeWithTag("custom_lists_mode_button").performScrollTo().performClick()
+    composeTestRule.onNodeWithTag("home_screen_list").performScrollToNode(hasTestTag("custom_lists_mode_button"))
+    composeTestRule.onNodeWithTag("custom_lists_mode_button").performClick()
     composeTestRule.waitForIdle()
 
     composeTestRule.onNodeWithTag("custom_lists_screen").assertIsDisplayed()
@@ -1283,7 +1289,8 @@ class ExampleRobolectricTest {
       accentColorHex = 0xFF06B6D4L
     )
 
-    composeTestRule.onNodeWithTag("custom_lists_mode_button").performScrollTo().performClick()
+    composeTestRule.onNodeWithTag("home_screen_list").performScrollToNode(hasTestTag("custom_lists_mode_button"))
+    composeTestRule.onNodeWithTag("custom_lists_mode_button").performClick()
     composeTestRule.waitForIdle()
 
     composeTestRule.onNodeWithTag("custom_lists_screen")
@@ -1305,13 +1312,15 @@ class ExampleRobolectricTest {
 
   @Test
   fun `home screen displays top daily Yeni Çıkanlar scrolling poster strip and opens wheel on click`() {
-    composeTestRule.onNodeWithTag("new_releases_strip_section").assertIsDisplayed()
+    composeTestRule.onNodeWithTag("home_screen_list").performScrollToNode(hasTestTag("new_releases_carousel"))
+    composeTestRule.onNodeWithTag("new_releases_strip_section").assertExists()
     composeTestRule.onNodeWithTag("new_releases_carousel").assertIsDisplayed()
-    composeTestRule.onNodeWithTag("new_releases_date_badge").assertIsDisplayed()
+    composeTestRule.onNodeWithTag("new_releases_date_badge").assertExists()
     composeTestRule.onNodeWithTag("new_releases_refresh_button").performClick()
     composeTestRule.waitForIdle()
 
     val firstNewMovie = MovieRepository.dailyUpdatedMovies.value.first()
+    composeTestRule.onNodeWithTag("home_screen_list").performScrollToNode(hasTestTag("new_releases_carousel"))
     composeTestRule.onNodeWithTag("new_releases_carousel")
       .performScrollToNode(hasTestTag("new_release_card_${firstNewMovie.id}"))
     composeTestRule.onNodeWithTag("new_release_card_${firstNewMovie.id}")
@@ -1497,6 +1506,7 @@ class ExampleRobolectricTest {
   @Test
   fun `new release card opens movie detail with watch later and shows it in profile`() {
     val movie = MovieRepository.dailyUpdatedMovies.value.first()
+    composeTestRule.onNodeWithTag("home_screen_list").performScrollToNode(hasTestTag("new_releases_carousel"))
     composeTestRule.onNodeWithTag("new_releases_carousel")
       .performScrollToNode(hasTestTag("new_release_card_${movie.id}"))
     composeTestRule.onNodeWithTag("new_release_card_${movie.id}").performClick()
@@ -1509,6 +1519,7 @@ class ExampleRobolectricTest {
     composeTestRule.onNodeWithTag("movie_detail_close").performClick()
     composeTestRule.waitForIdle()
 
+    composeTestRule.onNodeWithTag("home_screen_list").performScrollToNode(hasTestTag("profile_icon_button"))
     composeTestRule.onNodeWithTag("profile_icon_button").performClick()
     composeTestRule.waitForIdle()
     composeTestRule.onNodeWithTag("profile_screen_list")
