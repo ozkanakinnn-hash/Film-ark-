@@ -1,9 +1,5 @@
 package com.example
 
-import androidx.compose.material.icons.outlined.Home
-import androidx.compose.material.icons.outlined.Album
-import androidx.compose.material.icons.outlined.History
-import androidx.compose.material.icons.outlined.BookmarkBorder
 import android.content.Intent
 import android.os.Bundle
 import android.widget.Toast
@@ -19,6 +15,7 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
 import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
 import androidx.compose.ui.graphics.Color
@@ -46,6 +43,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.data.local.ThemePreferences
 import com.example.data.repository.CustomWheelListRepository
+import com.example.data.model.Movie
 import com.example.data.repository.MovieRepository
 import com.example.data.repository.RoomRepository
 import com.example.data.repository.WatchedMovieRepository
@@ -80,6 +78,7 @@ class MainActivity : ComponentActivity() {
         com.example.data.repository.TasteProfileRepository.init(applicationContext)
         com.example.data.local.MotionPreferences.init(applicationContext)
         com.example.data.repository.RemoteCatalogRepository.init(applicationContext)
+        com.example.data.local.OnboardingPreferences.init(applicationContext)
         pendingWidgetMovieId.value = intent?.getStringExtra(MovieWheelAppWidgetProvider.EXTRA_WIDGET_MOVIE_ID)
         enableEdgeToEdge()
         setContent {
@@ -138,6 +137,7 @@ fun DecisionApp(
     val isVetoedOnce by viewModel.isVetoedOnce.collectAsState()
     val isDecisionLocked by viewModel.isDecisionLocked.collectAsState()
     val isAdvancedFilterMode by viewModel.isAdvancedFilterMode.collectAsState()
+    val smartWheelLists by viewModel.smartWheelLists.collectAsState()
     val contentKindFilter by viewModel.contentKindFilter.collectAsState()
     val selectedGenres by viewModel.selectedGenres.collectAsState()
     val selectedAudioOptions by viewModel.selectedAudioOptions.collectAsState()
@@ -206,43 +206,33 @@ fun DecisionApp(
     }
 
     val reduceMotion = com.example.data.local.LocalReduceMotion.current
-    CinematicBackdrop {
+    val personalPicks by viewModel.personalPicks.collectAsState()
+    // Alt menü sekmelerinde dokunulan yapımın film kartı (Yakında'daki filmler çarka eklenemez)
+    var tabDetailMovie by remember { mutableStateOf<Movie?>(null) }
+    var tabDetailIsUpcoming by remember { mutableStateOf(false) }
+    tabDetailMovie?.let { movie ->
+        com.example.ui.components.MovieDetailSheet(
+            movie = movie,
+            onDismiss = { tabDetailMovie = null },
+            onAddToWheel = if (tabDetailIsUpcoming) null else ({
+                tabDetailMovie = null
+                viewModel.openMovieInWheelFromShowcase(movie)
+            }),
+            isInWatchLater = watchLaterIds.contains(movie.id),
+            onToggleWatchLater = if (tabDetailIsUpcoming) null else ({ viewModel.toggleWatchLater(movie) })
+        )
+    }
+    CinematicBackdrop(sceneKey = currentScreen) {
     Scaffold(
         modifier = Modifier.fillMaxSize(),
         containerColor = Color.Transparent,
         contentWindowInsets = WindowInsets.safeDrawing,
         snackbarHost = { SnackbarHost(snackbarHostState) },
         bottomBar = {
-            // Noir 2.0 alt menüsü yalnızca ana sekmelerde; çark akışı (filtre → çark → sonuç) tam ekran kalır.
-            val tabScreens = setOf(Screen.HOME, Screen.HISTORY, Screen.CUSTOM_LISTS)
-            if (currentScreen in tabScreens) {
-                com.example.ui.components.NoirBottomBar(
-                    items = listOf(
-                        com.example.ui.components.NoirNavItem(
-                            key = "home", label = "Keşfet",
-                            icon = androidx.compose.material.icons.Icons.Outlined.Home,
-                            selected = currentScreen == Screen.HOME,
-                            onClick = { viewModel.navigateTo(Screen.HOME) }
-                        ),
-                        com.example.ui.components.NoirNavItem(
-                            key = "wheel", label = "Çark",
-                            icon = androidx.compose.material.icons.Icons.Outlined.Album,
-                            selected = false,
-                            onClick = { viewModel.startSoloFlow() }
-                        ),
-                        com.example.ui.components.NoirNavItem(
-                            key = "history", label = "Geçmiş",
-                            icon = androidx.compose.material.icons.Icons.Outlined.History,
-                            selected = currentScreen == Screen.HISTORY,
-                            onClick = { viewModel.navigateTo(Screen.HISTORY) }
-                        ),
-                        com.example.ui.components.NoirNavItem(
-                            key = "lists", label = "Listem",
-                            icon = androidx.compose.material.icons.Icons.Outlined.BookmarkBorder,
-                            selected = currentScreen == Screen.CUSTOM_LISTS,
-                            onClick = { viewModel.openCustomLists() }
-                        )
-                    )
+            if (currentScreen.isBottomTab) {
+                com.example.ui.components.MainBottomBar(
+                    current = currentScreen,
+                    onSelect = { viewModel.navigateTo(it) }
                 )
             }
         }
@@ -273,6 +263,10 @@ fun DecisionApp(
                         watchLaterIds = watchLaterIds,
                         onToggleWatchLater = { movie -> viewModel.toggleWatchLater(movie) },
                         onToggleTheme = { viewModel.toggleTheme() },
+                        onSettingsClick = { viewModel.navigateTo(Screen.SETTINGS) },
+                        personalPicks = personalPicks,
+                        smartWheelLists = smartWheelLists,
+                        onSpinSmartList = { id -> viewModel.spinCustomWheelList(id) },
                         onSoloClick = { viewModel.startSoloFlow() },
                         onCompareClick = { viewModel.openCompareMode() },
                         onCustomListsClick = { viewModel.openCustomLists() },
@@ -298,6 +292,7 @@ fun DecisionApp(
                         minRating = minRating,
                         watchedMovieIds = excludedWheelMovieIds,
                         customWheelLists = customWheelLists,
+                        smartWheelLists = smartWheelLists,
                         onSpinCustomList = { listId -> viewModel.spinCustomWheelList(listId) },
                         onOpenCustomLists = { viewModel.openCustomLists() },
                         onToggleFilterMode = { viewModel.setFilterMode(it) },
@@ -358,6 +353,7 @@ fun DecisionApp(
                         onSpinClick = { viewModel.spinWheel() },
                         onSpinCompleted = { eventId -> viewModel.completeSpin(eventId) },
                         onVetoClick = { viewModel.applyVeto() },
+                        onAddToWatchLater = { movie -> viewModel.addToWatchLater(movie) },
                         onMarkAsWatched = { viewModel.markMovieAsWatched(it) },
                         onSelectAlternative = { viewModel.chooseAlternativeMovie(it) },
                         onOpenStoryModal = { viewModel.navigateTo(Screen.FLEX) },
@@ -404,7 +400,7 @@ fun DecisionApp(
                         onMovieFlexClick = { viewModel.selectMovieForFlex(it) },
                         onDeleteDecision = { viewModel.deleteSavedDecision(it) },
                         onClearHistory = { viewModel.clearSavedHistory() },
-                        onBack = { viewModel.navigateTo(Screen.HOME) }
+                        onBack = { viewModel.navigateTo(Screen.PROFILE) }
                     )
                 }
 
@@ -412,6 +408,7 @@ fun DecisionApp(
                     ProfileScreen(
                         watchLaterMovies = remember(watchLaterIds) { watchLaterIds.mapNotNull { MovieRepository.getMovieById(it) } },
                         onToggleWatchLater = { movie -> viewModel.toggleWatchLater(movie) },
+                        onMarkWatchLaterWatched = { movie -> viewModel.moveWatchLaterToWatched(movie) },
                         onAddToWheel = { movie -> viewModel.openMovieInWheelFromShowcase(movie) },
                         watchedMovies = watchedMovies,
                         savedDecisions = savedDecisions,
@@ -423,7 +420,72 @@ fun DecisionApp(
                         onSaveNote = { id, note -> viewModel.updateWatchedMovieNote(id, note) },
                         onRemoveWatched = { viewModel.removeWatchedMovie(it) },
                         onMovieFlexClick = { viewModel.selectMovieForFlex(it) },
+                        onStatsClick = { viewModel.navigateTo(Screen.STATS) },
+                        onHistoryClick = { viewModel.navigateTo(Screen.HISTORY) },
                         onBack = { viewModel.navigateTo(Screen.HOME) }
+                    )
+                }
+
+                Screen.UPCOMING -> {
+                    val upcoming = remember { com.example.data.repository.HighlightsRepository.upcoming() }
+                    val nowPlaying = remember { com.example.data.repository.HighlightsRepository.nowPlaying() }
+                    com.example.ui.screens.UpcomingScreen(
+                        upcoming = upcoming,
+                        nowPlaying = nowPlaying,
+                        onItemClick = { item ->
+                            tabDetailIsUpcoming = true
+                            tabDetailMovie = item.asMovie()
+                        }
+                    )
+                }
+
+                Screen.POPULAR -> {
+                    val popular = remember { com.example.data.repository.HighlightsRepository.popularMovies() }
+                    com.example.ui.screens.PopularGridScreen(
+                        title = "Popüler",
+                        subtitle = "Türkiye'de platformlarda bu hafta en çok izlenen filmler",
+                        movies = popular,
+                        gridTag = "popular_screen_grid",
+                        itemTagPrefix = "popular_item_",
+                        onMovieClick = { movie ->
+                            tabDetailIsUpcoming = false
+                            tabDetailMovie = movie
+                        }
+                    )
+                }
+
+                Screen.SERIES -> {
+                    val series = remember { com.example.data.repository.HighlightsRepository.popularSeries() }
+                    com.example.ui.screens.PopularGridScreen(
+                        title = "Diziler",
+                        subtitle = "Türkiye'de platformlarda bu hafta en popüler diziler",
+                        movies = series,
+                        gridTag = "series_screen_grid",
+                        itemTagPrefix = "series_item_",
+                        onMovieClick = { movie ->
+                            tabDetailIsUpcoming = false
+                            tabDetailMovie = movie
+                        }
+                    )
+                }
+
+                Screen.FORUM -> com.example.ui.screens.ForumScreen()
+
+                Screen.SETTINGS -> {
+                    com.example.ui.screens.SettingsScreen(
+                        isDarkTheme = isDarkTheme,
+                        onToggleTheme = { viewModel.toggleTheme() },
+                        onRedoTasteOnboarding = { viewModel.navigateTo(Screen.ONBOARDING) },
+                        onBack = { viewModel.navigateTo(Screen.HOME) }
+                    )
+                }
+
+                Screen.ONBOARDING -> {
+                    val candidates = remember { viewModel.onboardingCandidates() }
+                    com.example.ui.screens.OnboardingScreen(
+                        candidates = candidates,
+                        onFinish = { watched, liked -> viewModel.completeTasteOnboarding(watched, liked) },
+                        onSkip = { viewModel.skipTasteOnboarding() }
                     )
                 }
 
@@ -434,7 +496,7 @@ fun DecisionApp(
                         watchedMovies = watchedMovies,
                         historyDashboard = historyDashboardStats,
                         onMovieClick = { viewModel.selectMovieForFlex(it) },
-                        onBack = { viewModel.navigateTo(Screen.HOME) }
+                        onBack = { viewModel.navigateTo(Screen.PROFILE) }
                     )
                 }
             }
@@ -449,7 +511,8 @@ fun DecisionApp(
  */
 private val Screen.depth: Int
     get() = when (this) {
-        Screen.HOME -> 0
+        Screen.HOME, Screen.UPCOMING, Screen.POPULAR, Screen.SERIES, Screen.FORUM, Screen.ONBOARDING -> 0
+        Screen.SETTINGS -> 1
         Screen.CUSTOM_LISTS, Screen.COMPARE, Screen.HISTORY, Screen.PROFILE -> 1
         Screen.FILTERING, Screen.STATS -> 2
         Screen.WHEEL -> 3
@@ -467,6 +530,13 @@ private fun reducedScreenTransition(): ContentTransform =
 private fun AnimatedContentTransitionScope<Screen>.screenTransition(): ContentTransform {
     val from = initialState
     val to = targetState
+    // Alt menü sekmeleri arasında kısa bir çapraz geçiş
+    // Alt sekmeler: 220 ms fade + hafif yukarı kayma (Neon Sinema geçiş notu: 180–260 ms fade + translateY)
+    if (from.isBottomTab && to.isBottomTab) {
+        return (fadeIn(tween(220, easing = CinemaMotion.EmphasizedDecelerate)) +
+            slideInVertically(tween(240, easing = CinemaMotion.EmphasizedDecelerate)) { full -> full / 28 }) togetherWith
+            fadeOut(tween(140))
+    }
     val enterDuration = CinemaMotion.DurationLong
     val exitDuration = CinemaMotion.DurationMedium
 

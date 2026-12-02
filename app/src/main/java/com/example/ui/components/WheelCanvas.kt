@@ -44,6 +44,8 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Fill
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.rotate
+import androidx.compose.ui.graphics.drawscope.clipPath
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.graphics.toArgb
@@ -59,6 +61,8 @@ import kotlin.math.sin
 @Composable
 fun WheelCanvas(
     movies: List<Movie>,
+    /** true: dilim yazısına puan eklenir ("Bunu Niye İzledim?" çarkı). */
+    showRatings: Boolean = false,
     rotationProvider: () -> Float,
     needleDeflectionProvider: () -> Float = { 0f },
     isSpinning: Boolean = false,
@@ -97,6 +101,29 @@ fun WheelCanvas(
             )
         } else {
             winnerRevealAnim.snapTo(0f)
+        }
+    }
+
+    // Dilim afişleri: gerçek TMDB afişleri küçük boyutta (≈200 px) yüklenir; yüklenemeyen dilim
+    // marka rengini kullanır. Afiş modu kapalıysa (posterMode=cards) URL null döner → yalnız renk.
+    val posterContext = androidx.compose.ui.platform.LocalContext.current
+    val reduceMotion = com.example.data.local.LocalReduceMotion.current
+    val posterBitmaps = remember { androidx.compose.runtime.mutableStateMapOf<String, androidx.compose.ui.graphics.ImageBitmap>() }
+    LaunchedEffect(movies.map { it.id }) {
+        val loader = coil.Coil.imageLoader(posterContext)
+        movies.forEach { movie ->
+            if (posterBitmaps.containsKey(movie.id)) return@forEach
+            val url = movie.resolvedPosterUrl() ?: return@forEach
+            val request = coil.request.ImageRequest.Builder(posterContext)
+                .data(url)
+                .size(200)
+                .allowHardware(false)
+                .build()
+            val result = runCatching { loader.execute(request) }.getOrNull()
+            val drawable = (result as? coil.request.SuccessResult)?.drawable ?: return@forEach
+            runCatching {
+                (drawable as? android.graphics.drawable.BitmapDrawable)?.bitmap?.asImageBitmap()
+            }.getOrNull()?.let { posterBitmaps[movie.id] = it }
         }
     }
 
@@ -271,6 +298,46 @@ fun WheelCanvas(
                         style = Fill
                     )
 
+                    // Dilim afişi: kama şekline kırpılır, afişin üstü dışa bakar; üstüne dilim rengiyle
+                    // hafif bir neon perde çekilir ki yazı okunsun.
+                    val poster = movies.getOrNull(i)?.let { posterBitmaps[it.id] }
+                    if (poster != null) {
+                        val wedge = Path().apply {
+                            moveTo(center.x, center.y)
+                            arcTo(
+                                androidx.compose.ui.geometry.Rect(center, outerRadius),
+                                startAngle, sweepAngle, false
+                            )
+                            close()
+                        }
+                        clipPath(wedge) {
+                            rotate(degrees = startAngle + sweepAngle / 2f + 90f, pivot = center) {
+                                val ph = outerRadius * 0.92f
+                                val pw = ph * poster.width / poster.height.coerceAtLeast(1)
+                                drawImage(
+                                    image = poster,
+                                    dstOffset = androidx.compose.ui.unit.IntOffset(
+                                        (center.x - pw / 2f).toInt(), (center.y - outerRadius).toInt()
+                                    ),
+                                    dstSize = androidx.compose.ui.unit.IntSize(pw.toInt(), ph.toInt()),
+                                    alpha = if (hasWinnerHighlight) 1f - 0.5f * revealProgress.coerceAtMost(1f) else 1f
+                                )
+                            }
+                            drawArc(
+                                brush = Brush.radialGradient(
+                                    colors = listOf(Color(0xCC09090D), color.copy(alpha = 0.38f), color.copy(alpha = 0.06f)),
+                                    center = center,
+                                    radius = outerRadius
+                                ),
+                                startAngle = startAngle,
+                                sweepAngle = sweepAngle,
+                                useCenter = true,
+                                topLeft = Offset(center.x - outerRadius, center.y - outerRadius),
+                                size = Size(outerRadius * 2f, outerRadius * 2f)
+                            )
+                        }
+                    }
+
                     // Slice divider line
                     val rad = Math.toRadians(startAngle.toDouble())
                     val endX = center.x + (outerRadius * cos(rad)).toFloat()
@@ -340,7 +407,10 @@ fun WheelCanvas(
                     val isWinnerSlice = hasWinnerHighlight && i == winningIndex
                     val midAngle = (i * sweepAngle + sweepAngle / 2f) - 90f
                     val movieTitle = if (i < movies.size) movies[i].title else "Film #${i + 1}"
-                    val truncated = if (movieTitle.length > 16) movieTitle.take(14) + ".." else movieTitle
+                    val truncated = if (showRatings && i < movies.size) {
+                        val short = if (movieTitle.length > 11) movieTitle.take(10) + "…" else movieTitle
+                        "$short ★${movies[i].imdb}"
+                    } else if (movieTitle.length > 16) movieTitle.take(14) + ".." else movieTitle
                     val sliceColor = if (isWinnerSlice) rimGold else animatedSliceColors[i]
                     val contrastText = wheelTheme.sliceTextColorFor(sliceColor)
 
@@ -382,6 +452,40 @@ fun WheelCanvas(
                     radius = outerRadius,
                     center = center
                 )
+
+                // 3b. Film şeridi halkası: koyu bant + dönen pencere delikleri (çarkla birlikte döner)
+                val stripOuter = outerRadius - 5.dp.toPx()
+                val stripWidth = (outerRadius * 0.075f).coerceIn(7.dp.toPx(), 12.dp.toPx())
+                val stripMid = stripOuter - stripWidth / 2f
+                drawCircle(
+                    color = Color(0xF20D0A10),
+                    radius = stripMid,
+                    center = center,
+                    style = Stroke(width = stripWidth)
+                )
+                val holeCount = (sliceCount * 4).coerceIn(24, 56)
+                val holeW = stripWidth * 0.42f
+                val holeH = stripWidth * 0.48f
+                for (h in 0 until holeCount) {
+                    rotate(degrees = h * (360f / holeCount), pivot = center) {
+                        drawRoundRect(
+                            color = Color(0xFF2A1A22),
+                            topLeft = Offset(center.x - holeW / 2f, center.y - stripMid - holeH / 2f),
+                            size = Size(holeW, holeH),
+                            cornerRadius = androidx.compose.ui.geometry.CornerRadius(1.5.dp.toPx())
+                        )
+                    }
+                }
+
+                // Neon ışıma: çerçevenin çevresinde azalan opaklıkta katmanlı halkalar (blur'suz, ucuz)
+                for (g in 1..3) {
+                    drawCircle(
+                        color = rimGold.copy(alpha = (0.20f - g * 0.05f) * (if (isSpinning) 1.3f else 1f)),
+                        radius = outerRadius + g * 3.dp.toPx(),
+                        center = center,
+                        style = Stroke(width = 4.dp.toPx())
+                    )
+                }
 
                 // 4. Outer Rim & Carnival Lights
                 drawCircle(
@@ -471,6 +575,46 @@ fun WheelCanvas(
             )
         }
 
+        // Işık patlaması: film seçildiği an ibrenin ucundan kısa, sonlu bir parlama + yayılan halka.
+        // winnerRevealAnim sonlu bir yaydır; azaltılmış harekette oynatılmaz.
+        if (hasWinnerHighlight && !reduceMotion) {
+            Canvas(modifier = Modifier.fillMaxSize()) {
+                val p = winnerRevealAnim.value.coerceIn(0f, 1f)
+                if (p <= 0f || p >= 0.999f) return@Canvas
+                val c = Offset(size.width / 2f, size.height / 2f)
+                val r = min(size.width, size.height) / 2f - 16.dp.toPx()
+                val tip = Offset(c.x, c.y - r * 0.55f)
+                val fade = (1f - p)
+                drawCircle(
+                    brush = Brush.radialGradient(
+                        colors = listOf(Color.White.copy(alpha = 0.55f * fade), rimGold.copy(alpha = 0.40f * fade), Color.Transparent),
+                        center = tip,
+                        radius = r * (0.25f + 0.9f * p)
+                    ),
+                    radius = r * (0.25f + 0.9f * p),
+                    center = tip
+                )
+                drawCircle(
+                    color = rimGold.copy(alpha = 0.7f * fade),
+                    radius = r * (0.15f + 1.05f * p),
+                    center = c,
+                    style = Stroke(width = (6f * fade + 1f).dp.toPx())
+                )
+                for (k in 0 until 12) {
+                    val a = Math.toRadians((k * 30.0) + 15.0)
+                    val inner = r * (0.2f + 0.5f * p)
+                    val outer = inner + r * 0.35f * fade
+                    drawLine(
+                        color = Color.White.copy(alpha = 0.5f * fade),
+                        start = Offset(tip.x + (inner * cos(a)).toFloat(), tip.y + (inner * sin(a)).toFloat()),
+                        end = Offset(tip.x + (outer * cos(a)).toFloat(), tip.y + (outer * sin(a)).toFloat()),
+                        strokeWidth = 2.dp.toPx(),
+                        cap = StrokeCap.Round
+                    )
+                }
+            }
+        }
+
         // Göbek içeriği: boştayken "çevir" ikonu, kazanan belli olunca filmin afişi
         val winnerMovie = if (hasWinnerHighlight) selectedMovie else null
         if (winnerMovie != null) {
@@ -499,7 +643,7 @@ fun WheelCanvas(
         } else {
             // Logo işareti (soru işareti + oynat). Tepedeki kızıl ibre logonun "noktası" olur.
             Image(
-                painter = painterResource(id = R.drawable.brand_mark_hook),
+                painter = painterResource(id = R.drawable.brand_mark),
                 contentDescription = if (onWheelClick != null && !isSpinning) "Çarkı çevir" else null,
                 modifier = Modifier
                     .height(34.dp)

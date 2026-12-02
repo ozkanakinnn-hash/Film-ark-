@@ -52,7 +52,7 @@ object TrailerLauncher {
 fun TrailerButton(
     movie: Movie,
     modifier: Modifier = Modifier,
-    @Suppress("UNUSED_PARAMETER") accent: Color = Color(0xFFD63447)
+    @Suppress("UNUSED_PARAMETER") accent: Color = Color(0xFFB51F4B)
 ) {
     val key = movie.trailerKey ?: return
     val context = LocalContext.current

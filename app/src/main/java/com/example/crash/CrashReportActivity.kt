@@ -32,7 +32,7 @@ class CrashReportActivity : Activity() {
             text = "Ne İzlesek? beklenmedik şekilde kapandı"
             textSize = 20f
             setTypeface(typeface, Typeface.BOLD)
-            setTextColor(Color.parseColor("#F6F2EA"))
+            setTextColor(Color.parseColor("#E8E2E6"))
         }
         val info = TextView(this).apply {
             text = "Hatayı düzeltebilmemiz için aşağıdaki raporu paylaş. Rapor kişisel bilgi içermez."
@@ -44,7 +44,7 @@ class CrashReportActivity : Activity() {
             text = report
             textSize = 11f
             typeface = Typeface.MONOSPACE
-            setTextColor(Color.parseColor("#E9B949"))
+            setTextColor(Color.parseColor("#E8336A"))
             setTextIsSelectable(true)
         }
         val share = Button(this).apply {
@@ -72,7 +72,7 @@ class CrashReportActivity : Activity() {
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.TOP
             setPadding(dp(20), dp(48), dp(20), dp(24))
-            setBackgroundColor(Color.parseColor("#0B0A0F"))
+            setBackgroundColor(Color.parseColor("#09090D"))
             addView(title)
             addView(info)
             addView(buttons)

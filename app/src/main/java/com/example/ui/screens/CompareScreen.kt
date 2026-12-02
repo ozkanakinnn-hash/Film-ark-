@@ -125,10 +125,10 @@ import kotlin.math.roundToInt
 import kotlin.math.sin
 import kotlin.random.Random
 
-private val BrandGold = Color(0xFFE9B949)
-private val BrandCrimson = Color(0xFFD63447)
-private val BrandNoir = Color(0xFF0B0A0F)
-private val BrandIvory = Color(0xFFF6F2EA)
+private val BrandGold = Color(0xFFE8336A)
+private val BrandCrimson = Color(0xFFB51F4B)
+private val BrandNoir = Color(0xFF09090D)
+private val BrandIvory = Color(0xFFE8E2E6)
 
 /**
  * VS Düello ekranı.
@@ -185,7 +185,7 @@ fun CompareScreen(
                 )
                 Spacer(modifier = Modifier.height(10.dp))
                 Text(
-                    text = "Bir tür seç: düello tam ekran başlasın. Kartları kaydırarak seç!",
+                    text = "Bir tür seç: karşılaştırma tam ekran başlasın. Kartları kaydırarak seç!",
                     fontSize = 12.sp,
                     color = TextSecondary,
                     textAlign = TextAlign.Center,
@@ -360,7 +360,7 @@ private fun ImmersiveTopBar(genreLabel: String, onExitImmersive: () -> Unit, onR
                 .size(44.dp)
                 .background(CinemaSurface.copy(alpha = 0.8f), CircleShape)
         ) {
-            Icon(Icons.Default.Refresh, contentDescription = "Yeni düello", tint = PopcornGold)
+            Icon(Icons.Default.Refresh, contentDescription = "Yeni karşılaştırma", tint = PopcornGold)
         }
     }
     Spacer(modifier = Modifier.height(10.dp))
@@ -769,7 +769,8 @@ private fun ChampionStorySection(
     val context = LocalContext.current
     val view = LocalView.current
     LaunchedEffect(champion.id) {
-        runCatching { view.performHapticFeedback(HapticFeedbackConstants.CONFIRM) }
+        val feedback = if (android.os.Build.VERSION.SDK_INT >= 30) HapticFeedbackConstants.CONFIRM else HapticFeedbackConstants.LONG_PRESS
+        runCatching { view.performHapticFeedback(feedback) }
     }
 
     Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
@@ -846,7 +847,7 @@ private fun ChampionStorySection(
             ) {
                 Icon(Icons.Default.Refresh, contentDescription = null, tint = TextPrimary, modifier = Modifier.size(16.dp))
                 Spacer(modifier = Modifier.width(6.dp))
-                Text(text = "Yeni Düello", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = TextPrimary)
+                Text(text = "Yeni Karşılaştırma", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = TextPrimary)
             }
         }
 
@@ -933,7 +934,7 @@ private fun ChampionStoryCard(champion: Movie, roundsWon: Int, modifier: Modifie
             Spacer(modifier = Modifier.width(9.dp))
             Column {
                 Text(text = "Ne İzlesek?", fontSize = 17.sp, fontWeight = FontWeight.Black, color = BrandIvory, letterSpacing = (-0.3).sp)
-                Text(text = "VS DÜELLO", fontSize = 9.sp, fontWeight = FontWeight.Black, color = BrandGold, letterSpacing = 2.sp)
+                Text(text = "FİLM KARŞILAŞTIR", fontSize = 9.sp, fontWeight = FontWeight.Black, color = BrandGold, letterSpacing = 2.sp)
             }
         }
 
@@ -981,7 +982,7 @@ private fun ChampionStoryCard(champion: Movie, roundsWon: Int, modifier: Modifie
                 Spacer(modifier = Modifier.width(3.dp))
                 Text(text = "${champion.imdb}", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = BrandGold)
                 Text(
-                    text = if (roundsWon > 0) "  •  $roundsWon turda rakiplerini eledi" else "  •  Düellonun galibi",
+                    text = if (roundsWon > 0) "  •  $roundsWon turda rakiplerini eledi" else "  •  Karşılaştırmanın galibi",
                     fontSize = 12.sp,
                     color = BrandIvory.copy(alpha = 0.8f)
                 )

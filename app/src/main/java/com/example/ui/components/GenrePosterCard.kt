@@ -67,10 +67,10 @@ enum class PosterCardStyle(val id: String, val label: String) {
     }
 }
 
-private val Noir = Color(0xFF0B0A0F)
-private val Ivory = Color(0xFFF6F2EA)
-private val Gold = Color(0xFFE9B949)
-private val Crimson = Color(0xFFD63447)
+private val Noir = Color(0xFF09090D)
+private val Ivory = Color(0xFFE8E2E6)
+private val Gold = Color(0xFFE8336A)
+private val Crimson = Color(0xFFB51F4B)
 
 @Composable
 fun GenrePosterCard(
@@ -334,7 +334,7 @@ private fun NeonTicketCard(
     // Açık temada neon renkleri koyulaştırılır ki fildişi zeminde okunaklı kalsın
     val accent = if (isDark) gs.primaryColor else lerp(gs.primaryColor, Noir, 0.25f)
     val accent2 = if (isDark) gs.secondaryColor else lerp(gs.primaryColor, Noir, 0.45f)
-    val body = if (isDark) listOf(Color(0xFF1A1720), Noir) else listOf(Color(0xFFFFFBF2), Color(0xFFF1E6D3))
+    val body = if (isDark) listOf(Color(0xFF1A1720), Noir) else listOf(Color(0xFFFFF4F7), Color(0xFFF1E6D3))
     val ink = if (isDark) Ivory else Noir
     val muted = if (isDark) Ivory.copy(alpha = 0.62f) else Noir.copy(alpha = 0.55f)
 

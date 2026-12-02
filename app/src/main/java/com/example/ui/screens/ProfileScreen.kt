@@ -1,5 +1,7 @@
 package com.example.ui.screens
 
+import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.filled.AutoGraph
 import androidx.compose.foundation.lazy.LazyRow
 import com.example.ui.components.MovieDetailSheet
 import android.appwidget.AppWidgetManager
@@ -116,6 +118,7 @@ private val QuickNoteChips = listOf(
 fun ProfileScreen(
     watchLaterMovies: List<Movie> = emptyList(),
     onToggleWatchLater: (Movie) -> Unit = {},
+    onMarkWatchLaterWatched: (Movie) -> Unit = {},
     onAddToWheel: (Movie) -> Unit = {},
     watchedMovies: List<WatchedMovieEntity>,
     savedDecisions: List<SavedDecision>,
@@ -127,11 +130,21 @@ fun ProfileScreen(
     onSaveNote: (String, String) -> Unit = { _, _ -> },
     onRemoveWatched: (String) -> Unit,
     onMovieFlexClick: (Movie) -> Unit,
+    onStatsClick: () -> Unit = {},
+    onHistoryClick: () -> Unit = {},
     onBack: () -> Unit
 ) {
     BackHandler { onBack() }
 
     var watchLaterDetail by remember { mutableStateOf<Movie?>(null) }
+    var watchedKindTab by remember { mutableStateOf(0) }
+    val watchedSeriesCount = watchedMovies.count { it.movieId.startsWith("tv") }
+    val watchedFilmCount = watchedMovies.size - watchedSeriesCount
+    val shownWatched = when (watchedKindTab) {
+        1 -> watchedMovies.filterNot { it.movieId.startsWith("tv") }
+        2 -> watchedMovies.filter { it.movieId.startsWith("tv") }
+        else -> watchedMovies
+    }
     watchLaterDetail?.let { movie ->
         MovieDetailSheet(
             movie = movie,
@@ -313,53 +326,97 @@ fun ProfileScreen(
 
             Spacer(modifier = Modifier.height(14.dp))
 
-            // Theme Appearance Toggle (Açık / Koyu Sinema)
-            Card(
+            // Geçmiş Analiz Dashboard (ana sayfadan buraya taşındı)
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(16.dp))
-                    .clickable { onToggleTheme() }
-                    .border(1.dp, CinemaBorder, RoundedCornerShape(16.dp))
-                    .testTag("profile_theme_toggle_card"),
-                shape = RoundedCornerShape(16.dp),
-                colors = CardDefaults.cardColors(containerColor = CinemaSurface)
+                    .clip(RoundedCornerShape(18.dp))
+                    .background(CinemaSurface)
+                    .border(1.5.dp, ElectricCyan.copy(alpha = 0.45f), RoundedCornerShape(18.dp))
+                    .clickable { onStatsClick() }
+                    .padding(horizontal = 16.dp, vertical = 14.dp)
+                    .testTag("home_stats_entry_card")
             ) {
+                Box(
+                    contentAlignment = Alignment.Center,
+                    modifier = Modifier
+                        .size(44.dp)
+                        .background(Brush.linearGradient(listOf(ElectricCyan, NeonPink)), CircleShape)
+                ) {
+                    Icon(Icons.Default.AutoGraph, contentDescription = "Geçmiş analizi", tint = Color.White, modifier = Modifier.size(22.dp))
+                }
+                Spacer(modifier = Modifier.width(12.dp))
+                Column(modifier = Modifier.weight(1f)) {
+                    Text("Geçmiş Analiz Dashboard 📊", fontSize = 14.sp, fontWeight = FontWeight.Bold, color = TextPrimary)
+                    Text(
+                        "${savedDecisions.size} karar • En sık seçilen türler ve filmler",
+                        fontSize = 11.sp,
+                        color = TextSecondary
+                    )
+                }
+                Icon(Icons.Default.PlayArrow, contentDescription = null, tint = PopcornGold, modifier = Modifier.size(20.dp))
+            }
+
+            Spacer(modifier = Modifier.height(20.dp))
+
+            // "Geçmişte Ne Seçtik?" (ana sayfadan buraya taşındı): son 5 karar + Tümünü Gör
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text("Geçmişte Ne Seçtik?", fontSize = 16.sp, fontWeight = FontWeight.Bold, color = TextPrimary)
+                    Text("${savedDecisions.size} karar cihazında kayıtlı", fontSize = 11.sp, color = TextSecondary)
+                }
+                Text(
+                    "Tümünü Gör →",
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = PopcornGold,
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(10.dp))
+                        .background(CinemaSurface)
+                        .clickable { onHistoryClick() }
+                        .padding(horizontal = 10.dp, vertical = 6.dp)
+                        .testTag("home_open_history_button")
+                )
+            }
+            Spacer(modifier = Modifier.height(8.dp))
+            if (savedDecisions.isEmpty()) {
+                Text(
+                    "Henüz bir karar yok. Çarkı çevirdiğinde seçimlerin burada görünür.",
+                    fontSize = 12.sp,
+                    color = TextSecondary,
+                    modifier = Modifier.padding(vertical = 6.dp)
+                )
+            }
+            savedDecisions.take(5).forEach { decision ->
                 Row(
+                    verticalAlignment = Alignment.CenterVertically,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 16.dp, vertical = 14.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
+                        .padding(vertical = 4.dp)
+                        .clip(RoundedCornerShape(14.dp))
+                        .background(CinemaSurface)
+                        .clickable { onMovieFlexClick(decision.movie) }
+                        .padding(12.dp)
+                        .testTag("home_saved_decision_${decision.id}")
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
-                        Text(
-                            text = if (isDarkTheme) "🌙 Koyu Tema: Noir Sinema" else "☀️ Açık Tema: Matine Fildişi",
-                            fontSize = 14.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = TextPrimary
-                        )
-                        Text(
-                            text = "Sinematik renk paletini tek dokunuşla değiştir",
-                            fontSize = 11.sp,
-                            color = TextSecondary
-                        )
+                        Text(decision.movie.title, fontSize = 14.sp, fontWeight = FontWeight.Bold, color = TextPrimary, maxLines = 1)
+                        Text("${decision.dateText} • ${decision.mode}", fontSize = 11.sp, color = TextSecondary, maxLines = 1)
                     }
-                    Surface(
-                        color = PopcornGold.copy(alpha = 0.18f),
-                        shape = RoundedCornerShape(10.dp)
+                    IconButton(
+                        onClick = { shareTargetMovie = decision.movie },
+                        modifier = Modifier.size(40.dp).testTag("home_decision_share_${decision.id}")
                     ) {
-                        Text(
-                            text = if (isDarkTheme) "Açığa Geç" else "Koyuya Geç",
-                            fontSize = 12.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = PopcornGold,
-                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
-                        )
+                        Icon(Icons.Default.Share, contentDescription = "Seçilen filmi paylaş", tint = PopcornGold, modifier = Modifier.size(18.dp))
                     }
                 }
             }
 
-            Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(14.dp))
 
             // Home Screen Widget Quick-Pin Card
             val profileContext = LocalContext.current
@@ -464,13 +521,13 @@ fun ProfileScreen(
                         .testTag("profile_watch_later_section")
                 ) {
                     Text(
-                        text = "🔖 Daha Sonra İzle (${watchLaterMovies.size})",
+                        text = "🎟️ İzlenecekler (${watchLaterMovies.size})",
                         fontSize = 16.sp,
                         fontWeight = FontWeight.Black,
                         color = TextPrimary
                     )
                     Text(
-                        text = "Bir afişe dokun: fragmanı izle ya da çarka ekle",
+                        text = "İzlediğinde \"İzlendi\"ye bas, izlenenlere taşınsın. Afişe dokun: fragman ya da çarka ekle",
                         fontSize = 12.sp,
                         color = TextSecondary
                     )
@@ -504,6 +561,21 @@ fun ProfileScreen(
                                     color = TextPrimary,
                                     maxLines = 2,
                                     overflow = TextOverflow.Ellipsis
+                                )
+                                Spacer(modifier = Modifier.height(6.dp))
+                                Text(
+                                    text = "✓ İzlendi",
+                                    fontSize = 11.sp,
+                                    fontWeight = FontWeight.Black,
+                                    color = Color.White,
+                                    textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .clip(RoundedCornerShape(999.dp))
+                                        .background(Color(0xFFE8336A))
+                                        .clickable(onClickLabel = "${movie.title} izlendi olarak işaretle") { onMarkWatchLaterWatched(movie) }
+                                        .padding(vertical = 6.dp)
+                                        .testTag("watch_later_mark_watched_${movie.id}")
                                 )
                             }
                         }
@@ -693,7 +765,7 @@ fun ProfileScreen(
             ) {
                 Column(modifier = Modifier.weight(1f).padding(end = 8.dp)) {
                     Text(
-                        text = "İzlediğim Filmler",
+                        text = "İzlediklerim",
                         fontSize = 17.sp,
                         fontWeight = FontWeight.Bold,
                         color = TextPrimary
@@ -709,7 +781,7 @@ fun ProfileScreen(
                     shape = RoundedCornerShape(8.dp)
                 ) {
                     Text(
-                        text = "${watchedMovies.size} Film",
+                        text = "${watchedFilmCount} Film • ${watchedSeriesCount} Dizi",
                         fontSize = 12.sp,
                         fontWeight = FontWeight.Bold,
                         color = PopcornGold,
@@ -720,10 +792,42 @@ fun ProfileScreen(
                 }
             }
 
+            Spacer(modifier = Modifier.height(10.dp))
+            // Filmler / Diziler ayrımı (dizi kimlikleri "tv" ile başlar)
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(CinemaSurface, RoundedCornerShape(12.dp))
+                    .padding(4.dp)
+                    .testTag("profile_watched_kind_tabs")
+            ) {
+                listOf(0 to "Tümü (${watchedMovies.size})", 1 to "Filmler ($watchedFilmCount)", 2 to "Diziler ($watchedSeriesCount)")
+                    .forEach { (idx, label) ->
+                        val selected = watchedKindTab == idx
+                        Box(
+                            contentAlignment = Alignment.Center,
+                            modifier = Modifier
+                                .weight(1f)
+                                .height(36.dp)
+                                .clip(RoundedCornerShape(9.dp))
+                                .background(if (selected) PopcornGold else Color.Transparent)
+                                .clickable { watchedKindTab = idx }
+                                .testTag("profile_watched_tab_$idx")
+                        ) {
+                            Text(
+                                label,
+                                fontSize = 12.sp,
+                                fontWeight = if (selected) FontWeight.Black else FontWeight.SemiBold,
+                                color = if (selected) MaterialTheme.colorScheme.onPrimary else TextSecondary,
+                                maxLines = 1
+                            )
+                        }
+                    }
+            }
             Spacer(modifier = Modifier.height(12.dp))
         }
 
-        if (watchedMovies.isEmpty()) {
+        if (shownWatched.isEmpty()) {
             item {
                 Card(
                     modifier = Modifier
@@ -742,7 +846,11 @@ fun ProfileScreen(
                         Text(text = "🎞️", fontSize = 36.sp)
                         Spacer(modifier = Modifier.height(10.dp))
                         Text(
-                            text = "Henüz izlediğin bir film yok",
+                            text = when (watchedKindTab) {
+                                2 -> "Henüz izlediğin bir dizi yok"
+                                1 -> "Henüz izlediğin bir film yok"
+                                else -> "Henüz izlediğin bir film ya da dizi yok"
+                            },
                             fontSize = 15.sp,
                             fontWeight = FontWeight.Bold,
                             color = TextPrimary
@@ -759,7 +867,7 @@ fun ProfileScreen(
                 }
             }
         } else {
-            items(watchedMovies, key = { it.movieId }) { watched ->
+            items(shownWatched, key = { it.movieId }) { watched ->
                 val isFav = watched.isFavorite || favoriteMovieIds.contains(watched.movieId)
                 WatchedMovieCard(
                     watched = watched,
@@ -776,8 +884,6 @@ fun ProfileScreen(
 
         item {
             Spacer(modifier = Modifier.height(20.dp))
-            com.example.ui.components.ProfileSettingsSection()
-            Spacer(modifier = Modifier.height(16.dp))
             DataSourceAttributionCard()
             Spacer(modifier = Modifier.height(40.dp))
         }

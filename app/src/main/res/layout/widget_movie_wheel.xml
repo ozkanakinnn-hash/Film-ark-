@@ -48,7 +48,7 @@
                 android:letterSpacing="0.12"
                 android:maxLines="1"
                 android:text="GÜNÜN ÖNERİSİ"
-                android:textColor="#E9B949"
+                android:textColor="#E8336A"
                 android:textSize="10sp"
                 android:textStyle="bold" />
 
@@ -60,7 +60,7 @@
                 android:ellipsize="end"
                 android:maxLines="1"
                 android:text="Yıldızlararası"
-                android:textColor="#F6F2EA"
+                android:textColor="#E8E2E6"
                 android:textSize="17sp"
                 android:textStyle="bold" />
 
@@ -72,7 +72,7 @@
                 android:ellipsize="end"
                 android:maxLines="1"
                 android:text="2014 • Bilim Kurgu / Macera • 169 dk"
-                android:textColor="#9A948B"
+                android:textColor="#9B9699"
                 android:textSize="11sp" />
 
             <!-- Sade tasarımda gizli; sağlayıcı geriye dönük uyumluluk için metni yine yazar -->
@@ -90,7 +90,7 @@
             android:layout_gravity="top"
             android:layout_marginStart="8dp"
             android:text="★ 8.7"
-            android:textColor="#E9B949"
+            android:textColor="#E8336A"
             android:textSize="12sp"
             android:textStyle="bold" />
 
@@ -122,7 +122,7 @@
             android:gravity="center"
             android:maxLines="1"
             android:text="Çarkı Çevir"
-            android:textColor="#0B0A0F"
+            android:textColor="#FFFFFF"
             android:textSize="13sp"
             android:textStyle="bold" />
 
@@ -138,7 +138,7 @@
             android:gravity="center"
             android:maxLines="1"
             android:text="Günün Filmi"
-            android:textColor="#F6F2EA"
+            android:textColor="#E8E2E6"
             android:textSize="12sp"
             android:textStyle="bold" />
     </LinearLayout>

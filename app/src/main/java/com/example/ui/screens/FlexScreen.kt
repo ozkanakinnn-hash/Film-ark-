@@ -99,16 +99,16 @@ private fun rememberFlexThemes(): List<FlexThemeOption> {
     return remember(crimson, gold, teal, rose, emerald) {
         listOf(
             FlexThemeOption(
-                name = "Noir Sinema",
+                name = "Neon Sinema",
                 borderColors = listOf(crimson, gold, teal),
                 backgroundColors = listOf(Color(0xFF261219), Color(0xFF151218), Color(0xFF0A0A0E)),
-                accentColor = Color(0xFFE9B949)
+                accentColor = Color(0xFFE8336A)
             ),
             FlexThemeOption(
                 name = "Kadife Prömiyer",
                 borderColors = listOf(rose, gold),
                 backgroundColors = listOf(Color(0xFF3A0E1B), Color(0xFF1F0A12), Color(0xFF0D0609)),
-                accentColor = Color(0xFFE45A6F)
+                accentColor = Color(0xFFFF5C8A)
             ),
             FlexThemeOption(
                 name = "Zümrüt Teal",
@@ -119,7 +119,7 @@ private fun rememberFlexThemes(): List<FlexThemeOption> {
             FlexThemeOption(
                 name = "Altın Gala",
                 borderColors = listOf(Color(0xFFFFDF00), Color(0xFFD97706)),
-                backgroundColors = listOf(Color(0xFF332005), Color(0xFF1F1202), Color(0xFF0D0701)),
+                backgroundColors = listOf(Color(0xFF3A0E1C), Color(0xFF22091A), Color(0xFF09090D)),
                 accentColor = Color(0xFFFFD700)
             )
         )

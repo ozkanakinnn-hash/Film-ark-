@@ -32,60 +32,54 @@ data class CinemaPalette(
 )
 
 /**
- * Koyu Tema — "Noir Sinema 2.0": Neredeyse siyah salon zemini, tek ana vurgu olarak
- * şampanya altını; kızıl yalnızca logo/işaretçi, teal yalnızca onay durumları için.
+ * Koyu Tema — "Neon Sinema": #09090D salon zemini, tek ana vurgu neon fuşya (#B51F4B ailesi),
+ * koyu bordo (#65152D) ve derin petrol mavisi (#123A3B) yalnızca ışık/gradyan katmanlarında.
+ * (Token adları tarihsel: `marqueeGold` = ana vurgu.) Kaynak: branding/neon-paket/KULLANIM_NOTLARI.txt
  */
 val DarkCinemaPalette = CinemaPalette(
     isDark = true,
-    background = Color(0xFF0B0B0F),
-    surface = Color(0xFF141319),
-    surfaceVariant = Color(0xFF1C1B22),
-    border = Color(0xFF26242C),
-    marqueeGold = Color(0xFFE9B949),
-    marqueeGoldDark = Color(0xFFC49222),
-    velvetCrimson = Color(0xFFD63447),
-    rosePremiere = Color(0xFFE45A6F),
-    filmTeal = Color(0xFF2EC4B6),
+    background = Color(0xFF09090D),
+    surface = Color(0xFF131117),
+    surfaceVariant = Color(0xFF1C171F),
+    border = Color(0xFF2C2129),
+    // Küçük metinde okunabilsin diye vurgu, #B51F4B'nin parlak neon tonu (zeminle kontrast ≈ 5:1)
+    marqueeGold = Color(0xFFE8336A),
+    marqueeGoldDark = Color(0xFFB51F4B),
+    velvetCrimson = Color(0xFFB51F4B),
+    rosePremiere = Color(0xFFFF5C8A),
+    filmTeal = Color(0xFF3CC7C0),
     emeraldTicket = Color(0xFF22C55E),
     vetoRed = Color(0xFFEF4444),
-    textPrimary = Color(0xFFF6F2EA),
-    textSecondary = Color(0xFFABA49A),
-    textMuted = Color(0xFF7A746C),
-    heroGradientStart = Color(0xFF1D1A20),
-    heroGradientEnd = Color(0xFF121116),
-    calloutSurface = Color(0xFF17161C),
-    selectedChipFill = Color(0xFF2A2418),
+    textPrimary = Color(0xFFE8E2E6),
+    textSecondary = Color(0xFF9B9699),
+    textMuted = Color(0xFF6F6A6D),
+    heroGradientStart = Color(0xFF3A0E1C),
+    heroGradientEnd = Color(0xFF0C1A1B),
+    calloutSurface = Color(0xFF16121A),
+    selectedChipFill = Color(0xFF3A0F1E),
     onAccentTeal = Color(0xFF041F1C),
     onAccentCrimson = Color(0xFFFFFFFF)
 )
 
 /**
- * Açık Tema — "Matine Fildişi": Sıcak selüloit kremi, klasik afiş kağıdı beyazı,
- * koyu bordo perde tonu, yanık kehribar altını ve derin sinematik teal.
+ * Açık tema kaldırıldı (tek tasarım kimliği: Neon Sinema). Eski çağrılar için takma ad.
  */
-val LightCinemaPalette = CinemaPalette(
-    isDark = false,
-    background = Color(0xFFF9F4EC),
-    surface = Color(0xFFFFFFFF),
-    surfaceVariant = Color(0xFFEFE7DA),
-    border = Color(0xFFD9CDBD),
-    marqueeGold = Color(0xFFB45309),
-    marqueeGoldDark = Color(0xFF92400E),
-    velvetCrimson = Color(0xFF9F1239),
-    rosePremiere = Color(0xFFBE185D),
-    filmTeal = Color(0xFF0F766E),
-    emeraldTicket = Color(0xFF15803D),
-    vetoRed = Color(0xFFDC2626),
-    textPrimary = Color(0xFF1C1917),
-    textSecondary = Color(0xFF57534E),
-    textMuted = Color(0xFF78716C),
-    heroGradientStart = Color(0xFFF6E8D6),
-    heroGradientEnd = Color(0xFFECE0CE),
-    calloutSurface = Color(0xFFF3ECE1),
-    selectedChipFill = Color(0xFFF8E1E6),
-    onAccentTeal = Color(0xFFFFFFFF),
-    onAccentCrimson = Color(0xFFFFFFFF)
-)
+val LightCinemaPalette = DarkCinemaPalette
+
+/** Neon Sinema marka tonları (KULLANIM_NOTLARI.txt). Sabit marka renkleri gerektiğinde bunları kullan. */
+object NeonBrand {
+    val Noir = Color(0xFF09090D)
+    val Bordo = Color(0xFF65152D)
+    val Fuchsia = Color(0xFFB51F4B)
+    /** Küçük metin/ince çizgi için fuşyanın parlak neon tonu. */
+    val FuchsiaGlow = Color(0xFFE8336A)
+    val Petrol = Color(0xFF123A3B)
+    val PetrolGlow = Color(0xFF3CC7C0)
+    val Title = Color(0xFFE8E2E6)
+    val Secondary = Color(0xFF9B9699)
+    /** Yıldız/puan simgesi (yalnızca puan göstergesi). */
+    val Star = Color(0xFFF5B83D)
+}
 
 val LocalCinemaPalette = staticCompositionLocalOf { DarkCinemaPalette }
 
@@ -167,16 +161,16 @@ val TextMuted: Color
     @ReadOnlyComposable
     get() = LocalCinemaPalette.current.textMuted
 
-// Cinematic Wheel slice colors (warm Hollywood film-grade palette)
+// Çark dilimi yedek renkleri (afiş yüklenemezse): neon bordo / petrol / fuşya ailesi
 val WheelColors = listOf(
-    Color(0xFFB91C1C), // Velvet Theater Red
-    Color(0xFFD97706), // Marquee Amber Gold
-    Color(0xFF0F766E), // Hollywood Teal
-    Color(0xFF9F1239), // Burgundy Premiere
-    Color(0xFF15803D), // Emerald Ticket
-    Color(0xFF1D4ED8), // Midnight IMAX Blue
-    Color(0xFFC2410C), // Tungsten Burnt Orange
-    Color(0xFF334155), // Noir Slate
-    Color(0xFFCA8A04), // Oscar Brass
-    Color(0xFF0E7490)  // Deep Cyan Grade
+    Color(0xFF65152D),
+    Color(0xFF123A3B),
+    Color(0xFFB51F4B),
+    Color(0xFF2A0F1B),
+    Color(0xFF0F2425),
+    Color(0xFF8E1739),
+    Color(0xFF1B4D4E),
+    Color(0xFF3A0E1C),
+    Color(0xFF7A1A36),
+    Color(0xFF163F40)
 )

@@ -88,7 +88,7 @@ enum class SocialPlatform(
     TWITTER_X("x_twitter", "X (Twitter)", "🐦", "com.twitter.android", 0xFF1D9BF0),
     TELEGRAM("telegram", "Telegram", "✈️", "org.telegram.messenger", 0xFF229ED9),
     FACEBOOK("facebook", "Facebook", "📘", "com.facebook.katana", 0xFF1877F2),
-    SYSTEM_MORE("system_more", "Diğerleri", "🚀", null, 0xFFE9B949)
+    SYSTEM_MORE("system_more", "Diğerleri", "🚀", null, 0xFFE8336A)
 }
 
 fun buildMovieShareText(
@@ -108,6 +108,8 @@ fun buildMovieShareText(
         appendLine("🎭 Tür: ${movie.genre}")
         appendLine("⭐️ Puan: ${movie.imdb} • ⏱ ${movie.durationLabel()}")
         if (platformLine.isNotEmpty()) appendLine(platformLine)
+        movie.resolvedPosterUrl()?.let { appendLine("🖼 Afiş: ${it.replace("/w500/", "/original/")}") }
+        movie.tmdbDetailUrl()?.let { appendLine("🔗 Detay: $it") }
         appendLine()
         append("Sen de film çarkını çevir: Ne İzlesek?")
     }.trim()
@@ -725,3 +727,15 @@ private fun PlatformShareGrid(
     }
 }
 
+
+
+/** Filmin TMDB detay sayfası (dizi kimlikleri "tv" ile başlar). TMDB kimliği yoksa null. */
+fun Movie.tmdbDetailUrl(): String? {
+    val id = tmdbId ?: return null
+    return if (isSeries) "https://www.themoviedb.org/tv/$id" else "https://www.themoviedb.org/movie/$id"
+}
+
+/** Sonuç kartındaki "Paylaş": telefonun kendi paylaşım menüsü (afiş görseli + metin + bağlantılar). */
+fun shareMovieNative(context: Context, movie: Movie) {
+    shareMovieToPlatform(context, movie, SocialPlatform.SYSTEM_MORE)
+}

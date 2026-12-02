@@ -24,3 +24,16 @@ git checkout -b eski-tasarim origin/kurtarma/tasarim-oncesi   # eski hali ayrı 
 ```
 
 Not: `versionCode`/uygulama kimliği bu tasarım değişikliğinde değişmedi; geri dönüş mağaza sürümünü etkilemez.
+
+## Telefondaki sürüm (Neon Sinema öncesi)
+Kullanıcının telefonundaki sürüm de ayrı bir dalda saklanıyor:
+
+- **Dal:** `kurtarma/telefon-surumu`
+- **Commit:** `92b25d2` ("Sinematik sonuç kartı…"; bilet ana sayfa, altın-kızıl palet, gömülü fragman oynatıcısı)
+
+O hale dönmek için: "Telefon sürümüne geri döndür" demen yeterli; aynı yöntemlerle (önce `git revert`,
+gerekirse yalnızca `app/src/main` dosyaları) `kurtarma/telefon-surumu` dalından geri alınır.
+
+## Neon Sinema (Aralık 2026)
+Geçerli tasarım: kullanıcının "Neon Sinema" görsel paketi (`branding/neon-paket/`). Yalnızca koyu tema,
+neon fuşya / bordo / petrol palet, yeni logo ve simgeler, afişli karar çarkı. Ayrıntılar `CLAUDE.md`'de.

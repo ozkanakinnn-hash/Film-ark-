@@ -40,6 +40,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -72,7 +73,8 @@ import com.example.ui.theme.TextSecondary
 fun MovieDetailSheet(
     movie: Movie,
     onDismiss: () -> Unit,
-    onAddToWheel: () -> Unit,
+    /** null ise "Çarka Ekle" gizlenir (ör. henüz vizyona girmemiş filmler). */
+    onAddToWheel: (() -> Unit)?,
     isInWatchLater: Boolean = false,
     onToggleWatchLater: (() -> Unit)? = null
 ) {
@@ -80,6 +82,11 @@ fun MovieDetailSheet(
     LaunchedEffect(movie.id) { enter.animateTo(1f, tween(CinemaMotion.DurationLong, easing = CinemaMotion.EmphasizedDecelerate)) }
     val shape = RoundedCornerShape(28.dp)
     val gold = CinemaTheme.colors.marqueeGold
+    // Afişin baskın renginden üretilen atmosfer (yüklenene kadar marka fuşyası)
+    val posterAccent by androidx.compose.animation.animateColorAsState(
+        rememberPosterAccent(movie), tween(600), label = "detail_accent"
+    )
+    val detailScroll = rememberScrollState()
 
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         Box(
@@ -95,12 +102,19 @@ fun MovieDetailSheet(
                 }
                 .clip(shape)
                 .background(CinemaSurface)
-                .border(1.dp, Brush.verticalGradient(listOf(gold.copy(alpha = 0.7f), CinemaBorder)), shape)
+                .background(
+                    Brush.verticalGradient(
+                        0f to posterAccent.copy(alpha = 0.34f),
+                        0.45f to posterAccent.copy(alpha = 0.10f),
+                        1f to com.example.ui.theme.NeonBrand.Petrol.copy(alpha = 0.22f)
+                    )
+                )
+                .border(1.dp, Brush.verticalGradient(listOf(posterAccent.copy(alpha = 0.8f), gold.copy(alpha = 0.35f), CinemaBorder)), shape)
                 .testTag("movie_detail_sheet")
         ) {
-            Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
-                // Afiş başlığı
-                Box(modifier = Modifier.fillMaxWidth().height(300.dp)) {
+            Column(modifier = Modifier.verticalScroll(detailScroll)) {
+                // Afiş başlığı (Parallax: kaydırınca afiş daha yavaş hareket eder)
+                Box(modifier = Modifier.fillMaxWidth().height(300.dp).clip(RoundedCornerShape(0.dp))) {
                     MoviePosterImage(
                         title = movie.title,
                         posterPath = movie.posterPath,
@@ -110,12 +124,12 @@ fun MovieDetailSheet(
                         year = movie.year,
                         cornerRadius = 0.dp,
                         testTag = "movie_detail_poster",
-                        modifier = Modifier.fillMaxSize()
+                        modifier = Modifier.fillMaxSize().parallax({ detailScroll.value }, 0.45f)
                     )
                     Box(
                         modifier = Modifier
                             .fillMaxSize()
-                            .background(Brush.verticalGradient(0.55f to Color.Transparent, 1f to CinemaSurface))
+                            .background(Brush.verticalGradient(0.45f to Color.Transparent, 0.8f to posterAccent.copy(alpha = 0.18f), 1f to CinemaSurface))
                     )
                     IconButton(
                         onClick = onDismiss,
@@ -128,7 +142,7 @@ fun MovieDetailSheet(
                     ) {
                         Icon(Icons.Default.Close, contentDescription = "Kapat", tint = Color.White)
                     }
-                    Surface(
+                    if (movie.imdb > 0.0) Surface(
                         color = Color.Black.copy(alpha = 0.55f),
                         shape = RoundedCornerShape(999.dp),
                         modifier = Modifier
@@ -136,7 +150,7 @@ fun MovieDetailSheet(
                             .padding(12.dp)
                     ) {
                         Row(modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp), verticalAlignment = Alignment.CenterVertically) {
-                            Icon(Icons.Default.Star, contentDescription = null, tint = Color(0xFFE9B949), modifier = Modifier.size(14.dp))
+                            Icon(Icons.Default.Star, contentDescription = null, tint = com.example.ui.theme.NeonBrand.Star, modifier = Modifier.size(14.dp))
                             Spacer(Modifier.width(4.dp))
                             Text("${movie.imdb}", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 13.sp)
                         }
@@ -212,7 +226,7 @@ fun MovieDetailSheet(
                                 )
                                 Spacer(Modifier.width(6.dp))
                                 Text(
-                                    if (isInWatchLater) "Listende" else "Daha Sonra İzle",
+                                    if (isInWatchLater) "İzleneceklerde" else "İzlenecek",
                                     color = TextPrimary,
                                     fontWeight = FontWeight.Bold,
                                     fontSize = 13.sp,
@@ -220,7 +234,7 @@ fun MovieDetailSheet(
                                 )
                             }
                         }
-                        Button(
+                        if (onAddToWheel != null) Button(
                             onClick = onAddToWheel,
                             shape = RoundedCornerShape(14.dp),
                             colors = ButtonDefaults.buttonColors(containerColor = PopcornGold),

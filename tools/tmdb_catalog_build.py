@@ -24,7 +24,7 @@ import time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from tmdb_poster_sync import CATALOG, ROOT, api_get, parse_catalog  # noqa: E402
 
-GENERATED = os.path.join(ROOT, "app/src/main/java/com/example/data/repository/GeneratedMovies.kt")
+GENERATED = os.path.join(ROOT, "shared/src/commonMain/kotlin/com/example/data/repository/GeneratedMovies.kt")
 CHUNK = 25  # JVM metot boyutu sınırına takılmamak için parça başına film
 
 GENRE_TR = {
@@ -162,7 +162,7 @@ def candidates(limit, exclude):
                         **{"vote_count.gte": 500}))
     seen, order = set(exclude), []
     page = 1
-    while len(order) < limit and page <= 4:
+    while len(order) < limit and page <= 8:
         for q in queries:
             data = api_get("/discover/movie", language="tr-TR", include_adult="false", page=page, **q)
             for r in data.get("results", []):
@@ -184,7 +184,7 @@ def write_generated(movies):
            "// BU DOSYA OTOMATİK ÜRETİLMİŞTİR: python3 tools/tmdb_catalog_build.py",
            "// Elle düzenlemeyin; değişiklikler bir sonraki üretimde kaybolur.",
            "// Film bilgileri ve posterler: TMDB. Platform bilgileri: JustWatch (TMDB üzerinden).",
-           "internal object GeneratedMovies {",
+           "object GeneratedMovies {",
            "    val movies: List<Movie> by lazy {",
            "        " + " + ".join(f"part{i + 1}()" for i in range(len(parts))),
            "    }", ""]
@@ -260,7 +260,7 @@ def patch_curated():
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--limit", type=int, default=200)
+    ap.add_argument("--limit", type=int, default=400)
     args = ap.parse_args()
 
     titles = patch_curated()
@@ -270,6 +270,14 @@ def main():
 
     curated_ids = {r["tmdbId"] for r in json.load(open(os.path.join(ROOT, "tools/tmdb_poster_report.json"), encoding="utf-8"))}
     ids = candidates(args.limit + 160, curated_ids)
+    priority_set = set()
+    # Vitrin listeleri (tools/tmdb_highlights_build.py): popüler ve "en kötü" filmler kataloğa öncelikle girer
+    hl_path = os.path.join(ROOT, "tools/highlights.json")
+    if os.path.exists(hl_path):
+        hl = json.load(open(hl_path, encoding="utf-8"))
+        priority = [i for i in hl.get("popularMovies", []) + hl.get("worstMovies", []) if i not in curated_ids]
+        priority_set.update(priority)
+        ids = list(dict.fromkeys(priority + ids))
     movies = []
     by_collection = {}
     for tid in ids:
@@ -279,6 +287,8 @@ def main():
         if not d.get("runtime") or d["runtime"] < 70 or len((d.get("overview") or "").strip()) < 60:
             continue
         coll = (d.get("belongs_to_collection") or {}).get("id")
+        if tid in priority_set:
+            coll = None  # popüler/en kötü listesindeki filmler seri kuralından muaf
         if coll:
             # Seriler çarkı tek tipleştirmesin: her seriden yalnızca en yüksek puanlı tek film
             if coll in curated_collections:

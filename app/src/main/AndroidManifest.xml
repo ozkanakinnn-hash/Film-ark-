@@ -33,6 +33,7 @@
             </intent-filter>
         </activity>
 
+
         <!-- Çökme raporu: ayrı süreçte, Compose kullanmayan basit ekran -->
         <activity
             android:name=".crash.CrashReportActivity"

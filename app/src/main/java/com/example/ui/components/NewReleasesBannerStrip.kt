@@ -1,5 +1,8 @@
 package com.example.ui.components
 
+import androidx.compose.runtime.remember
+import androidx.compose.foundation.LocalIndication
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.animation.core.withInfiniteAnimationFrameNanos
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.gestures.scrollBy
@@ -29,9 +32,6 @@ import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
-import com.example.ui.theme.TextMuted
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.minimumInteractiveComponentSize
@@ -68,6 +68,7 @@ import com.example.ui.theme.NeonPink
 import com.example.ui.theme.NeonPurple
 import com.example.ui.theme.PopcornGold
 import com.example.ui.theme.TextPrimary
+import com.example.ui.theme.TextMuted
 import com.example.ui.theme.TextSecondary
 
 @Composable
@@ -110,49 +111,26 @@ fun NewReleasesBannerStrip(
         }
     }
 
-    // Noir 2.0: kartsız, sade bölüm — başlık satırı + kenardan taşan afiş şeridi
     Column(
         modifier = modifier
             .fillMaxWidth()
             .testTag("new_releases_strip_section")
     ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 20.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    text = "Yeni çıkanlar",
-                    style = MaterialTheme.typography.headlineSmall,
-                    color = TextPrimary
-                )
-                Text(
-                    text = "Güncelleme: $lastUpdatedDate",
-                    fontSize = 12.sp,
-                    color = TextMuted,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.testTag("new_releases_date_badge")
-                )
-            }
-            IconButton(
-                onClick = onRefreshClick,
-                modifier = Modifier
-                    .minimumInteractiveComponentSize()
-                    .size(40.dp)
-                    .background(CinemaSurface, CircleShape)
-                    .border(1.dp, CinemaBorder, CircleShape)
-                    .testTag("new_releases_refresh_button")
-            ) {
-                Icon(
-                    imageVector = Icons.Default.Refresh,
-                    contentDescription = "Yeni çıkanlar listesini güncelle",
-                    tint = TextSecondary,
-                    modifier = Modifier.size(18.dp)
-                )
-            }
+        // Noir 2.0 başlık: tek satır başlık + sessiz alt satır (tarih)
+        Column(modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp)) {
+            Text(
+                text = "Öne çıkanlar",
+                style = androidx.compose.material3.MaterialTheme.typography.headlineSmall,
+                color = TextPrimary,
+                maxLines = 1
+            )
+            Text(
+                text = "Haftalık güncel · $lastUpdatedDate",
+                fontSize = 12.5.sp,
+                color = TextMuted,
+                maxLines = 1,
+                modifier = Modifier.testTag("new_releases_date_badge")
+            )
         }
 
         Spacer(modifier = Modifier.height(14.dp))
@@ -188,49 +166,76 @@ private fun NewReleasePosterCard(
     movie: Movie,
     onClick: () -> Unit
 ) {
-    Column(
+    val isRecentlyAdded = movie.addedDateKey != null
+    val badgeText = if (isRecentlyAdded) "SON EKLENEN" else "POPÜLER"
+
+    val zoom = remember { MutableInteractionSource() }
+    Card(
         modifier = Modifier
             .width(112.dp)
+            .posterZoom(zoom)
             .clip(RoundedCornerShape(14.dp))
-            .clickable { onClick() }
+            .clickable(interactionSource = zoom, indication = LocalIndication.current) { onClick() }
             .semantics(mergeDescendants = true) {}
-            .testTag("new_release_card_${movie.id}")
+            .testTag("new_release_card_${movie.id}"),
+        shape = RoundedCornerShape(14.dp),
+        colors = CardDefaults.cardColors(containerColor = Color.Transparent)
     ) {
-        MoviePosterImage(
-            title = movie.title,
-            posterPath = movie.posterPath,
-            posterUrl = movie.posterUrl,
-            accentColorHex = movie.colorHex,
-            genre = movie.genre,
-            year = movie.year,
-            cornerRadius = 14.dp,
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(166.dp)
-        )
-        Spacer(modifier = Modifier.height(8.dp))
-        Text(
-            text = movie.title,
-            fontSize = 13.sp,
-            fontWeight = FontWeight.SemiBold,
-            color = TextPrimary,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis
-        )
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(
-                text = "★ ${movie.imdb}",
-                fontSize = 11.5.sp,
-                fontWeight = FontWeight.Bold,
-                color = PopcornGold
-            )
-            Text(
-                text = " · ${movie.genre.substringBefore(" /").substringBefore(",")}",
-                fontSize = 11.5.sp,
-                color = TextMuted,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
+        Column(modifier = Modifier.fillMaxWidth()) {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(166.dp)
+            ) {
+                MoviePosterImage(
+                    title = movie.title,
+                    posterPath = movie.posterPath,
+                    posterUrl = movie.posterUrl,
+                    accentColorHex = movie.colorHex,
+                    genre = movie.genre,
+                    year = movie.year,
+                    cornerRadius = 12.dp,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(166.dp)
+                )
+
+                // Durum etiketi: koyu cam zemin + tek vurgu (altın); renkli hap yok
+                Text(
+                    text = badgeText,
+                    fontSize = 9.5.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = if (isRecentlyAdded) EmeraldGreen else PopcornGold,
+                    modifier = Modifier
+                        .align(Alignment.TopStart)
+                        .padding(8.dp)
+                        .background(Color(0xD909090D), RoundedCornerShape(8.dp))
+                        .padding(horizontal = 7.dp, vertical = 3.dp)
+                )
+            }
+
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 2.dp, vertical = 6.dp)
+            ) {
+                Text(
+                    text = movie.title,
+                    fontSize = 13.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    color = TextPrimary,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+                Spacer(modifier = Modifier.height(2.dp))
+                Text(
+                    text = "★ ${movie.imdb}  ·  ${movie.platforms.firstOrNull() ?: movie.genre.substringBefore(" /")}",
+                    fontSize = 11.5.sp,
+                    color = TextMuted,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
         }
     }
 }

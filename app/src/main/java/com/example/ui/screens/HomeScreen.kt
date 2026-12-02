@@ -30,6 +30,10 @@ import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Share
+import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.LocalFireDepartment
+import androidx.compose.material.icons.filled.Tv
+import androidx.compose.material.icons.filled.SentimentDissatisfied
 import androidx.compose.material.icons.automirrored.filled.FormatListBulleted
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -99,6 +103,10 @@ fun HomeScreen(
     watchLaterIds: List<String> = emptyList(),
     onToggleWatchLater: (Movie) -> Unit = {},
     onToggleTheme: () -> Unit = {},
+    onSettingsClick: () -> Unit = {},
+    personalPicks: List<Movie> = emptyList(),
+    smartWheelLists: List<com.example.data.model.CustomWheelList> = emptyList(),
+    onSpinSmartList: (String) -> Unit = {},
     onSoloClick: () -> Unit,
     onCompareClick: () -> Unit = {},
     onCustomListsClick: () -> Unit = {},
@@ -157,16 +165,24 @@ fun HomeScreen(
                         .semantics(mergeDescendants = true) { contentDescription = "Ne İzlesek? logosu" }
                         .testTag("home_brand_logo")
                 ) {
+                    // Marka alanı: neon logo simgesi + "NE İZLESEK?" (küçük boyutta okunaklı olsun diye
+                    // kelime logosu metinle çizilir; görsel yatay varyant: R.drawable.brand_logo_horizontal)
                     Image(
                         painter = painterResource(R.drawable.brand_mark),
                         contentDescription = null,
-                        modifier = Modifier.height(30.dp)
+                        contentScale = androidx.compose.ui.layout.ContentScale.Fit,
+                        modifier = Modifier.height(34.dp)
                     )
-                    Spacer(Modifier.width(10.dp))
+                    Spacer(Modifier.width(8.dp))
                     Text(
-                        text = "Ne İzlesek?",
-                        style = MaterialTheme.typography.titleLarge,
-                        fontWeight = FontWeight.Bold,
+                        text = androidx.compose.ui.text.buildAnnotatedString {
+                            append("NE ")
+                            pushStyle(androidx.compose.ui.text.SpanStyle(color = colors.marqueeGold))
+                            append("İZLESEK?")
+                            pop()
+                        },
+                        style = MaterialTheme.typography.titleLarge.copy(letterSpacing = 0.5.sp),
+                        fontWeight = FontWeight.Black,
                         color = colors.textPrimary
                     )
                 }
@@ -177,10 +193,10 @@ fun HomeScreen(
                     modifier = Modifier.testTag("home_search_button")
                 )
                 NoirIconButton(
-                    icon = if (isDarkTheme) Icons.Default.LightMode else Icons.Default.DarkMode,
-                    contentDescription = if (isDarkTheme) "Açık Temaya Geç" else "Koyu Temaya Geç",
-                    onClick = onToggleTheme,
-                    modifier = Modifier.testTag("theme_toggle_button")
+                    icon = Icons.Default.Settings,
+                    contentDescription = "Ayarlar",
+                    onClick = onSettingsClick,
+                    modifier = Modifier.testTag("home_settings_button")
                 )
                 NoirIconButton(
                     icon = Icons.Default.Person,
@@ -303,7 +319,7 @@ fun HomeScreen(
                         .align(Alignment.BottomStart)
                         .padding(22.dp)
                         .width(150.dp)
-                        .testTag("home_spin_cta")
+                        .testTag("home_spin_filters_button")
                 )
             }
             Spacer(Modifier.height(28.dp))
@@ -319,6 +335,19 @@ fun HomeScreen(
                     // Afişe dokununca önce film kartı açılır; çarka geçiş karttaki "Çarkta Aç" ile
                     onMovieClick = { movie -> detailMovie = movie }
                 )
+                Spacer(Modifier.height(28.dp))
+            }
+        }
+
+        // ── Sana Özel (zevk profiline göre) ────────────────────────
+        if (personalPicks.isNotEmpty()) {
+            item {
+                Box(modifier = Modifier.padding(horizontal = 20.dp)) {
+                    com.example.ui.components.PersonalPicksStrip(
+                        picks = personalPicks,
+                        onMovieClick = { movie -> detailMovie = movie }
+                    )
+                }
                 Spacer(Modifier.height(28.dp))
             }
         }
@@ -342,6 +371,35 @@ fun HomeScreen(
                         subtitle = "İki film yan yana, kazananı sen seç",
                         onClick = onCompareClick,
                         tag = "compare_mode_button"
+                    )
+                    HorizontalDivider(color = colors.border, modifier = Modifier.padding(start = 70.dp))
+                    // Hazır çarklar (haftalık katalogdan otomatik): dokununca o çark çevrilir
+                    val smartById = smartWheelLists.associateBy { it.id }
+                    val popularMovies = com.example.data.repository.SmartWheelLists.POPULAR_MOVIES
+                    val popularSeries = com.example.data.repository.SmartWheelLists.POPULAR_SERIES
+                    val worst = com.example.data.repository.SmartWheelLists.WORST
+                    HomeRouteRow(
+                        icon = Icons.Default.LocalFireDepartment,
+                        title = "Popüler filmler çarkı",
+                        subtitle = "Türkiye'de bu hafta en çok izlenenler · ${smartById[popularMovies]?.movies?.size ?: 12} dilim",
+                        onClick = { onSpinSmartList(popularMovies) },
+                        tag = "home_smart_wheel_$popularMovies"
+                    )
+                    HorizontalDivider(color = colors.border, modifier = Modifier.padding(start = 70.dp))
+                    HomeRouteRow(
+                        icon = Icons.Default.Tv,
+                        title = "Popüler diziler çarkı",
+                        subtitle = "Türkiye'de bu hafta en çok izlenen diziler",
+                        onClick = { onSpinSmartList(popularSeries) },
+                        tag = "home_smart_wheel_$popularSeries"
+                    )
+                    HorizontalDivider(color = colors.border, modifier = Modifier.padding(start = 70.dp))
+                    HomeRouteRow(
+                        icon = Icons.Default.SentimentDissatisfied,
+                        title = "Bunu Niye İzledim?",
+                        subtitle = "Çok izlenen, en düşük puanlı filmler",
+                        onClick = { onSpinSmartList(worst) },
+                        tag = "home_worst_wheel_card"
                     )
                     HorizontalDivider(color = colors.border, modifier = Modifier.padding(start = 70.dp))
                     HomeRouteRow(

@@ -75,6 +75,8 @@ import com.example.data.model.AvailablePlatforms
 import com.example.data.model.CustomWheelList
 import com.example.data.model.Mood
 import com.example.data.model.Movie
+import com.example.data.model.kindNoun
+import com.example.data.model.contentNoun
 import com.example.data.repository.MovieRepository
 import com.example.ui.components.MovieFilterComponent
 import com.example.ui.components.MoviePosterImage
@@ -110,6 +112,7 @@ fun FilterScreen(
     minRating: Double,
     watchedMovieIds: Set<String> = emptySet(),
     customWheelLists: List<CustomWheelList> = emptyList(),
+    smartWheelLists: List<CustomWheelList> = emptyList(),
     onSpinCustomList: (String) -> Unit = {},
     onOpenCustomLists: () -> Unit = {},
     onToggleFilterMode: (Boolean) -> Unit,
@@ -289,7 +292,7 @@ fun FilterScreen(
                         .fillMaxWidth()
                         .testTag("filter_custom_lists_row")
                 ) {
-                    items(customWheelLists, key = { "filter_cl_${it.id}" }) { customList ->
+                    items(smartWheelLists + customWheelLists, key = { "filter_cl_${it.id}" }) { customList ->
                         val accent = Color(customList.accentColorHex)
                         Surface(
                             color = accent.copy(alpha = 0.14f),
@@ -304,7 +307,14 @@ fun FilterScreen(
                                 modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
-                                Text(text = customList.emoji, fontSize = 14.sp)
+                                if (com.example.data.repository.SmartWheelLists.isSmart(customList.id)) {
+                                    Text(text = customList.emoji, fontSize = 14.sp)
+                                } else {
+                                    com.example.ui.components.FilmIconView(
+                                        icon = com.example.ui.components.filmIconForList(customList),
+                                        size = 24.dp
+                                    )
+                                }
                                 Spacer(modifier = Modifier.width(6.dp))
                                 Column {
                                     Text(
@@ -314,7 +324,7 @@ fun FilterScreen(
                                         color = TextPrimary
                                     )
                                     Text(
-                                        text = "${customList.movies.size} Film • Çevir",
+                                        text = "${customList.movies.size} ${customList.movies.contentNoun()} • Çevir",
                                         fontSize = 10.sp,
                                         color = accent,
                                         fontWeight = FontWeight.SemiBold
@@ -647,6 +657,28 @@ fun FilterScreen(
 
             Spacer(modifier = Modifier.height(16.dp))
 
+            // Seçimler bittiğinde hemen çevirmek için: kült bölümüne inmeden çarkı aç
+            Button(
+                onClick = onProceedToWheel,
+                enabled = eligibleMovies.isNotEmpty(),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(56.dp)
+                    .testTag("filter_spin_selected_button"),
+                colors = ButtonDefaults.buttonColors(containerColor = PopcornGold),
+                shape = RoundedCornerShape(16.dp)
+            ) {
+                Text(
+                    text = "▶ Seçtiklerimle Çarkı Çevir • ${eligibleMovies.size} ${eligibleMovies.contentNoun()}",
+                    color = Color.White,
+                    fontWeight = FontWeight.Black,
+                    fontSize = 15.sp,
+                    maxLines = 1
+                )
+            }
+
+            Spacer(modifier = Modifier.height(16.dp))
+
             // Diğer: Kült & Çok İzlenen Filmler (Platformlarda Olmasa da Göster)
             Card(
                 modifier = Modifier
@@ -943,7 +975,7 @@ fun FilterScreen(
                         }
                         Spacer(modifier = Modifier.height(4.dp))
                         Text(
-                            text = "${eligibleMovies.size} Film Çarka Eklendi 🎡",
+                            text = "${eligibleMovies.size} ${eligibleMovies.contentNoun()} Çarka Eklendi 🎡",
                             fontSize = 16.sp,
                             fontWeight = FontWeight.ExtraBold,
                             color = PopcornGold,

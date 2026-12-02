@@ -105,45 +105,45 @@ object WheelThemeManager {
         val secondary = colorScheme?.secondary ?: palette.velvetCrimson
         val surface = colorScheme?.surface ?: palette.surface
 
-        // Logo paleti: altın (#E9B949), kızıl (#D63447), noir (#0B0A0F)
+        // Neon Sinema paleti: fuşya (#B51F4B / neon #E8336A), bordo (#65152D), petrol (#123A3B), noir (#09090D)
         val brandGold = primary
         val brandCrimson = secondary
-        val noirHubGradient = listOf(Color(0xFF2A2530), Color(0xFF15131A), Color(0xFF0B0A0F))
+        val noirHubGradient = listOf(Color(0xFF3A1226), Color(0xFF16101A), Color(0xFF09090D))
         val needleCrimson = listOf(lerp(brandCrimson, Color.White, 0.22f), brandCrimson, lerp(brandCrimson, Color.Black, 0.25f))
 
         return if (palette.isDark) {
-            // Koyu Tema ("Noir Sinema 2.0"): iki noir ton dönüşümlü; altın yalnızca kazanan dilimde
+            // Neon Sinema: bordo / salon / petrol tonları dönüşümlü (afiş yüklenemezse); vurgu yalnızca kazanan dilimde
             // parlar (WheelCanvas), böylece sonuç tek bakışta okunur.
             val slices = listOf(
-                Color(0xFF221F28),                                  // Noir açık
-                Color(0xFF17161C),                                  // Noir koyu
-                Color(0xFF25222B),                                  // Noir açık (hafif sıcak)
-                Color(0xFF19181E)                                   // Noir koyu (hafif soğuk)
+                Color(0xFF2A0F1B),                                  // Neon bordo
+                Color(0xFF131117),                                  // Salon koyu
+                Color(0xFF0F2425),                                  // Petrol
+                Color(0xFF17121A)                                   // Salon koyu (hafif mor)
             )
 
             WheelVisualTheme(
                 themeId = DARK_THEME_ID,
-                themeLabel = "Noir Sinema Çarkı",
+                themeLabel = "Neon Sinema Çarkı",
                 isDark = true,
                 sliceColors = slices,
-                dividerColor = Color(0xFF0B0B0F),
+                dividerColor = Color(0xFF09090D),
                 outerRimColor = brandGold,
                 outerRimAccentColor = primaryDark,
-                marqueeLitBulbColor = Color(0xFFFFF1CC),
+                marqueeLitBulbColor = Color(0xFFFFD6E2),
                 marqueeDimBulbColor = primaryDark,
                 innerVignetteColor = Color(0x80000000),
                 hubGradientColors = noirHubGradient,
                 hubBorderColor = brandGold,
                 hubCenterAccentColor = brandGold,
                 needleGradientColors = needleCrimson,
-                needleBorderColor = Color(0xFFFFF8E7).copy(alpha = 0.9f),
+                needleBorderColor = Color(0xFFFFF0F4).copy(alpha = 0.9f),
                 needleShadowColor = Color(0x99000000),
                 needlePinColor = Color.Transparent,
                 haloPrimaryColor = brandGold,
                 haloSecondaryColor = brandCrimson,
                 projectorRayColor = brandGold,
                 darkSliceTextColor = Color(0xFF1C1917),
-                lightSliceTextColor = Color(0xFFFFFBF2)
+                lightSliceTextColor = Color(0xFFFFF4F7)
             )
         } else {
             // Açık Tema ("Matine Fildişi"): fildişi ve kum tonları dönüşümlü; vurgu kazanan dilimde
@@ -167,7 +167,7 @@ object WheelThemeManager {
                 innerVignetteColor = primaryDark.copy(alpha = 0.14f),
                 hubGradientColors = noirHubGradient,
                 hubBorderColor = brandGold,
-                hubCenterAccentColor = Color(0xFFE9B949),
+                hubCenterAccentColor = brandGold,
                 needleGradientColors = needleCrimson,
                 needleBorderColor = surface,
                 needleShadowColor = primaryDark.copy(alpha = 0.36f),
@@ -176,7 +176,7 @@ object WheelThemeManager {
                 haloSecondaryColor = brandCrimson,
                 projectorRayColor = brandGold,
                 darkSliceTextColor = Color(0xFF1C1917),
-                lightSliceTextColor = Color(0xFFFFFBF2)
+                lightSliceTextColor = Color(0xFFFFF4F7)
             )
         }
     }

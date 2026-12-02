@@ -96,6 +96,8 @@ import androidx.compose.ui.unit.sp
 import com.example.data.model.AudioLanguageOption
 import com.example.data.model.CustomWheelList
 import com.example.data.model.Movie
+import com.example.data.model.kindNoun
+import com.example.data.model.contentNoun
 import com.example.data.audio.rememberWheelFeedbackCoordinator
 import com.example.data.repository.MovieRepository
 import com.example.data.sensor.rememberAccelerometerShakeEffect
@@ -160,6 +162,7 @@ fun WheelScreen(
     onSpinCompleted: (Long) -> Unit,
     onVetoClick: () -> Unit,
     onMarkAsWatched: (Movie) -> Unit = {},
+    onAddToWatchLater: (Movie) -> Unit = {},
     onSelectAlternative: (Movie) -> Unit = {},
     onOpenStoryModal: () -> Unit,
     onBack: () -> Unit
@@ -170,7 +173,10 @@ fun WheelScreen(
     var lastRevealMovie by remember { mutableStateOf<Movie?>(null) }
     BackHandler(enabled = revealMovie != null) { revealMovie = null }
     val reduceMotion = com.example.data.local.LocalReduceMotion.current
+    // Veto mührü animasyonu oynarken gösterilen film; bitince veto uygulanır
+    var vetoStampMovie by remember { mutableStateOf<Movie?>(null) }
     var showDirectShareSheet by remember { mutableStateOf(false) }
+    val shareContext = androidx.compose.ui.platform.LocalContext.current
     var isShakeEnabled by remember { mutableStateOf(true) }
     var isHapticEnabled by remember { mutableStateOf(true) }
     var isSoundEnabled by remember { mutableStateOf(true) }
@@ -230,7 +236,10 @@ fun WheelScreen(
             targetValue = event.targetAngle,
             animationSpec = tween(
                 durationMillis = if (reduceMotion) 1600 else 4400,
-                easing = CubicBezierEasing(0.12f, 0.8f, 0.2f, 1.0f)
+                // Hızlanan başlangıç + uzun yavaşlama (azaltılmış harekette yalnız yavaşlama).
+                // Hedef açı değişmez: iğnenin altındaki dilim her zaman açıklanan filmdir.
+                easing = if (reduceMotion) CubicBezierEasing(0.12f, 0.8f, 0.2f, 1.0f)
+                else CubicBezierEasing(0.36f, 0f, 0.12f, 1.0f)
             )
         ) {
             if (kotlin.math.abs(this.value - lastTickAngle) >= sliceStepAngle) {
@@ -262,11 +271,12 @@ fun WheelScreen(
         }
         onSpinCompleted(event.id)
         lastRevealMovie = event.winner
-        // "Animasyonları azalt" açıksa tam ekran tür sahnesi atlanır
-        revealMovie = if (reduceMotion) null else event.winner
+        // Sonuç ekranı her zaman açılır (animasyonları azalt açıksa animasyonsuz); seçim yapılana kadar kalır
+        revealMovie = event.winner
     }
 
     val showResult = selectedMovie != null && !isSpinning
+    val isWorstWheel = activeCustomList?.id == com.example.data.repository.SmartWheelLists.WORST
     val wheelTheme = WheelThemeManager.current
     val wheelListState = androidx.compose.foundation.lazy.rememberLazyListState()
     // Sonuç belirince afiş görünsün diye listeyi başa al (çevirme sırasında kullanıcı aşağıda olabilir)
@@ -390,7 +400,7 @@ fun WheelScreen(
                                 NoirSecondaryButton(
                                     text = "Veto · 1",
                                     icon = Icons.Default.Refresh,
-                                    onClick = onVetoClick,
+                                    onClick = { vetoStampMovie = selectedMovie },
                                     modifier = Modifier
                                         .weight(1f)
                                         .testTag("veto_action_button")
@@ -420,7 +430,7 @@ fun WheelScreen(
                         if (isDecisionLocked || isSelectedWatched) {
                             Spacer(Modifier.height(10.dp))
                             NoirSecondaryButton(
-                                text = "Yeni bir film için çevir",
+                                text = "Yeni bir ${movies.contentNoun().lowercase(java.util.Locale.forLanguageTag("tr"))} için çevir",
                                 icon = Icons.Default.Refresh,
                                 onClick = onSpinClick,
                                 contentColor = colors.textSecondary,
@@ -457,7 +467,7 @@ fun WheelScreen(
                                 .border(1.dp, colors.border, RoundedCornerShape(20.dp))
                                 .padding(16.dp)
                         ) {
-                            Text("Neden bu film?", color = colors.marqueeGold, fontWeight = FontWeight.Bold, fontSize = 12.5.sp)
+                            Text("Neden bu ${selectedMovie.kindNoun.lowercase(java.util.Locale.forLanguageTag("tr"))}?", color = colors.marqueeGold, fontWeight = FontWeight.Bold, fontSize = 12.5.sp)
                             Spacer(Modifier.height(6.dp))
                             Text(
                                 text = personalReason,
@@ -519,17 +529,11 @@ fun WheelScreen(
                                 color = CinemaTheme.colors.textPrimary
                             )
                             Text(
-                                text = "${movies.size} yapım",
+                                text = "${movies.size} ${movies.contentNoun().lowercase(java.util.Locale.forLanguageTag("tr"))}",
                                 fontSize = 12.5.sp,
                                 color = CinemaTheme.colors.textMuted
                             )
                         }
-                        NoirIconButton(
-                            icon = if (isDarkTheme) Icons.Default.LightMode else Icons.Default.DarkMode,
-                            contentDescription = if (isDarkTheme) "Açık Temaya Geç" else "Koyu Temaya Geç",
-                            onClick = onToggleTheme,
-                            modifier = Modifier.testTag("wheel_theme_toggle_button")
-                        )
                     }
                     Spacer(Modifier.height(16.dp))
                 }
@@ -544,7 +548,9 @@ fun WheelScreen(
                         .padding(horizontal = 20.dp),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-                    if (activeCustomList != null) {
+                    if (isWorstWheel) {
+                        com.example.ui.components.WorstWheelHeader(modifier = Modifier.padding(bottom = 12.dp))
+                    } else if (activeCustomList != null) {
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
@@ -604,6 +610,7 @@ fun WheelScreen(
 
                     WheelCanvas(
                         movies = movies,
+                        showRatings = isWorstWheel,
                         rotationProvider = { wheelRotation.value },
                         needleDeflectionProvider = { needleAngle.value },
                         isSpinning = isSpinning,
@@ -666,7 +673,7 @@ fun WheelScreen(
                             text = when {
                                 isDecisionLocked -> "Karar kilitlendi · İtiraz yok, mısırlar hazır"
                                 isVetoedOnce -> "Veto kullanıldı · Bu tur son karar"
-                                else -> "${movies.size} yapım · Beğenmezsen 1 veto hakkın var"
+                                else -> "${movies.size} ${movies.contentNoun().lowercase(java.util.Locale.forLanguageTag("tr"))} · Beğenmezsen 1 veto hakkın var"
                             },
                             fontSize = 14.sp,
                             color = colors.textSecondary,
@@ -677,10 +684,11 @@ fun WheelScreen(
                     if (selectedMovie == null || isSpinning) {
                         Spacer(Modifier.height(22.dp))
                         NoirPrimaryButton(
-                            text = if (isSpinning) "Çark dönüyor…" else "Çarkı çevir",
+                            text = if (isSpinning) "Çark dönüyor…" else if (isWorstWheel) "Kendi isteğinle çevir" else "Çarkı çevir",
                             icon = Icons.Default.Refresh,
                             onClick = onSpinClick,
                             enabled = !isSpinning && movies.isNotEmpty(),
+                            danger = isWorstWheel,
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .testTag("spin_wheel_button")
@@ -692,13 +700,19 @@ fun WheelScreen(
                     }
 
                     Spacer(Modifier.height(28.dp))
-                    WheelMinImdbFilterBar(
-                        currentMinRating = minRating,
-                        poolCount = movies.size,
-                        poolTotal = poolTotal,
-                        isSpinning = isSpinning,
-                        onSelectMinRating = onWheelMinRatingChange
-                    )
+                    if (isWorstWheel) {
+                        // Bu çarkta puan filtresi yok: Rezalet Ölçer bilgi kartı
+                        com.example.ui.components.RezaletMeter(movies = movies, poolTotal = poolTotal)
+                    } else {
+                        WheelMinImdbFilterBar(
+                            currentMinRating = minRating,
+                            poolCount = movies.size,
+                            poolNoun = movies.contentNoun(),
+                            poolTotal = poolTotal,
+                            isSpinning = isSpinning,
+                            onSelectMinRating = onWheelMinRatingChange
+                        )
+                    }
                     Spacer(Modifier.height(12.dp))
                     ShakeToSpinSensorCard(
                         hasAccelerometer = hasAccelerometer,
@@ -735,9 +749,38 @@ fun WheelScreen(
             if (movieForReveal != null) {
                 GenreRevealOverlay(
                     movie = movieForReveal,
-                    onFinished = { revealMovie = null }
+                    onFinished = { revealMovie = null },
+                    actions = com.example.ui.components.RevealActions(
+                        canVeto = !isVetoedOnce && !isDecisionLocked,
+                        onVeto = {
+                            revealMovie = null
+                            onVetoClick()
+                        },
+                        onWatchLater = {
+                            onAddToWatchLater(movieForReveal)
+                            revealMovie = null
+                        },
+                        onShare = { com.example.ui.components.shareMovieNative(shareContext, movieForReveal) },
+                        onClose = { revealMovie = null }
+                    ),
+                    stampText = if (activeCustomList?.id == com.example.data.repository.SmartWheelLists.WORST) {
+                        "Bunu sen istedin! 🤷"
+                    } else {
+                        null
+                    }
                 )
             }
+        }
+
+        // Veto mührü: afişe kırmızı VETO damgası vurulur, bitince çark yeniden döner
+        vetoStampMovie?.let { vetoed ->
+            com.example.ui.components.VetoStampOverlay(
+                movie = vetoed,
+                onFinished = {
+                    vetoStampMovie = null
+                    onVetoClick()
+                }
+            )
         }
     }
 
@@ -770,6 +813,7 @@ private val WheelImdbPresets = listOf(
 private fun WheelMinImdbFilterBar(
     currentMinRating: Double,
     poolCount: Int,
+    poolNoun: String = "Film",
     poolTotal: Int = poolCount,
     isSpinning: Boolean,
     onSelectMinRating: (Double) -> Unit
@@ -813,7 +857,7 @@ private fun WheelMinImdbFilterBar(
                     shape = RoundedCornerShape(8.dp)
                 ) {
                     Text(
-                        text = if (poolTotal > poolCount) "$poolCount/$poolTotal Film" else "$poolCount Film",
+                        text = if (poolTotal > poolCount) "$poolCount/$poolTotal $poolNoun" else "$poolCount $poolNoun",
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Bold,
                         color = TextSecondary,
@@ -1058,13 +1102,6 @@ private fun WheelResultHero(
                 modifier = Modifier.testTag("wheel_back_button")
             )
             Spacer(Modifier.weight(1f))
-            NoirIconButton(
-                icon = if (isDarkTheme) Icons.Default.LightMode else Icons.Default.DarkMode,
-                contentDescription = if (isDarkTheme) "Açık Temaya Geç" else "Koyu Temaya Geç",
-                onClick = onToggleTheme,
-                onImage = true,
-                modifier = Modifier.testTag("wheel_theme_toggle_button")
-            )
             NoirIconButton(
                 icon = Icons.Default.Share,
                 contentDescription = "Paylaş",

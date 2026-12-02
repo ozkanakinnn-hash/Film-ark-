@@ -55,12 +55,12 @@ import kotlin.math.cos
 import kotlin.math.sin
 
 /*
- * "Noir Sinema 2.0" ortak yapı taşları.
- * Kural: tek ana vurgu (altın) yalnızca birincil eylemde; ikincil eylemler yüzey + ince kenar.
+ * "Neon Sinema" ortak yapı taşları (eski adıyla Noir 2.0).
+ * Kural: tek ana vurgu (neon fuşya) yalnızca birincil eylemde; ikincil eylemler yüzey + ince kenar.
  * Ölçüler 8 dp ızgarasına oturur: kenar boşluğu 20, kart köşesi 26, düğme köşesi 18, chip tam yuvarlak.
  */
 
-/** Birincil eylem: altın dolgu, koyu metin, yumuşak altın gölge. */
+/** Birincil eylem: neon fuşya gradyan dolgu, açık metin, neon ışıma (Glow). */
 @Composable
 fun NoirPrimaryButton(
     text: String,
@@ -68,22 +68,29 @@ fun NoirPrimaryButton(
     modifier: Modifier = Modifier,
     icon: ImageVector? = null,
     height: Dp = 56.dp,
-    enabled: Boolean = true
+    enabled: Boolean = true,
+    /** Kızıl dolgu ("Bunu Niye İzledim?" gibi bilerek kötü seçimler için). */
+    danger: Boolean = false
 ) {
     val colors = CinemaTheme.colors
     val shape = RoundedCornerShape(18.dp)
     val press = rememberPressSource()
-    val container = if (enabled) colors.marqueeGold else colors.surfaceVariant
+    val accent = if (danger) colors.velvetCrimson else colors.marqueeGold
+    val container = if (enabled) accent else colors.surfaceVariant
     val content = if (enabled) {
-        if (colors.isDark) Color(0xFF17120A) else Color.White
+        Color.White
     } else colors.textMuted
     Row(
         modifier = modifier
             .height(height)
             .pressScale(press)
-            .shadow(if (enabled) 14.dp else 0.dp, shape, ambientColor = colors.marqueeGold, spotColor = colors.marqueeGold)
+            .neonGlow(color = accent, cornerRadius = 18.dp, interactionSource = press, enabled = enabled)
+            .shadow(if (enabled) 14.dp else 0.dp, shape, ambientColor = accent, spotColor = accent)
             .clip(shape)
-            .background(container)
+            .background(
+                if (enabled) Brush.horizontalGradient(listOf(lerp(container, Color.White, 0.12f), container, lerp(container, com.example.ui.theme.NeonBrand.Bordo, 0.35f)))
+                else Brush.linearGradient(listOf(container, container))
+            )
             .clickable(interactionSource = press, indication = LocalIndication.current, enabled = enabled, role = Role.Button, onClick = onClick)
             .padding(horizontal = 20.dp),
         horizontalArrangement = Arrangement.Center,
@@ -149,7 +156,7 @@ fun NoirIconButton(
             modifier = modifier
                 .size(42.dp)
                 .clip(CircleShape)
-                .background(if (onImage) Color(0x730B0B0F) else colors.surface)
+                .background(if (onImage) Color(0x7309090D) else colors.surface)
                 .border(1.dp, if (onImage) Color(0x1FFFFFFF) else colors.border, CircleShape)
                 .clickable(role = Role.Button, onClick = onClick)
                 .semantics { this.contentDescription = contentDescription },
@@ -284,7 +291,7 @@ fun NoirGoldTag(text: String, modifier: Modifier = Modifier, withLogo: Boolean =
     Row(
         modifier = modifier
             .clip(RoundedCornerShape(50))
-            .background(if (onImage) Color(0xD90B0B0F) else colors.marqueeGold.copy(alpha = 0.14f))
+            .background(if (onImage) Color(0xD909090D) else colors.marqueeGold.copy(alpha = 0.14f))
             .border(1.dp, colors.marqueeGold.copy(alpha = if (onImage) 0.45f else 0f), RoundedCornerShape(50))
             .padding(horizontal = 12.dp, vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically
@@ -293,7 +300,7 @@ fun NoirGoldTag(text: String, modifier: Modifier = Modifier, withLogo: Boolean =
             Image(painterResource(R.drawable.brand_mark), contentDescription = null, modifier = Modifier.height(14.dp))
             Spacer(Modifier.width(6.dp))
         }
-        Text(text = text, color = if (onImage) Color(0xFFE9B949) else colors.marqueeGold, fontSize = 12.5.sp, fontWeight = FontWeight.Bold)
+        Text(text = text, color = if (onImage) Color(0xFFFF5C8A) else colors.marqueeGold, fontSize = 12.5.sp, fontWeight = FontWeight.Bold)
     }
 }
 
