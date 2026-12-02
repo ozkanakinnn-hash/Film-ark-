@@ -97,7 +97,7 @@ private fun SectionTitle(text: String) {
     )
 }
 
-/** Kare kart: poster üstte kırpılır, alt kısımda koyu geçiş üzerinde ad ve rozet. */
+/** Dikey 2:3 premium afiş kartı: tam alan afiş, alt gradyan içinde ad + puan/alt satır, ince neon kenar. */
 @Composable
 private fun SquareTile(
     movie: Movie,
@@ -107,85 +107,33 @@ private fun SquareTile(
     testTag: String,
     onClick: () -> Unit
 ) {
-    val shape = RoundedCornerShape(18.dp)
     val zoom = remember { MutableInteractionSource() }
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .aspectRatio(1f)
             .posterZoom(zoom)
-            .clip(shape)
-            .border(1.dp, com.example.ui.components.NeonPosterFrame, shape)
+            .clip(RoundedCornerShape(18.dp))
             .clickable(interactionSource = zoom, indication = LocalIndication.current, onClickLabel = "${movie.title} kartını aç", onClick = onClick)
             .testTag(testTag)
     ) {
-        MoviePosterImage(
-            title = movie.title,
-            posterPath = movie.posterPath,
-            posterUrl = movie.posterUrl,
-            accentColorHex = movie.colorHex,
-            cornerRadius = 0.dp,
-            showFallbackTitleBadge = false,
-            genre = movie.genre,
-            year = movie.year,
-            modifier = Modifier.fillMaxSize()
-        )
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .background(
-                    Brush.verticalGradient(
-                        0f to Color.Transparent,
-                        0.45f to Color.Transparent,
-                        1f to Color.Black.copy(alpha = 0.92f)
+        com.example.ui.components.PremiumPosterCard(
+            movie = movie,
+            subtitle = subtitle,
+            topStart = badge?.let {
+                {
+                    Text(
+                        it,
+                        fontSize = 10.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = badgeColor,
+                        modifier = Modifier
+                            .background(Color(0xD909090D), RoundedCornerShape(8.dp))
+                            .padding(horizontal = 7.dp, vertical = 3.dp)
                     )
-                )
+                }
+            },
+            modifier = Modifier.fillMaxWidth()
         )
-        if (badge != null) {
-            Text(
-                badge,
-                fontSize = 10.sp,
-                fontWeight = FontWeight.Bold,
-                color = badgeColor,
-                modifier = Modifier
-                    .align(Alignment.TopStart)
-                    .padding(8.dp)
-                    .background(Color(0xD909090D), RoundedCornerShape(8.dp))
-                    .padding(horizontal = 7.dp, vertical = 3.dp)
-            )
-        }
-        if (movie.imdb > 0.0) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier
-                    .align(Alignment.TopEnd)
-                    .padding(8.dp)
-                    .background(Color.Black.copy(alpha = 0.6f), RoundedCornerShape(8.dp))
-                    .padding(horizontal = 6.dp, vertical = 3.dp)
-            ) {
-                Icon(Icons.Default.Star, contentDescription = null, tint = com.example.ui.theme.NeonBrand.Star, modifier = Modifier.size(11.dp))
-                Spacer(Modifier.width(2.dp))
-                Text("${movie.imdb}", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = Color.White)
-            }
-        }
-        Column(modifier = Modifier.align(Alignment.BottomStart).padding(10.dp)) {
-            Text(
-                movie.title,
-                fontSize = 14.sp,
-                fontWeight = FontWeight.Bold,
-                color = Color.White,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
-                lineHeight = 17.sp
-            )
-            Text(
-                subtitle,
-                fontSize = 11.sp,
-                color = Color.White.copy(alpha = 0.78f),
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
-        }
     }
 }
 

@@ -103,6 +103,10 @@ import com.example.data.model.Movie
 import com.example.data.repository.MovieRepository
 import com.example.data.share.ChampionStoryRenderer
 import com.example.ui.components.MoviePosterImage
+import com.example.ui.components.PosterQuality
+import com.example.ui.components.neonGlow
+import com.example.ui.theme.NeonBrand
+import com.example.data.local.LocalReduceMotion
 import com.example.ui.components.TrailerButton
 import com.example.ui.theme.CinemaBorder
 import com.example.ui.theme.CinemaMotion
@@ -403,6 +407,16 @@ private fun RoundProgress(state: CompareUiState) {
     }
 }
 
+// -------------------------------------------------------------------------------------------------
+// Film Kaydırmaca: iki tam afişli kart, ortada neon VS, kaydırarak seçim
+// -------------------------------------------------------------------------------------------------
+
+private val DuelLeftAccent = NeonBrand.Turquoise
+private val DuelRightAccent = NeonBrand.FuchsiaGlow
+
+/** Alt bilgi + düğme alanının yüksekliği (gradyan bunun biraz üstünden başlar). */
+private val DuelInfoHeight = 146.dp
+
 @Composable
 private fun DuelArena(
     compareState: CompareUiState,
@@ -413,12 +427,13 @@ private fun DuelArena(
     onLockChampion: (Movie) -> Unit
 ) {
     val view = LocalView.current
+    val reduceMotion = LocalReduceMotion.current
     val dragScope = rememberCoroutineScope()
     val dragOffsetAnim = remember(left.id, right.id, compareState.roundNumber) { Animatable(0f) }
     var crossedThresholdHaptic by remember(left.id, right.id, compareState.roundNumber) { mutableStateOf(false) }
     val swipeThreshold = 110f
     val dragOffsetX = dragOffsetAnim.value
-    // 0..1: kullanıcının hangi karta doğru ne kadar kaydırdığı
+    // 0..1: kullanıcının hangi karta doğru ne kadar kaydırdığı (sola = soldaki, sağa = sağdaki)
     val leftLean = ((-dragOffsetX - 20f) / 120f).coerceIn(0f, 1f)
     val rightLean = ((dragOffsetX - 20f) / 120f).coerceIn(0f, 1f)
 
@@ -429,19 +444,24 @@ private fun DuelArena(
             .pointerInput(left.id, right.id, compareState.roundNumber) {
                 detectHorizontalDragGestures(
                     onDragEnd = {
-                        when {
-                            dragOffsetAnim.value <= -swipeThreshold -> onPickWinner(true)
-                            dragOffsetAnim.value >= swipeThreshold -> onPickWinner(false)
-                        }
-                        dragScope.launch { dragOffsetAnim.animateTo(0f, spring(dampingRatio = 0.6f, stiffness = 420f)) }
+                        val v = dragOffsetAnim.value
                         crossedThresholdHaptic = false
+                        if (abs(v) >= swipeThreshold) {
+                            // Kart seçilen yöne doğru akar, ardından yeni ikili gelir
+                            dragScope.launch {
+                                if (!reduceMotion) dragOffsetAnim.animateTo(if (v < 0) -320f else 320f, tween(150))
+                                onPickWinner(v < 0)
+                            }
+                        } else {
+                            dragScope.launch { dragOffsetAnim.animateTo(0f, spring(dampingRatio = 0.6f, stiffness = 420f)) }
+                        }
                     },
                     onDragCancel = {
                         dragScope.launch { dragOffsetAnim.animateTo(0f, spring(dampingRatio = 0.6f, stiffness = 420f)) }
                         crossedThresholdHaptic = false
                     },
                     onHorizontalDrag = { _, dragAmount ->
-                        val next = (dragOffsetAnim.value + dragAmount).coerceIn(-200f, 200f)
+                        val next = (dragOffsetAnim.value + dragAmount).coerceIn(-220f, 220f)
                         dragScope.launch { dragOffsetAnim.snapTo(next) }
                         val reached = abs(next) >= swipeThreshold
                         if (reached && !crossedThresholdHaptic) {
@@ -455,30 +475,30 @@ private fun DuelArena(
             }
             .testTag("compare_duel_arena")
     ) {
+
         AnimatedContent(
             targetState = left to right,
             transitionSpec = {
                 (fadeIn(tween(CinemaMotion.DurationMedium, easing = CinemaMotion.EmphasizedDecelerate)) +
-                    scaleIn(initialScale = 0.9f, animationSpec = tween(CinemaMotion.DurationLong, easing = CinemaMotion.EmphasizedDecelerate)) +
-                    slideInVertically(tween(CinemaMotion.DurationLong, easing = CinemaMotion.EmphasizedDecelerate)) { it / 10 }) togetherWith
+                    scaleIn(initialScale = 0.92f, animationSpec = tween(CinemaMotion.DurationLong, easing = CinemaMotion.EmphasizedDecelerate)) +
+                    slideInVertically(tween(CinemaMotion.DurationLong, easing = CinemaMotion.EmphasizedDecelerate)) { it / 8 }) togetherWith
                     fadeOut(tween(CinemaMotion.DurationShort))
             },
             contentKey = { (l, r) -> l.id + "|" + r.id },
             label = "duel_pair"
         ) { (l, r) ->
             Row(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .offset { IntOffset((dragOffsetX * 0.25f).roundToInt(), 0) }
-                    .graphicsLayer { rotationZ = (dragOffsetX / 160f) * 2f },
+                modifier = Modifier.fillMaxSize(),
                 horizontalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 DuelPosterCard(
                     movie = l,
                     sideLabel = "SOLDAKİ",
-                    accent = ElectricCyan,
+                    accent = DuelLeftAccent,
+                    labelTextColor = NeonBrand.Noir,
                     lean = leftLean,
                     dim = rightLean,
+                    dragOffset = dragOffsetX,
                     isDefendingChampion = compareState.currentStreakMovieId == l.id,
                     streakCount = compareState.currentStreakCount,
                     cardTestTag = "compare_left_card",
@@ -486,16 +506,16 @@ private fun DuelArena(
                     lockTestTag = "compare_lock_left_button",
                     onSelect = { onPickWinner(true) },
                     onLockNow = { onLockChampion(l) },
-                    modifier = Modifier
-                        .weight(1f)
-                        .fillMaxHeight()
+                    modifier = Modifier.weight(1f).fillMaxHeight()
                 )
                 DuelPosterCard(
                     movie = r,
                     sideLabel = "SAĞDAKİ",
-                    accent = NeonPink,
+                    accent = DuelRightAccent,
+                    labelTextColor = Color.White,
                     lean = rightLean,
                     dim = leftLean,
+                    dragOffset = dragOffsetX,
                     isDefendingChampion = compareState.currentStreakMovieId == r.id,
                     streakCount = compareState.currentStreakCount,
                     cardTestTag = "compare_right_card",
@@ -503,43 +523,57 @@ private fun DuelArena(
                     lockTestTag = "compare_lock_right_button",
                     onSelect = { onPickWinner(false) },
                     onLockNow = { onLockChampion(r) },
-                    modifier = Modifier
-                        .weight(1f)
-                        .fillMaxHeight()
+                    modifier = Modifier.weight(1f).fillMaxHeight()
                 )
             }
         }
 
         // Kaydırırken beliren seçim damgaları
         if (leftLean > 0f) {
-            SwipeStamp("👈 SOLDAKİ", ElectricCyan, CinemaTheme.colors.onAccentTeal, -12f, leftLean,
+            SwipeStamp("SOLDAKİ", DuelLeftAccent, NeonBrand.Noir, -12f, leftLean,
                 Modifier.align(Alignment.TopStart).padding(start = 14.dp, top = 54.dp).testTag("compare_swipe_stamp_left"))
         } else if (rightLean > 0f) {
-            SwipeStamp("SAĞDAKİ 👉", NeonPink, CinemaTheme.colors.onAccentCrimson, 12f, rightLean,
+            SwipeStamp("SAĞDAKİ", DuelRightAccent, Color.White, 12f, rightLean,
                 Modifier.align(Alignment.TopEnd).padding(end = 14.dp, top = 54.dp).testTag("compare_swipe_stamp_right"))
         }
 
-        // VS rozeti: logo renklerinde
-        Box(
-            contentAlignment = Alignment.Center,
+        NeonVsBadge(
             modifier = Modifier
                 .align(Alignment.Center)
                 .offset(y = (-40).dp)
-                .size(48.dp)
-                .background(Brush.radialGradient(listOf(Color(0xFF2A2530), BrandNoir)), CircleShape)
-                .border(2.dp, BrandGold, CircleShape)
-        ) {
-            Text(text = "VS", fontSize = 15.sp, fontWeight = FontWeight.Black, color = BrandGold)
+                .size(62.dp)
+                .testTag("compare_vs_badge")
+        )
+    }
+}
+
+/** Ortadaki VS: neon fuşya halka + yumuşak ışıma (blur yok, katmanlı daireler). */
+@Composable
+private fun NeonVsBadge(modifier: Modifier = Modifier) {
+    Box(modifier = modifier, contentAlignment = Alignment.Center) {
+        Canvas(Modifier.fillMaxSize()) {
+            val r = size.minDimension / 2f
+            drawCircle(
+                Brush.radialGradient(
+                    listOf(NeonBrand.FuchsiaGlow.copy(alpha = 0.55f), NeonBrand.FuchsiaGlow.copy(alpha = 0.12f), Color.Transparent),
+                    center = center, radius = r
+                ),
+                radius = r
+            )
+            drawCircle(Brush.radialGradient(listOf(Color(0xFF241019), NeonBrand.Noir), center = center, radius = r * 0.66f), radius = r * 0.66f)
+            drawCircle(NeonBrand.FuchsiaGlow.copy(alpha = 0.35f), radius = r * 0.7f, style = androidx.compose.ui.graphics.drawscope.Stroke(width = r * 0.14f))
+            drawCircle(NeonBrand.FuchsiaGlow, radius = r * 0.66f, style = androidx.compose.ui.graphics.drawscope.Stroke(width = r * 0.06f))
         }
+        Text(text = "VS", fontSize = 17.sp, fontWeight = FontWeight.Black, color = NeonBrand.Title, letterSpacing = 0.5.sp)
     }
 }
 
 @Composable
 private fun SwipeStamp(text: String, bg: Color, fg: Color, rotation: Float, progress: Float, modifier: Modifier) {
     Surface(
-        color = bg.copy(alpha = 0.92f),
+        color = bg.copy(alpha = 0.94f),
         shape = RoundedCornerShape(10.dp),
-        border = BorderStroke(2.dp, Color.White),
+        border = BorderStroke(2.dp, NeonBrand.Title),
         modifier = modifier.graphicsLayer {
             alpha = progress
             rotationZ = rotation
@@ -558,13 +592,20 @@ private fun SwipeStamp(text: String, bg: Color, fg: Color, rotation: Float, prog
     }
 }
 
+/**
+ * Düello kartı: arka planda AYNI afişin bulanık/karartılmış kopyası, üstte afişin tamamı (2:3, kırpılmadan),
+ * altta güçlü siyah gradyan + büyük başlık, yıl • tür, puan • süre ve Seç / Kilitle.
+ * Sürüklerken kart hafifçe döner; seçilen yöndeki kart kendi renginde (turkuaz/fuşya) ışır.
+ */
 @Composable
 private fun DuelPosterCard(
     movie: Movie,
     sideLabel: String,
     accent: Color,
+    labelTextColor: Color,
     lean: Float,
     dim: Float,
+    dragOffset: Float,
     isDefendingChampion: Boolean,
     streakCount: Int,
     cardTestTag: String,
@@ -578,64 +619,65 @@ private fun DuelPosterCard(
     Box(
         modifier = modifier
             .graphicsLayer {
-                val s = 1f + lean * 0.04f - dim * 0.04f
-                scaleX = s
-                scaleY = s
-                alpha = 1f - dim * 0.45f
+                // Tek efekt: kaydırma — kart parmakla birlikte kayar ve hafifçe döner
+                rotationZ = (dragOffset / 220f) * 4f
+                translationX = dragOffset * 0.22f
             }
             .clip(shape)
-            .background(CinemaSurface)
-            .border(if (lean > 0f) 2.5.dp else 1.dp, if (lean > 0f) accent else CinemaBorder, shape)
+            .background(NeonBrand.Card)
             .testTag(cardTestTag)
     ) {
+        // Afiş kartın TAMAMINI kaplar (tam ekran); boşluk yok
         MoviePosterImage(
             title = movie.title,
             posterPath = movie.posterPath,
             posterUrl = movie.posterUrl,
-            accentColorHex = movie.colorHex,
             genre = movie.genre,
             year = movie.year,
             cornerRadius = 0.dp,
+            quality = PosterQuality.LARGE,
+            showFallbackTitleBadge = false,
+            showFrame = false,
             modifier = Modifier.fillMaxSize()
         )
-        // Alt karartma: bilgiler afişin üstünde okunur
+
+        // Güçlü alt gradyan: bilgi her afişte okunur
         Box(
             modifier = Modifier
-                .fillMaxSize()
+                .align(Alignment.BottomCenter)
+                .fillMaxWidth()
+                .height(DuelInfoHeight + 40.dp)
                 .background(
                     Brush.verticalGradient(
                         0f to Color.Transparent,
-                        0.45f to Color.Transparent,
-                        0.72f to BrandNoir.copy(alpha = 0.78f),
-                        1f to BrandNoir.copy(alpha = 0.97f)
+                        0.3f to NeonBrand.Noir.copy(alpha = 0.82f),
+                        1f to NeonBrand.Noir
                     )
                 )
         )
 
         Row(
-            modifier = Modifier
-                .align(Alignment.TopStart)
-                .padding(10.dp),
+            modifier = Modifier.align(Alignment.TopStart).padding(9.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Surface(color = accent.copy(alpha = 0.9f), shape = RoundedCornerShape(8.dp)) {
+            Surface(color = accent, shape = RoundedCornerShape(8.dp)) {
                 Text(
                     text = sideLabel,
                     fontSize = 10.sp,
                     fontWeight = FontWeight.Black,
                     letterSpacing = 0.8.sp,
-                    color = BrandNoir,
+                    color = labelTextColor,
                     modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
                 )
             }
             if (isDefendingChampion && streakCount >= 1) {
                 Spacer(modifier = Modifier.width(6.dp))
-                Surface(color = BrandGold, shape = RoundedCornerShape(8.dp)) {
+                Surface(color = NeonBrand.Star, shape = RoundedCornerShape(8.dp)) {
                     Text(
                         text = "👑 $streakCount",
                         fontSize = 10.sp,
                         fontWeight = FontWeight.Black,
-                        color = BrandNoir,
+                        color = NeonBrand.Noir,
                         modifier = Modifier.padding(horizontal = 7.dp, vertical = 3.dp)
                     )
                 }
@@ -646,14 +688,14 @@ private fun DuelPosterCard(
             modifier = Modifier
                 .align(Alignment.BottomStart)
                 .fillMaxWidth()
-                .padding(12.dp)
+                .padding(horizontal = 11.dp, vertical = 11.dp)
         ) {
             Text(
                 text = movie.title,
                 fontSize = 17.sp,
                 lineHeight = 20.sp,
                 fontWeight = FontWeight.Black,
-                color = BrandIvory,
+                color = NeonBrand.Title,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis
             )
@@ -661,27 +703,33 @@ private fun DuelPosterCard(
             Text(
                 text = "${movie.year} • ${movie.genre}",
                 fontSize = 11.sp,
-                color = BrandIvory.copy(alpha = 0.75f),
+                color = NeonBrand.Secondary,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
-            Spacer(modifier = Modifier.height(4.dp))
+            Spacer(modifier = Modifier.height(3.dp))
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(Icons.Default.Star, contentDescription = null, tint = BrandGold, modifier = Modifier.size(13.dp))
+                Icon(Icons.Default.Star, contentDescription = null, tint = NeonBrand.Star, modifier = Modifier.size(13.dp))
                 Spacer(modifier = Modifier.width(3.dp))
-                Text(text = "${movie.imdb}", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = BrandGold)
-                Text(text = "  •  ${movie.durationLabel()}", fontSize = 11.sp, color = BrandIvory.copy(alpha = 0.7f))
+                Text(text = "${movie.imdb}", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = NeonBrand.Title)
+                Text(
+                    text = "  •  ${movie.durationLabel()}",
+                    fontSize = 11.sp,
+                    color = NeonBrand.Secondary,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
             }
-            Spacer(modifier = Modifier.height(10.dp))
+            Spacer(modifier = Modifier.height(9.dp))
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Button(
                     onClick = onSelect,
                     shape = RoundedCornerShape(12.dp),
-                    colors = ButtonDefaults.buttonColors(containerColor = accent, contentColor = BrandNoir),
+                    colors = ButtonDefaults.buttonColors(containerColor = accent, contentColor = labelTextColor),
                     contentPadding = PaddingValues(horizontal = 8.dp),
                     modifier = Modifier
                         .weight(1f)
-                        .height(42.dp)
+                        .height(40.dp)
                         .testTag(pickTestTag)
                 ) {
                     Icon(Icons.Default.Check, contentDescription = null, modifier = Modifier.size(16.dp))
@@ -692,15 +740,22 @@ private fun DuelPosterCard(
                 IconButton(
                     onClick = onLockNow,
                     modifier = Modifier
-                        .size(42.dp)
-                        .background(BrandNoir.copy(alpha = 0.7f), RoundedCornerShape(12.dp))
-                        .border(1.dp, BrandGold.copy(alpha = 0.7f), RoundedCornerShape(12.dp))
+                        .size(40.dp)
+                        .background(NeonBrand.Noir.copy(alpha = 0.75f), RoundedCornerShape(12.dp))
+                        .border(1.dp, accent.copy(alpha = 0.75f), RoundedCornerShape(12.dp))
                         .testTag(lockTestTag)
                 ) {
-                    Icon(Icons.Default.Lock, contentDescription = "Hemen onayla: ${movie.title}", tint = BrandGold, modifier = Modifier.size(18.dp))
+                    Icon(Icons.Default.Lock, contentDescription = "Hemen onayla: ${movie.title}", tint = accent, modifier = Modifier.size(18.dp))
                 }
             }
         }
+
+        // İnce neon kenar (sabit)
+        Box(
+            modifier = Modifier
+                .matchParentSize()
+                .border(1.dp, Brush.verticalGradient(listOf(accent.copy(alpha = 0.7f), NeonBrand.Bordo.copy(alpha = 0.8f))), shape)
+        )
     }
 }
 
@@ -708,47 +763,43 @@ private fun DuelPosterCard(
 private fun DuelControls(onPickWinner: (Boolean) -> Unit, onSkipPair: () -> Unit) {
     Row(
         modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        OutlinedButton(
-            onClick = { onPickWinner(true) },
-            shape = RoundedCornerShape(14.dp),
-            border = BorderStroke(1.2.dp, ElectricCyan),
-            contentPadding = PaddingValues(horizontal = 10.dp),
-            modifier = Modifier
-                .weight(1f)
-                .height(46.dp)
-                .testTag("compare_swipe_left_cta")
-        ) {
-            Text(text = "← Soldaki", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = ElectricCyan)
-        }
-        OutlinedButton(
-            onClick = onSkipPair,
-            shape = RoundedCornerShape(14.dp),
-            border = BorderStroke(1.2.dp, CinemaBorder),
-            contentPadding = PaddingValues(horizontal = 10.dp),
-            modifier = Modifier
-                .weight(1.1f)
-                .height(46.dp)
-                .testTag("compare_skip_pair_button")
-        ) {
-            Icon(Icons.Default.Close, contentDescription = null, tint = TextSecondary, modifier = Modifier.size(16.dp))
-            Spacer(modifier = Modifier.width(4.dp))
-            Text(text = "İkisini Geç", fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = TextSecondary)
-        }
-        OutlinedButton(
-            onClick = { onPickWinner(false) },
-            shape = RoundedCornerShape(14.dp),
-            border = BorderStroke(1.2.dp, NeonPink),
-            contentPadding = PaddingValues(horizontal = 10.dp),
-            modifier = Modifier
-                .weight(1f)
-                .height(46.dp)
-                .testTag("compare_swipe_right_cta")
-        ) {
-            Text(text = "Sağdaki →", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = NeonPink)
-        }
+        DuelControlButton("Soldakini Seç", DuelLeftAccent, "compare_swipe_left_cta", Modifier.weight(1f)) { onPickWinner(true) }
+        DuelControlButton("İkisini de Geç", NeonBrand.Secondary, "compare_skip_pair_button", Modifier.weight(1f), muted = true, onClick = onSkipPair)
+        DuelControlButton("Sağdakini Seç", DuelRightAccent, "compare_swipe_right_cta", Modifier.weight(1f)) { onPickWinner(false) }
+    }
+}
+
+@Composable
+private fun DuelControlButton(
+    text: String,
+    accent: Color,
+    tag: String,
+    modifier: Modifier,
+    muted: Boolean = false,
+    onClick: () -> Unit
+) {
+    OutlinedButton(
+        onClick = onClick,
+        shape = RoundedCornerShape(14.dp),
+        border = BorderStroke(1.2.dp, if (muted) NeonBrand.Secondary.copy(alpha = 0.45f) else accent),
+        colors = ButtonDefaults.outlinedButtonColors(containerColor = if (muted) NeonBrand.Card else accent.copy(alpha = 0.10f)),
+        contentPadding = PaddingValues(horizontal = 6.dp),
+        modifier = modifier
+            .height(48.dp)
+            .testTag(tag)
+    ) {
+        Text(
+            text = text,
+            fontSize = 12.sp,
+            lineHeight = 14.sp,
+            fontWeight = if (muted) FontWeight.SemiBold else FontWeight.Bold,
+            color = if (muted) NeonBrand.Title.copy(alpha = 0.8f) else accent,
+            textAlign = TextAlign.Center,
+            maxLines = 2
+        )
     }
 }
 

@@ -219,7 +219,8 @@ fun DecisionApp(
                 viewModel.openMovieInWheelFromShowcase(movie)
             }),
             isInWatchLater = watchLaterIds.contains(movie.id),
-            onToggleWatchLater = if (tabDetailIsUpcoming) null else ({ viewModel.toggleWatchLater(movie) })
+            onToggleWatchLater = if (tabDetailIsUpcoming) null else ({ viewModel.toggleWatchLater(movie) }),
+            showVeto = !tabDetailIsUpcoming
         )
     }
     CinematicBackdrop(sceneKey = currentScreen) {
