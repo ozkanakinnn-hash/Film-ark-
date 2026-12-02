@@ -32,6 +32,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
@@ -95,6 +96,8 @@ fun MoviePosterImage(
     modifier: Modifier = Modifier,
     quality: PosterQuality = PosterQuality.THUMB,
     contentScale: ContentScale = ContentScale.Crop,
+    /** Kırpma odağı (tam alan afişlerde: ortadan). */
+    alignment: Alignment = Alignment.Center,
     /** false: kenar çizgisi çizilmez (çerçeveyi dış kart çiziyorsa). */
     showFrame: Boolean = true
 ) {
@@ -136,6 +139,7 @@ fun MoviePosterImage(
                 model = request,
                 contentDescription = title,
                 contentScale = contentScale,
+                alignment = alignment,
                 onState = { s ->
                     state = when (s) {
                         is AsyncImagePainter.State.Success -> PosterState.SUCCESS
@@ -227,7 +231,7 @@ fun BlurredPosterBackdrop(
 ) {
     val context = LocalContext.current
     val url = remember(movie.id) { posterUrlFor(movie.posterPath, movie.posterUrl, PosterQuality.TINY) }
-    Box(modifier = modifier.background(NeonBrand.Noir)) {
+    Box(modifier = modifier.clipToBounds().background(NeonBrand.Noir)) {
         if (url != null) {
             val request = remember(url) {
                 ImageRequest.Builder(context)
