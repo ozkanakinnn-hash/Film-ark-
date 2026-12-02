@@ -65,6 +65,7 @@ import com.example.ui.theme.NeonPink
 import com.example.ui.theme.NeonPurple
 import com.example.ui.theme.PopcornGold
 import com.example.ui.theme.TextPrimary
+import com.example.ui.theme.TextMuted
 import com.example.ui.theme.TextSecondary
 
 @Composable
@@ -110,68 +111,33 @@ fun NewReleasesBannerStrip(
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .padding(vertical = 4.dp)
             .testTag("new_releases_strip_section")
     ) {
-        // Başlık (Sinemaskop konsepti): küçük aralıklı etiket + italik serif başlık + tarih
-        Row(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp),
-            verticalAlignment = Alignment.Bottom
-        ) {
-            Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    text = "NE İZLESEK? • HAFTALIK GÜNCEL",
-                    fontSize = 9.sp,
-                    letterSpacing = 2.5.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = TextSecondary,
-                    maxLines = 1
-                )
-                Text(
-                    text = "Öne Çıkanlar",
-                    fontFamily = androidx.compose.ui.text.font.FontFamily.Serif,
-                    fontStyle = androidx.compose.ui.text.font.FontStyle.Italic,
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 24.sp,
-                    color = TextPrimary,
-                    maxLines = 1
-                )
-            }
+        // Noir 2.0 başlık: tek satır başlık + sessiz alt satır (tarih)
+        Column(modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp)) {
             Text(
-                text = lastUpdatedDate,
-                fontSize = 10.sp,
-                fontWeight = FontWeight.Bold,
-                letterSpacing = 1.sp,
-                color = PopcornGold,
-                modifier = Modifier
-                    .padding(bottom = 6.dp)
-                    .testTag("new_releases_date_badge")
+                text = "Öne çıkanlar",
+                style = androidx.compose.material3.MaterialTheme.typography.headlineSmall,
+                color = TextPrimary,
+                maxLines = 1
+            )
+            Text(
+                text = "Haftalık güncel · $lastUpdatedDate",
+                fontSize = 12.5.sp,
+                color = TextMuted,
+                maxLines = 1,
+                modifier = Modifier.testTag("new_releases_date_badge")
             )
         }
 
-        Spacer(modifier = Modifier.height(10.dp))
+        Spacer(modifier = Modifier.height(14.dp))
 
         LazyRow(
             state = listState,
-            contentPadding = PaddingValues(horizontal = 4.dp),
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            contentPadding = PaddingValues(horizontal = 20.dp),
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
             modifier = Modifier
                 .fillMaxWidth()
-                // Kenarlarda yumuşak solma: kartlar şeride "akarak" girip çıkar
-                .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
-                .drawWithContent {
-                    drawContent()
-                    val fade = 22.dp.toPx() / size.width
-                    drawRect(
-                        brush = Brush.horizontalGradient(
-                            0f to Color.Transparent,
-                            fade to Color.Black,
-                            1f - fade to Color.Black,
-                            1f to Color.Transparent
-                        ),
-                        blendMode = BlendMode.DstIn
-                    )
-                }
                 .testTag("new_releases_carousel")
         ) {
             items(
@@ -198,13 +164,11 @@ private fun NewReleasePosterCard(
     onClick: () -> Unit
 ) {
     val isRecentlyAdded = movie.addedDateKey != null
-    val badgeColor = if (isRecentlyAdded) EmeraldGreen else NeonPink
     val badgeText = if (isRecentlyAdded) "SON EKLENEN" else "POPÜLER"
-    val primaryPlatform = movie.platforms.firstOrNull() ?: "Yeni"
 
     Card(
         modifier = Modifier
-            .width(118.dp)
+            .width(112.dp)
             .clip(RoundedCornerShape(14.dp))
             .clickable { onClick() }
             .semantics(mergeDescendants = true) {}
@@ -216,7 +180,7 @@ private fun NewReleasePosterCard(
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(168.dp)
+                    .height(166.dp)
             ) {
                 MoviePosterImage(
                     title = movie.title,
@@ -228,78 +192,21 @@ private fun NewReleasePosterCard(
                     cornerRadius = 12.dp,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(168.dp)
+                        .height(166.dp)
                 )
 
-                // Top status pill
-                Surface(
-                    color = badgeColor,
-                    shape = RoundedCornerShape(8.dp),
+                // Durum etiketi: koyu cam zemin + tek vurgu (altın); renkli hap yok
+                Text(
+                    text = badgeText,
+                    fontSize = 9.5.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = if (isRecentlyAdded) EmeraldGreen else PopcornGold,
                     modifier = Modifier
                         .align(Alignment.TopStart)
                         .padding(8.dp)
-                ) {
-                    Text(
-                        text = badgeText,
-                        fontSize = 9.sp,
-                        fontWeight = FontWeight.Black,
-                        color = if (isRecentlyAdded) Color.Black else Color.White,
-                        modifier = Modifier.padding(horizontal = 6.dp, vertical = 3.dp)
-                    )
-                }
-
-                // Bottom IMDb + platform overlay
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .align(Alignment.BottomCenter)
-                        .background(
-                            Brush.verticalGradient(
-                                listOf(Color.Transparent, Color(0xE6090614))
-                            )
-                        )
-                        .padding(horizontal = 8.dp, vertical = 6.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Surface(
-                        color = Color(0xCC1E1B4B),
-                        shape = RoundedCornerShape(6.dp)
-                    ) {
-                        Text(
-                            text = primaryPlatform,
-                            fontSize = 9.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = ElectricCyan,
-                            maxLines = 1,
-                            modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
-                        )
-                    }
-
-                    Surface(
-                        color = Color(0xCC090614),
-                        shape = RoundedCornerShape(6.dp)
-                    ) {
-                        Row(
-                            modifier = Modifier.padding(horizontal = 5.dp, vertical = 2.dp),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.Star,
-                                contentDescription = null,
-                                tint = PopcornGold,
-                                modifier = Modifier.size(11.dp)
-                            )
-                            Spacer(modifier = Modifier.width(2.dp))
-                            Text(
-                                text = "${movie.imdb}",
-                                fontSize = 10.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = PopcornGold
-                            )
-                        }
-                    }
-                }
+                        .background(Color(0xD90B0B0F), RoundedCornerShape(8.dp))
+                        .padding(horizontal = 7.dp, vertical = 3.dp)
+                )
             }
 
             Column(
@@ -309,17 +216,17 @@ private fun NewReleasePosterCard(
             ) {
                 Text(
                     text = movie.title,
-                    fontSize = 12.sp,
-                    fontWeight = FontWeight.Bold,
+                    fontSize = 13.sp,
+                    fontWeight = FontWeight.SemiBold,
                     color = TextPrimary,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
                 Spacer(modifier = Modifier.height(2.dp))
                 Text(
-                    text = movie.genre,
-                    fontSize = 10.sp,
-                    color = TextSecondary,
+                    text = "★ ${movie.imdb}  ·  ${movie.platforms.firstOrNull() ?: movie.genre.substringBefore(" /")}",
+                    fontSize = 11.5.sp,
+                    color = TextMuted,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )

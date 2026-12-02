@@ -299,7 +299,7 @@ class ExampleRobolectricTest {
   fun `home screen has no shared room entry and shows wheel entry title`() {
     composeTestRule.onAllNodesWithTag("room_mode_button").assertCountEquals(0)
     composeTestRule.onAllNodesWithTag("weekly_trends_section").assertCountEquals(0)
-    composeTestRule.onNodeWithText("Karar Çarkını Çevir").assertExists()
+    composeTestRule.onNodeWithText("Filtreli çark").assertExists()
   }
 
   @Test

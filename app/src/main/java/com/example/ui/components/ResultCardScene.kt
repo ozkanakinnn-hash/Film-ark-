@@ -267,10 +267,11 @@ internal fun ResultCardScene(
                     Text(
                         movie.title,
                         color = Color.White,
-                        fontSize = 26.sp,
-                        lineHeight = 30.sp,
-                        fontWeight = FontWeight.Black,
-                        letterSpacing = (-0.3).sp,
+                        fontFamily = com.example.ui.theme.DisplayFamily,
+                        fontSize = 30.sp,
+                        lineHeight = 33.sp,
+                        fontWeight = FontWeight.ExtraBold,
+                        letterSpacing = (-0.9).sp,
                         textAlign = TextAlign.Center,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
@@ -278,11 +279,10 @@ internal fun ResultCardScene(
                     )
                     Spacer(Modifier.height(5.dp))
                     Text(
-                        movie.genre.replace(" / ", "  •  "),
-                        color = g.accent,
-                        fontSize = 13.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        letterSpacing = 0.5.sp,
+                        movie.genre.replace(" / ", "  ·  "),
+                        color = Color.White.copy(alpha = 0.7f),
+                        fontSize = 14.sp,
+                        fontWeight = FontWeight.Medium,
                         textAlign = TextAlign.Center,
                         maxLines = 1
                     )
@@ -345,8 +345,8 @@ internal fun ResultCardScene(
                             text = "İzlenecek",
                             icon = Icons.Filled.PlayArrow,
                             filled = true,
-                            accent = g.accent,
-                            darkText = g.darkText,
+                            accent = Color(0xFFE9B949),
+                            darkText = true,
                             enabled = enabled,
                             clickLabel = "İzleneceklere ekle",
                             tag = "reveal_watch_button",
@@ -359,16 +359,16 @@ internal fun ResultCardScene(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.Center,
                         modifier = Modifier
-                            .fillMaxWidth(0.62f)
+                            .fillMaxWidth()
+                            .height(52.dp)
                             .pressScale(shareSource)
-                            .clip(RoundedCornerShape(999.dp))
-                            .background(Brush.verticalGradient(listOf(g.accent.copy(alpha = 0.22f), g.accent.copy(alpha = 0.1f))))
-                            .border(1.2.dp, g.accent.copy(alpha = 0.75f), RoundedCornerShape(999.dp))
+                            .clip(RoundedCornerShape(18.dp))
+                            .background(Color(0x8C0B0B0F))
+                            .border(1.dp, Color.White.copy(alpha = 0.16f), RoundedCornerShape(18.dp))
                             .clickable(interactionSource = shareSource, indication = null, enabled = stamp == null, onClickLabel = "Sosyal medyada paylaş") { actions.onShare() }
-                            .padding(vertical = 12.dp)
                             .testTag("reveal_share_button")
                     ) {
-                        Icon(Icons.Filled.Share, contentDescription = null, tint = g.accent, modifier = Modifier.size(18.dp))
+                        Icon(Icons.Filled.Share, contentDescription = null, tint = Color.White, modifier = Modifier.size(18.dp))
                         Spacer(Modifier.width(8.dp))
                         Text("Paylaş", color = Color.White, fontSize = 15.sp, fontWeight = FontWeight.Bold)
                     }
@@ -412,36 +412,30 @@ private fun CardButton(
     onClick: () -> Unit
 ) {
     val source = remember { MutableInteractionSource() }
-    val shape = RoundedCornerShape(999.dp)
+    // Noir 2.0: köşe 18, tek vurgu (altın dolgu) birincil eylemde; diğerleri koyu cam + ince kenar
+    val shape = RoundedCornerShape(18.dp)
     val fg = if (filled) (if (darkText) Color(0xFF14100A) else Color.White) else Color.White
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.Center,
         modifier = modifier
-            .height(52.dp)
+            .height(54.dp)
             .pressScale(source, pressedScale = 0.94f)
             .then(
-                if (filled) Modifier.shadow(18.dp, shape, ambientColor = accent, spotColor = accent)
+                if (filled) Modifier.shadow(14.dp, shape, ambientColor = accent, spotColor = accent)
                 else Modifier
             )
             .clip(shape)
             .background(
-                if (filled) Brush.verticalGradient(listOf(lighten(accent, 0.3f), accent))
-                else Brush.verticalGradient(listOf(Color.Black.copy(alpha = 0.55f), Color.Black.copy(alpha = 0.4f)))
+                if (filled) Brush.verticalGradient(listOf(accent, accent))
+                else Brush.verticalGradient(listOf(Color(0x8C0B0B0F), Color(0x8C0B0B0F)))
             )
-            .border(if (filled) 0.dp else 1.5.dp, if (filled) Color.Transparent else accent.copy(alpha = 0.85f), shape)
+            .border(if (filled) 0.dp else 1.dp, if (filled) Color.Transparent else Color.White.copy(alpha = 0.16f), shape)
             .clickable(interactionSource = source, indication = null, enabled = enabled, onClickLabel = clickLabel, onClick = onClick)
             .testTag(tag)
     ) {
         Icon(icon, contentDescription = null, tint = if (filled) fg else accent, modifier = Modifier.size(20.dp))
         Spacer(Modifier.width(8.dp))
-        Text(text, color = fg, fontSize = 16.sp, fontWeight = if (filled) FontWeight.Black else FontWeight.Bold)
+        Text(text, color = fg, fontSize = 16.sp, fontWeight = FontWeight.Bold)
     }
 }
-
-private fun lighten(c: Color, f: Float) = Color(
-    red = c.red + (1f - c.red) * f,
-    green = c.green + (1f - c.green) * f,
-    blue = c.blue + (1f - c.blue) * f,
-    alpha = 1f
-)

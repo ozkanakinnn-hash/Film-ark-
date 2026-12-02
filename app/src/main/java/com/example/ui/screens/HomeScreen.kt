@@ -1,10 +1,5 @@
 package com.example.ui.screens
 
-import com.example.ui.components.MovieDetailSheet
-import com.example.ui.components.MovieSearchDialog
-import androidx.compose.ui.semantics.contentDescription
-import com.example.R
-import androidx.compose.ui.res.painterResource
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -17,6 +12,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -25,29 +21,24 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.AutoGraph
-import androidx.compose.material.icons.filled.Category
 import androidx.compose.material.icons.filled.CompareArrows
 import androidx.compose.material.icons.filled.DarkMode
-import androidx.compose.material.icons.filled.Group
-import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.LightMode
-import androidx.compose.material.icons.filled.Search
-import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material.icons.filled.LocalMovies
 import androidx.compose.material.icons.filled.Person
-import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Share
-import androidx.compose.material3.BadgedBox
-import androidx.compose.material3.Badge
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
+import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.LocalFireDepartment
+import androidx.compose.material.icons.filled.Tv
+import androidx.compose.material.icons.filled.SentimentDissatisfied
+import androidx.compose.material.icons.automirrored.filled.FormatListBulleted
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -57,32 +48,44 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.R
+import com.example.data.model.ContentKindFilter
 import com.example.data.model.Movie
 import com.example.data.repository.MovieRepository
 import com.example.data.repository.SavedDecision
+import com.example.ui.components.MovieDetailSheet
+import com.example.ui.components.MoviePosterImage
+import com.example.ui.components.MovieSearchDialog
 import com.example.ui.components.NewReleasesBannerStrip
+import com.example.ui.components.NoirChip
+import com.example.ui.components.NoirIconButton
+import com.example.ui.components.NoirMiniWheel
+import com.example.ui.components.NoirPrimaryButton
+import com.example.ui.components.NoirSectionHeader
 import com.example.ui.components.SocialShareDialog
-import com.example.ui.theme.CinemaBackground
-import com.example.ui.theme.CinemaBorder
-import com.example.ui.theme.CinemaSurface
-import com.example.ui.theme.CinemaSurfaceVariant
 import com.example.ui.theme.CinemaTheme
-import com.example.ui.theme.ElectricCyan
-import com.example.ui.theme.EmeraldGreen
-import com.example.ui.theme.NeonPink
-import com.example.ui.theme.NeonPurple
-import com.example.ui.theme.PopcornGold
-import com.example.ui.theme.TextMuted
-import com.example.ui.theme.TextPrimary
-import com.example.ui.theme.TextSecondary
-import com.example.ui.viewmodel.Screen
+import java.util.Calendar
+
+/** Saate ve güne göre sakin bir karşılama: "Cuma akşamı", "Pazar sabahı"… */
+internal fun homeGreeting(calendar: Calendar = Calendar.getInstance()): Pair<String, String> {
+    val days = listOf("Pazar", "Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi")
+    val day = days[(calendar.get(Calendar.DAY_OF_WEEK) - 1).coerceIn(0, 6)]
+    return when (calendar.get(Calendar.HOUR_OF_DAY)) {
+        in 5..11 -> "$day sabahı" to "Bugün"
+        in 12..16 -> "$day öğleden sonra" to "Bugün"
+        in 17..23 -> "$day akşamı" to "Bu akşam"
+        else -> "$day gecesi" to "Bu gece"
+    }
+}
 
 @Composable
 fun HomeScreen(
@@ -93,6 +96,8 @@ fun HomeScreen(
     isDarkTheme: Boolean = true,
     dailyNewReleases: List<Movie> = MovieRepository.dailyUpdatedMovies.value,
     dailyFeedDateLabel: String = MovieRepository.dailyFeedLastUpdated.value,
+    contentKindFilter: ContentKindFilter = ContentKindFilter.BOTH,
+    onContentKindChange: (ContentKindFilter) -> Unit = {},
     onRefreshNewReleases: () -> Unit = {},
     onNewReleaseMovieClick: (Movie) -> Unit = {},
     watchLaterIds: List<String> = emptyList(),
@@ -100,13 +105,11 @@ fun HomeScreen(
     onToggleTheme: () -> Unit = {},
     onSettingsClick: () -> Unit = {},
     personalPicks: List<Movie> = emptyList(),
-    ticketPosters: List<Movie> = emptyList(),
-    homeWheelMovies: List<Movie> = emptyList(),
-    onHomeWheelStopped: ((Movie) -> Unit)? = null,
+    @Suppress("UNUSED_PARAMETER") ticketPosters: List<Movie> = emptyList(),
+    @Suppress("UNUSED_PARAMETER") homeWheelMovies: List<Movie> = emptyList(),
+    @Suppress("UNUSED_PARAMETER") onHomeWheelStopped: ((Movie) -> Unit)? = null,
     smartWheelLists: List<com.example.data.model.CustomWheelList> = emptyList(),
-    customWheelLists: List<com.example.data.model.CustomWheelList> = emptyList(),
-    popularMovieBackdrops: List<String> = com.example.data.repository.HighlightsRepository.popularMovieBackdrops().take(1),
-    popularSeriesBackdrops: List<String> = com.example.data.repository.HighlightsRepository.popularSeriesBackdrops().take(1),
+    @Suppress("UNUSED_PARAMETER") customWheelLists: List<com.example.data.model.CustomWheelList> = emptyList(),
     onSpinSmartList: (String) -> Unit = {},
     onSoloClick: () -> Unit,
     onCompareClick: () -> Unit = {},
@@ -116,13 +119,19 @@ fun HomeScreen(
     onStatsClick: () -> Unit = {},
     onSavedDecisionClick: (Movie) -> Unit = {}
 ) {
+    val colors = CinemaTheme.colors
+    val totalMinutesSaved = savedDecisions.sumOf { it.minutesSaved }
     var shareTarget by remember { mutableStateOf<Movie?>(null) }
-
     var detailMovie by remember { mutableStateOf<Movie?>(null) }
     var showSearch by remember { mutableStateOf(false) }
+    val (greeting, timeWord) = remember { homeGreeting() }
+    val poolCount = remember(contentKindFilter) {
+        MovieRepository.allMovies.count { contentKindFilter.accepts(it) }
+    }
+
     if (showSearch) {
         MovieSearchDialog(
-            movies = com.example.data.repository.MovieRepository.allMovies,
+            movies = MovieRepository.allMovies,
             onMovieClick = { movie -> detailMovie = movie },
             onDismiss = { showSearch = false }
         )
@@ -143,134 +152,178 @@ fun HomeScreen(
     LazyColumn(
         modifier = Modifier
             .fillMaxSize()
-            .padding(horizontal = 20.dp)
-            .testTag("home_screen_list"),
-        horizontalAlignment = Alignment.CenterHorizontally
+            .testTag("home_screen_list")
     ) {
+        // ── Üst çubuk ───────────────────────────────────────────────
         item {
-            Spacer(modifier = Modifier.height(28.dp))
-
-            // App Bar / Top Badge
             Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(start = 20.dp, end = 14.dp, top = 8.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier.weight(1f).padding(end = 6.dp)
+                    modifier = Modifier
+                        .weight(1f)
+                        .semantics(mergeDescendants = true) { contentDescription = "Ne İzlesek? logosu" }
+                        .testTag("home_brand_logo")
                 ) {
-                    // Uygulama ikonuyla aynı logo karosu (marka tutarlılığı için her iki temada da noir)
-                    Box(
-                        contentAlignment = Alignment.Center,
-                        modifier = Modifier
-                            .size(48.dp)
-                            .background(
-                                Brush.radialGradient(listOf(Color(0xFF1B1822), Color(0xFF0B0A0F))),
-                                RoundedCornerShape(13.dp)
-                            )
-                            .border(1.dp, Color(0x40E9B949), RoundedCornerShape(13.dp))
-                            .semantics { contentDescription = "Ne İzlesek? logosu" }
-                            .testTag("home_brand_logo")
-                    ) {
-                        Image(
-                            painter = painterResource(id = R.drawable.brand_mark),
-                            contentDescription = null,
-                            modifier = Modifier.height(34.dp)
-                        )
-                    }
-                    Spacer(modifier = Modifier.width(10.dp))
-                    Column {
-                        Text(
-                            text = "NE İZLESEK?",
-                            style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.Black,
-                            letterSpacing = 1.sp,
-                            color = PopcornGold
-                        )
-                        Text(
-                            text = "Karar Çarkı • Sıfır Suçlama",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = TextSecondary,
-                            maxLines = 1,
-                            overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
-                        )
-                    }
+                    Image(
+                        painter = painterResource(R.drawable.brand_mark),
+                        contentDescription = null,
+                        modifier = Modifier.height(30.dp)
+                    )
+                    Spacer(Modifier.width(10.dp))
+                    Text(
+                        text = "Ne İzlesek?",
+                        style = MaterialTheme.typography.titleLarge,
+                        fontWeight = FontWeight.Bold,
+                        color = colors.textPrimary
+                    )
                 }
-
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(4.dp)
-                ) {
-                    IconButton(
-                        onClick = { showSearch = true },
-                        modifier = Modifier
-                            .minimumInteractiveComponentSize()
-                            .size(40.dp)
-                            .background(CinemaSurface, CircleShape)
-                            .testTag("home_search_button")
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.Search,
-                            contentDescription = "Film ara",
-                            tint = PopcornGold
-                        )
-                    }
-
-                    IconButton(
-                        onClick = onSettingsClick,
-                        modifier = Modifier
-                            .minimumInteractiveComponentSize()
-                            .size(40.dp)
-                            .background(CinemaSurface, CircleShape)
-                            .testTag("home_settings_button")
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.Settings,
-                            contentDescription = "Ayarlar",
-                            tint = PopcornGold
-                        )
-                    }
-
-                    IconButton(
-                        onClick = onProfileClick,
-                        modifier = Modifier
-                            .minimumInteractiveComponentSize()
-                            .size(40.dp)
-                            .background(CinemaSurface, CircleShape)
-                            .testTag("profile_icon_button")
-                    ) {
-                        BadgedBox(
-                            badge = {
-                                if (watchedCount > 0) {
-                                    Badge(
-                                        containerColor = ElectricCyan,
-                                        contentColor = CinemaTheme.colors.onAccentTeal
-                                    ) {
-                                        Text(
-                                            text = "$watchedCount",
-                                            fontSize = 10.sp,
-                                            fontWeight = FontWeight.Bold
-                                        )
-                                    }
-                                }
+                NoirIconButton(
+                    icon = Icons.Default.Search,
+                    contentDescription = "Film ara",
+                    onClick = { showSearch = true },
+                    modifier = Modifier.testTag("home_search_button")
+                )
+                NoirIconButton(
+                    icon = Icons.Default.Settings,
+                    contentDescription = "Ayarlar",
+                    onClick = onSettingsClick,
+                    modifier = Modifier.testTag("home_settings_button")
+                )
+                NoirIconButton(
+                    icon = Icons.Default.Person,
+                    contentDescription = "Profilim ve İzlediklerim",
+                    onClick = onProfileClick,
+                    modifier = Modifier.testTag("profile_icon_button"),
+                    badge = if (watchedCount > 0) {
+                        {
+                            Box(
+                                modifier = Modifier
+                                    .padding(top = 2.dp, end = 2.dp)
+                                    .size(18.dp)
+                                    .background(colors.marqueeGold, CircleShape),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Text(
+                                    text = if (watchedCount > 99) "99" else "$watchedCount",
+                                    fontSize = 9.5.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    color = colors.background
+                                )
                             }
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.Person,
-                                contentDescription = "Profilim ve İzlediklerim",
-                                tint = ElectricCyan
+                        }
+                    } else null
+                )
+            }
+        }
+
+        // ── Karşılama ───────────────────────────────────────────────
+        item {
+            Column(modifier = Modifier.padding(horizontal = 20.dp)) {
+                Spacer(Modifier.height(22.dp))
+                Text(
+                    text = greeting,
+                    fontSize = 13.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    color = colors.textMuted
+                )
+                Spacer(Modifier.height(6.dp))
+                Text(
+                    text = timeWord,
+                    style = MaterialTheme.typography.displayMedium.copy(fontSize = 42.sp, lineHeight = 44.sp, letterSpacing = (-1.4).sp),
+                    color = colors.textPrimary,
+                    maxLines = 1
+                )
+                Text(
+                    text = "ne izlesek?",
+                    style = MaterialTheme.typography.displayMedium.copy(fontSize = 42.sp, lineHeight = 44.sp, letterSpacing = (-1.4).sp),
+                    color = colors.marqueeGold,
+                    modifier = Modifier.offset(y = (-2).dp)
+                )
+                Spacer(Modifier.height(20.dp))
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    listOf(ContentKindFilter.BOTH to "Tümü", ContentKindFilter.MOVIES to "Film", ContentKindFilter.SERIES to "Dizi")
+                        .forEach { (kind, label) ->
+                            NoirChip(
+                                label = label,
+                                selected = contentKindFilter == kind,
+                                onClick = { onContentKindChange(kind) },
+                                modifier = Modifier.testTag("home_kind_chip_${kind.id}")
                             )
                         }
-                    }
-
                 }
+                Spacer(Modifier.height(16.dp))
             }
+        }
 
-            Spacer(modifier = Modifier.height(18.dp))
+        // ── Karar çarkı kartı (birincil eylem) ─────────────────────
+        item {
+            val cardShape = RoundedCornerShape(26.dp)
+            Box(
+                modifier = Modifier
+                    .padding(horizontal = 20.dp)
+                    .fillMaxWidth()
+                    .height(208.dp)
+                    .clip(cardShape)
+                    .background(Brush.linearGradient(listOf(colors.heroGradientStart, colors.heroGradientEnd)))
+                    .border(1.dp, colors.border, cardShape)
+                    .clickable { onSoloClick() }
+                    .testTag("solo_mode_button")
+            ) {
+                NoirMiniWheel(
+                    modifier = Modifier
+                        .size(262.dp)
+                        .align(Alignment.CenterEnd)
+                        .offset(x = 112.dp)
+                )
+                Column(
+                    modifier = Modifier
+                        .padding(22.dp)
+                        .width(196.dp)
+                ) {
+                    Text(
+                        text = "Karar çarkı",
+                        fontSize = 12.5.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = colors.marqueeGold
+                    )
+                    Spacer(Modifier.height(6.dp))
+                    Text(
+                        text = "Seçimi çarka bırak",
+                        style = MaterialTheme.typography.headlineMedium.copy(fontSize = 22.sp, lineHeight = 26.sp),
+                        color = colors.textPrimary
+                    )
+                    Spacer(Modifier.height(6.dp))
+                    Text(
+                        text = "$poolCount yapım hazır",
+                        fontSize = 13.5.sp,
+                        color = colors.textSecondary,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
+                NoirPrimaryButton(
+                    text = "Çevir",
+                    icon = Icons.Default.Refresh,
+                    onClick = onSoloClick,
+                    height = 50.dp,
+                    modifier = Modifier
+                        .align(Alignment.BottomStart)
+                        .padding(22.dp)
+                        .width(150.dp)
+                        .testTag("home_spin_filters_button")
+                )
+            }
+            Spacer(Modifier.height(28.dp))
+        }
 
-            // Top Scrolling "Yeni Çıkanlar" Daily Poster Strip
-            if (dailyNewReleases.isNotEmpty()) {
+        // ── Yeni çıkanlar ──────────────────────────────────────────
+        if (dailyNewReleases.isNotEmpty()) {
+            item {
                 NewReleasesBannerStrip(
                     movies = dailyNewReleases,
                     lastUpdatedDate = dailyFeedDateLabel,
@@ -278,107 +331,177 @@ fun HomeScreen(
                     // Afişe dokununca önce film kartı açılır; çarka geçiş karttaki "Çarkta Aç" ile
                     onMovieClick = { movie -> detailMovie = movie }
                 )
-                Spacer(modifier = Modifier.height(18.dp))
+                Spacer(Modifier.height(28.dp))
             }
-
-
-            // Dikey sinema bileti: üstte sinemaskop perdede Karar Çarkı, altta Film Karşılaştır (Tinder) kuponu
-            com.example.ui.components.HomeTicketHero(
-                duelPosters = ticketPosters.take(3),
-                wheelPosters = homeWheelMovies.ifEmpty { ticketPosters.drop(3).take(8) },
-                onDuelClick = onCompareClick,
-                onWheelClick = onSoloClick,
-                wheelBackdropPath = popularMovieBackdrops.firstOrNull(),
-                onWheelSpinFinished = onHomeWheelStopped
-            )
-
-            if (personalPicks.isNotEmpty()) {
-                Spacer(modifier = Modifier.height(20.dp))
-                com.example.ui.components.PersonalPicksStrip(
-                    picks = personalPicks,
-                    onMovieClick = { movie -> detailMovie = movie }
-                )
-            }
-
-            // Hazır Çarklar: iki sinemaskop kutu (alt alta) + "Bunu Niye İzledim?" kartı
-            Spacer(modifier = Modifier.height(18.dp))
-            Text(
-                text = "Hazır Çarklar",
-                fontSize = 17.sp,
-                fontWeight = FontWeight.Black,
-                color = TextPrimary,
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp)
-            )
-            Text(
-                text = "Haftalık katalogdan otomatik oluşur • dokun ve çevir",
-                fontSize = 12.sp,
-                color = TextSecondary,
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp)
-            )
-            Spacer(modifier = Modifier.height(14.dp))
-            Column(
-                verticalArrangement = Arrangement.spacedBy(12.dp),
-                modifier = Modifier.fillMaxWidth().testTag("home_smart_wheels_row")
-            ) {
-                val smartById = smartWheelLists.associateBy { it.id }
-                com.example.ui.components.CinemaScopeWheelCard(
-                    title = "Popüler Filmler",
-                    subtitle = "Türkiye'de bu hafta en çok izlenenlerden 12 dilim",
-                    label = "FİLM",
-                    backdropPath = popularMovieBackdrops.firstOrNull(),
-                    posters = smartById[com.example.data.repository.SmartWheelLists.POPULAR_MOVIES]?.movies.orEmpty(),
-                    onClick = { onSpinSmartList(com.example.data.repository.SmartWheelLists.POPULAR_MOVIES) },
-                    testTag = "home_smart_wheel_${com.example.data.repository.SmartWheelLists.POPULAR_MOVIES}"
-                )
-                com.example.ui.components.CinemaScopeWheelCard(
-                    title = "Popüler Diziler",
-                    subtitle = "Türkiye'de bu hafta en çok izlenenlerden 12 dilim",
-                    label = "DİZİ",
-                    backdropPath = popularSeriesBackdrops.firstOrNull(),
-                    posters = smartById[com.example.data.repository.SmartWheelLists.POPULAR_SERIES]?.movies.orEmpty(),
-                    onClick = { onSpinSmartList(com.example.data.repository.SmartWheelLists.POPULAR_SERIES) },
-                    testTag = "home_smart_wheel_${com.example.data.repository.SmartWheelLists.POPULAR_SERIES}"
-                )
-            }
-            Spacer(modifier = Modifier.height(16.dp))
-            com.example.ui.components.WorstWheelCard(
-                onClick = { onSpinSmartList(com.example.data.repository.SmartWheelLists.WORST) },
-                posters = smartWheelLists.firstOrNull { it.id == com.example.data.repository.SmartWheelLists.WORST }?.movies.orEmpty()
-            )
-
-            Spacer(modifier = Modifier.height(22.dp))
-
-
-            Text(
-                text = "Nasıl Karar Verelim?",
-                fontSize = 16.sp,
-                fontWeight = FontWeight.Bold,
-                color = TextPrimary,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 4.dp)
-            )
-
-            Spacer(modifier = Modifier.height(14.dp))
-
-            // Karar Çarkını Çevir + hazır (özel) listeler tek kartta
-            com.example.ui.components.WheelAndListsCard(
-                lists = customWheelLists,
-                onSpinClick = onSoloClick,
-                onSpinList = { id -> onSpinSmartList(id) },
-                onManageLists = onCustomListsClick
-            )
-
-            Spacer(modifier = Modifier.height(16.dp))
-
-            Spacer(modifier = Modifier.height(16.dp))
-
-            Spacer(modifier = Modifier.height(12.dp))
         }
 
+        // ── Sana Özel (zevk profiline göre) ────────────────────────
+        if (personalPicks.isNotEmpty()) {
+            item {
+                Box(modifier = Modifier.padding(horizontal = 20.dp)) {
+                    com.example.ui.components.PersonalPicksStrip(
+                        picks = personalPicks,
+                        onMovieClick = { movie -> detailMovie = movie }
+                    )
+                }
+                Spacer(Modifier.height(28.dp))
+            }
+        }
+
+        // ── Diğer karar yolları ────────────────────────────────────
         item {
-            Spacer(modifier = Modifier.height(40.dp))
+            Column(modifier = Modifier.padding(horizontal = 20.dp)) {
+                NoirSectionHeader(title = "Başka yollar")
+                Spacer(Modifier.height(12.dp))
+                val groupShape = RoundedCornerShape(22.dp)
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(groupShape)
+                        .background(colors.surface)
+                        .border(1.dp, colors.border, groupShape)
+                ) {
+                    HomeRouteRow(
+                        icon = Icons.Default.CompareArrows,
+                        title = "VS Düello",
+                        subtitle = "İki film yan yana, kazananı sen seç",
+                        onClick = onCompareClick,
+                        tag = "compare_mode_button"
+                    )
+                    HorizontalDivider(color = colors.border, modifier = Modifier.padding(start = 70.dp))
+                    // Hazır çarklar (haftalık katalogdan otomatik): dokununca o çark çevrilir
+                    val smartById = smartWheelLists.associateBy { it.id }
+                    val popularMovies = com.example.data.repository.SmartWheelLists.POPULAR_MOVIES
+                    val popularSeries = com.example.data.repository.SmartWheelLists.POPULAR_SERIES
+                    val worst = com.example.data.repository.SmartWheelLists.WORST
+                    HomeRouteRow(
+                        icon = Icons.Default.LocalFireDepartment,
+                        title = "Popüler filmler çarkı",
+                        subtitle = "Türkiye'de bu hafta en çok izlenenler · ${smartById[popularMovies]?.movies?.size ?: 12} dilim",
+                        onClick = { onSpinSmartList(popularMovies) },
+                        tag = "home_smart_wheel_$popularMovies"
+                    )
+                    HorizontalDivider(color = colors.border, modifier = Modifier.padding(start = 70.dp))
+                    HomeRouteRow(
+                        icon = Icons.Default.Tv,
+                        title = "Popüler diziler çarkı",
+                        subtitle = "Türkiye'de bu hafta en çok izlenen diziler",
+                        onClick = { onSpinSmartList(popularSeries) },
+                        tag = "home_smart_wheel_$popularSeries"
+                    )
+                    HorizontalDivider(color = colors.border, modifier = Modifier.padding(start = 70.dp))
+                    HomeRouteRow(
+                        icon = Icons.Default.SentimentDissatisfied,
+                        title = "Bunu Niye İzledim?",
+                        subtitle = "Çok izlenen, en düşük puanlı filmler",
+                        onClick = { onSpinSmartList(worst) },
+                        tag = "home_worst_wheel_card"
+                    )
+                    HorizontalDivider(color = colors.border, modifier = Modifier.padding(start = 70.dp))
+                    HomeRouteRow(
+                        icon = Icons.AutoMirrored.Filled.FormatListBulleted,
+                        title = "Özel çark listeleri",
+                        subtitle = "$customWheelListsCount liste · Kendi çarkını kur",
+                        onClick = onCustomListsClick,
+                        tag = "custom_lists_mode_button"
+                    )
+                    HorizontalDivider(color = colors.border, modifier = Modifier.padding(start = 70.dp))
+                    HomeRouteRow(
+                        icon = Icons.Default.AutoGraph,
+                        title = "Seçim istatistiklerin",
+                        subtitle = "${savedDecisions.size} seçim · $totalMinutesSaved dk kazandın · $favoriteCount favori",
+                        onClick = onStatsClick,
+                        tag = "home_stats_entry_card"
+                    )
+                }
+                Spacer(Modifier.height(28.dp))
+            }
         }
+
+        // ── Geçmişte ne seçtik? ────────────────────────────────────
+        item {
+            NoirSectionHeader(
+                title = "Geçmişte ne seçtik?",
+                modifier = Modifier.padding(horizontal = 20.dp)
+            ) {
+                Text(
+                    text = "Tümü",
+                    fontSize = 13.5.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    color = colors.textSecondary,
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(10.dp))
+                        .clickable { onHistoryClick() }
+                        .padding(horizontal = 8.dp, vertical = 8.dp)
+                        .testTag("home_open_history_button")
+                )
+            }
+            Spacer(Modifier.height(10.dp))
+            if (savedDecisions.isEmpty()) {
+                Text(
+                    text = "Henüz bir seçim yok. İlk çevirişinden sonra burada görünür.",
+                    fontSize = 13.5.sp,
+                    color = colors.textMuted,
+                    modifier = Modifier.padding(horizontal = 20.dp)
+                )
+            }
+        }
+
+        items(savedDecisions.take(5), key = { it.id }) { decision ->
+            val rowShape = RoundedCornerShape(18.dp)
+            Row(
+                modifier = Modifier
+                    .padding(horizontal = 20.dp, vertical = 5.dp)
+                    .fillMaxWidth()
+                    .clip(rowShape)
+                    .background(colors.surface)
+                    .border(1.dp, colors.border, rowShape)
+                    .clickable { onSavedDecisionClick(decision.movie) }
+                    .padding(10.dp)
+                    .testTag("home_saved_decision_${decision.id}"),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                MoviePosterImage(
+                    title = decision.movie.title,
+                    posterPath = decision.movie.posterPath,
+                    posterUrl = decision.movie.posterUrl,
+                    accentColorHex = decision.movie.colorHex,
+                    genre = decision.movie.genre,
+                    year = decision.movie.year,
+                    cornerRadius = 10.dp,
+                    showFallbackTitleBadge = false,
+                    modifier = Modifier.size(width = 44.dp, height = 62.dp)
+                )
+                Spacer(Modifier.width(14.dp))
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = decision.movie.title,
+                        fontSize = 15.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        color = colors.textPrimary,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                    Spacer(Modifier.height(3.dp))
+                    Text(
+                        text = "${decision.dateText.replace(" • ", " · ")} · ${decision.mode} · +${decision.minutesSaved} dk",
+                        fontSize = 12.5.sp,
+                        color = colors.textMuted,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
+                NoirIconButton(
+                    icon = Icons.Default.Share,
+                    contentDescription = "Seçilen filmi posterle paylaş",
+                    onClick = { shareTarget = decision.movie },
+                    tint = colors.textSecondary,
+                    modifier = Modifier.testTag("home_decision_share_${decision.id}")
+                )
+            }
+        }
+
+        item { Spacer(Modifier.height(28.dp)) }
     }
 
     shareTarget?.let { movie ->
@@ -386,6 +509,53 @@ fun HomeScreen(
             movie = movie,
             onOpenStoryCard = { onSavedDecisionClick(movie) },
             onDismiss = { shareTarget = null }
+        )
+    }
+}
+
+@Composable
+private fun HomeRouteRow(
+    icon: ImageVector,
+    title: String,
+    subtitle: String,
+    onClick: () -> Unit,
+    tag: String
+) {
+    val colors = CinemaTheme.colors
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable { onClick() }
+            .semantics(mergeDescendants = true) {}
+            .padding(horizontal = 16.dp, vertical = 14.dp)
+            .testTag(tag),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Box(
+            modifier = Modifier
+                .size(40.dp)
+                .background(colors.surfaceVariant, RoundedCornerShape(12.dp)),
+            contentAlignment = Alignment.Center
+        ) {
+            Icon(icon, contentDescription = null, tint = colors.marqueeGold, modifier = Modifier.size(20.dp))
+        }
+        Spacer(Modifier.width(14.dp))
+        Column(modifier = Modifier.weight(1f)) {
+            Text(text = title, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = colors.textPrimary)
+            Spacer(Modifier.height(2.dp))
+            Text(
+                text = subtitle,
+                fontSize = 12.5.sp,
+                color = colors.textMuted,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
+        Icon(
+            Icons.AutoMirrored.Filled.KeyboardArrowRight,
+            contentDescription = null,
+            tint = colors.textMuted,
+            modifier = Modifier.size(22.dp)
         )
     }
 }

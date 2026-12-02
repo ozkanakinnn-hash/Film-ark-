@@ -81,20 +81,13 @@ private val NotchRadius = 14.dp
  */
 private fun verticalTicketShape(perfYdp: Float, totalHdp: Float) = GenericShape { size, _ ->
     val d = size.height / totalHdp
-    val corner = 20f * d
+    val corner = 26f * d
     val notch = 14f * d
     val perfY = perfYdp * d
     val base = Path().apply { addRoundRect(RoundRect(Rect(Offset.Zero, size), CornerRadius(corner, corner))) }
     val cuts = Path().apply {
         addOval(Rect(Offset(0f, perfY), notch))
         addOval(Rect(Offset(size.width, perfY), notch))
-        val step = 14f * d
-        var y = perfY + 26f * d
-        while (y < size.height - 18f * d) {
-            addOval(Rect(Offset(0f, y), 3.6f * d))
-            addOval(Rect(Offset(size.width, y), 3.6f * d))
-            y += step
-        }
     }
     addPath(Path.combine(PathOperation.Difference, base, cuts))
 }
@@ -119,21 +112,13 @@ fun HomeTicketHero(
     val total = WheelPartHeight + CouponHeight
     val shape = verticalTicketShape(WheelPartHeight.value, total.value)
     Column(modifier = modifier.fillMaxWidth().testTag("home_ticket_hero")) {
-        Text(
-            "BU AKŞAM NE İZLESEK?",
-            fontSize = 11.sp,
-            letterSpacing = 2.2.sp,
-            fontWeight = FontWeight.Black,
-            color = Gold,
-            modifier = Modifier.padding(start = 4.dp, bottom = 10.dp)
-        )
         Box(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(total)
-                .shadow(14.dp, shape, ambientColor = Color.Black, spotColor = Color.Black)
                 .clip(shape)
-                .background(Color(0xFF141117))
+                .background(Color(0xFF141319))
+                .border(1.dp, Color(0xFF26242C), shape)
         ) {
             Column(modifier = Modifier.fillMaxSize()) {
                 WheelPart(
@@ -153,10 +138,10 @@ fun HomeTicketHero(
             Canvas(modifier = Modifier.fillMaxSize()) {
                 val y = WheelPartHeight.toPx()
                 drawLine(
-                    color = Gold.copy(alpha = 0.6f),
+                    color = Color(0xFF34313B),
                     start = Offset(NotchRadius.toPx() + 8.dp.toPx(), y),
                     end = Offset(size.width - NotchRadius.toPx() - 8.dp.toPx(), y),
-                    strokeWidth = 2.5.dp.toPx(),
+                    strokeWidth = 1.5.dp.toPx(),
                     pathEffect = PathEffect.dashPathEffect(floatArrayOf(7.dp.toPx(), 5.dp.toPx()))
                 )
             }
@@ -199,7 +184,7 @@ private fun WheelPart(
     }
     CinemaScopeBackdrop(
         backdropUrl = cinemaBackdropUrl(backdropPath),
-        topLabel = "KARAR ÇARKI • SIRA 7 • KOLTUK 12",
+        topLabel = "",
         barHeight = 24.dp,
         modifier = modifier
             .semantics { contentDescription = "Karar çarkı: rastgele filmlerden oluşan çark" }
@@ -226,7 +211,7 @@ private fun WheelPart(
             }
             Spacer(Modifier.height(8.dp))
             Text(
-                if (spinning) "Çark dönüyor…" else "Rastgele filmler • Filtreli çark için dokun →",
+                if (spinning) "Çark dönüyor…" else "Rastgele 8 film · Filtreli çark için dokun",
                 fontSize = 12.sp,
                 color = Ivory.copy(alpha = 0.78f),
                 modifier = Modifier
@@ -237,7 +222,7 @@ private fun WheelPart(
             )
             Spacer(Modifier.height(8.dp))
             GoldPill(
-                if (spinning) "● ● ●" else "▶ ÇEVİR",
+                if (spinning) "Dönüyor…" else "Çevir",
                 modifier = Modifier
                     .padding(bottom = 4.dp)
                     .clip(RoundedCornerShape(999.dp))
@@ -283,11 +268,10 @@ private fun CompareCoupon(posters: List<Movie>, onClick: () -> Unit, modifier: M
                     .align(Alignment.Center)
                     .offset(x = 4.dp, y = 6.dp)
                     .size(42.dp)
+                    .background(Noir, CircleShape)
                     .border(2.dp, Gold, CircleShape)
-                    .padding(3.dp)
-                    .background(Crimson, CircleShape)
             ) {
-                Text("VS", color = Color.White, fontWeight = FontWeight.Black, fontSize = 14.sp)
+                Text("VS", color = Gold, fontWeight = FontWeight.Black, fontSize = 14.sp)
             }
         }
         // Okunabilirlik için soldan karartma
@@ -303,36 +287,19 @@ private fun CompareCoupon(posters: List<Movie>, onClick: () -> Unit, modifier: M
                 )
         )
         Column(modifier = Modifier.align(Alignment.CenterStart).padding(start = 22.dp, end = 150.dp)) {
-            Text(
-                "KUPON • 2 FİLM",
-                fontSize = 9.5.sp,
-                letterSpacing = 2.sp,
-                fontWeight = FontWeight.ExtraBold,
-                color = Ivory.copy(alpha = 0.72f)
-            )
+            Text("VS Düello", fontSize = 12.5.sp, fontWeight = FontWeight.Bold, color = Gold)
             Spacer(Modifier.height(6.dp))
             Text(
                 "Film\nKarşılaştır",
-                fontSize = 27.sp,
-                lineHeight = 28.sp,
-                fontWeight = FontWeight.Black,
-                color = Gold
+                fontFamily = com.example.ui.theme.DisplayFamily,
+                fontSize = 25.sp,
+                lineHeight = 27.sp,
+                letterSpacing = (-0.6).sp,
+                fontWeight = FontWeight.ExtraBold,
+                color = Ivory
             )
-            Spacer(Modifier.height(8.dp))
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    "TINDER",
-                    fontSize = 10.5.sp,
-                    letterSpacing = 1.5.sp,
-                    fontWeight = FontWeight.Black,
-                    color = Color.White,
-                    modifier = Modifier
-                        .background(Crimson, RoundedCornerShape(6.dp))
-                        .padding(horizontal = 8.dp, vertical = 4.dp)
-                )
-                Spacer(Modifier.width(8.dp))
-                Text("Kaydır & seç", fontSize = 11.sp, color = Ivory.copy(alpha = 0.65f), fontWeight = FontWeight.Bold)
-            }
+            Spacer(Modifier.height(6.dp))
+            Text("İki film yan yana · kaydırarak seç", fontSize = 12.5.sp, color = Ivory.copy(alpha = 0.6f))
         }
     }
 }

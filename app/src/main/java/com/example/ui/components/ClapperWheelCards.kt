@@ -67,7 +67,7 @@ private val CEdge = Color(0xFF2A2530)
 /** "Bunu Niye İzledim?" kartı: logo + kesik çizgili çerçeve + eğik "BUNU SEN İSTEDİN" damgası. */
 @Composable
 fun WorstWheelCard(onClick: () -> Unit, modifier: Modifier = Modifier, posters: List<com.example.data.model.Movie> = emptyList()) {
-    val shape = RoundedCornerShape(18.dp)
+    val shape = RoundedCornerShape(22.dp)
     // Sinemaskop çerçeve (Popüler kutularıyla aynı dil): siyah bantlar, koyu kırmızı perde, logo + damga
     CinemaScopeBackdrop(
         backdropUrl = null,
@@ -75,9 +75,8 @@ fun WorstWheelCard(onClick: () -> Unit, modifier: Modifier = Modifier, posters: 
         modifier = modifier
             .fillMaxWidth()
             .height(176.dp)
-            .shadow(12.dp, shape)
             .clip(shape)
-            .border(1.dp, Color(0x33FF4D5E), shape)
+            .border(1.dp, CEdge, shape)
             .clickable(role = Role.Button, onClickLabel = "Bunu Niye İzledim çarkını çevir", onClick = onClick)
             .testTag("home_worst_wheel_card")
     ) {
@@ -120,9 +119,8 @@ fun WorstWheelCard(onClick: () -> Unit, modifier: Modifier = Modifier, posters: 
             Column {
                 Text(
                     "Bunu Niye İzledim?",
-                    fontFamily = androidx.compose.ui.text.font.FontFamily.Serif,
-                    fontStyle = androidx.compose.ui.text.font.FontStyle.Italic,
-                    fontWeight = FontWeight.Bold,
+                    fontFamily = com.example.ui.theme.DisplayFamily,
+                    fontWeight = FontWeight.ExtraBold,
                     fontSize = 21.sp,
                     lineHeight = 23.sp,
                     color = CIvory,

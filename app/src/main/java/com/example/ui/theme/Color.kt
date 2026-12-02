@@ -32,15 +32,15 @@ data class CinemaPalette(
 )
 
 /**
- * Koyu Tema — "Noir Sinema": Obsidyen salon karanlığı, kadife perde kızılı,
- * şampanya projektör altını ve Hollywood Teal vurguları.
+ * Koyu Tema — "Noir Sinema 2.0": Neredeyse siyah salon zemini, tek ana vurgu olarak
+ * şampanya altını; kızıl yalnızca logo/işaretçi, teal yalnızca onay durumları için.
  */
 val DarkCinemaPalette = CinemaPalette(
     isDark = true,
-    background = Color(0xFF0A0A0E),
-    surface = Color(0xFF15141B),
-    surfaceVariant = Color(0xFF211F28),
-    border = Color(0xFF35313E),
+    background = Color(0xFF0B0B0F),
+    surface = Color(0xFF141319),
+    surfaceVariant = Color(0xFF1C1B22),
+    border = Color(0xFF26242C),
     marqueeGold = Color(0xFFE9B949),
     marqueeGoldDark = Color(0xFFC49222),
     velvetCrimson = Color(0xFFD63447),
@@ -49,12 +49,12 @@ val DarkCinemaPalette = CinemaPalette(
     emeraldTicket = Color(0xFF22C55E),
     vetoRed = Color(0xFFEF4444),
     textPrimary = Color(0xFFF6F2EA),
-    textSecondary = Color(0xFFB5AEA3),
-    textMuted = Color(0xFF7D776E),
-    heroGradientStart = Color(0xFF2A161D),
-    heroGradientEnd = Color(0xFF141118),
-    calloutSurface = Color(0xFF1E1920),
-    selectedChipFill = Color(0xFF2E1B22),
+    textSecondary = Color(0xFFABA49A),
+    textMuted = Color(0xFF7A746C),
+    heroGradientStart = Color(0xFF1D1A20),
+    heroGradientEnd = Color(0xFF121116),
+    calloutSurface = Color(0xFF17161C),
+    selectedChipFill = Color(0xFF2A2418),
     onAccentTeal = Color(0xFF041F1C),
     onAccentCrimson = Color(0xFFFFFFFF)
 )

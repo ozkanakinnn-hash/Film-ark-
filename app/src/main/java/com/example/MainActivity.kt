@@ -256,6 +256,8 @@ fun DecisionApp(
                         isDarkTheme = isDarkTheme,
                         dailyNewReleases = dailyNewReleases,
                         dailyFeedDateLabel = dailyFeedDateLabel,
+                        contentKindFilter = contentKindFilter,
+                        onContentKindChange = { viewModel.setContentKindFilter(it) },
                         onRefreshNewReleases = { viewModel.refreshDailyMovieFeed(forceRefresh = true) },
                         onNewReleaseMovieClick = { movie -> viewModel.openMovieInWheelFromShowcase(movie) },
                         watchLaterIds = watchLaterIds,

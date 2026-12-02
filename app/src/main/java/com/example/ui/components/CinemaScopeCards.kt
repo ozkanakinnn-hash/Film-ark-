@@ -64,8 +64,7 @@ fun CinemaScopeBackdrop(
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(vertical = barHeight)
-                .background(Brush.linearGradient(listOf(Color(0xFF2A1218), Color(0xFF120A0E))))
+                .background(Brush.linearGradient(listOf(Color(0xFF1D1A20), Color(0xFF121116))))
         ) {
             if (backdropUrl != null) {
                 AsyncImage(
@@ -87,23 +86,7 @@ fun CinemaScopeBackdrop(
                     )
             )
         }
-        Text(
-            topLabel,
-            fontSize = 8.5.sp,
-            letterSpacing = 3.sp,
-            fontWeight = FontWeight.Bold,
-            color = SIvory.copy(alpha = 0.5f),
-            maxLines = 1,
-            modifier = Modifier.align(Alignment.TopStart).padding(start = 12.dp, top = (barHeight - 12.dp) / 2)
-        )
-        Text(
-            "2.39 : 1",
-            fontSize = 8.5.sp,
-            letterSpacing = 3.sp,
-            fontWeight = FontWeight.Bold,
-            color = SIvory.copy(alpha = 0.45f),
-            modifier = Modifier.align(Alignment.BottomEnd).padding(end = 12.dp, bottom = (barHeight - 12.dp) / 2)
-        )
+        // Noir 2.0: perde etiketleri ("2.39 : 1", aralıklı küçük yazılar) kaldırıldı; görüntü kart boyunca akar.
         content()
     }
 }
@@ -111,22 +94,17 @@ fun CinemaScopeBackdrop(
 /** Altın "▶ ..." hap düğmesi (görsel; tıklama kartın kendisinde). */
 @Composable
 internal fun GoldPill(text: String, modifier: Modifier = Modifier, red: Boolean = false) {
+    // Noir 2.0 birincil eylem görünümü: düz altın (veya kızıl) dolgu, cümle düzeni yazı, harf aralığı yok
     Text(
         text,
-        fontSize = 11.sp,
-        letterSpacing = 1.4.sp,
-        fontWeight = FontWeight.Black,
-        color = if (red) Color.White else Color(0xFF1A1408),
+        fontSize = 13.5.sp,
+        fontWeight = FontWeight.Bold,
+        color = if (red) Color.White else Color(0xFF17120A),
         maxLines = 1,
         modifier = modifier
-            .shadow(6.dp, RoundedCornerShape(999.dp))
-            .background(
-                Brush.verticalGradient(
-                    if (red) listOf(Color(0xFFEF5466), Color(0xFFC22A3C)) else listOf(Color(0xFFF3CF74), Color(0xFFD9A23A))
-                ),
-                RoundedCornerShape(999.dp)
-            )
-            .padding(horizontal = 14.dp, vertical = 7.dp)
+            .shadow(10.dp, RoundedCornerShape(14.dp), ambientColor = if (red) Color(0xFFD63447) else SGold, spotColor = if (red) Color(0xFFD63447) else SGold)
+            .background(if (red) Color(0xFFD63447) else SGold, RoundedCornerShape(14.dp))
+            .padding(horizontal = 16.dp, vertical = 10.dp)
     )
 }
 
@@ -145,27 +123,26 @@ fun CinemaScopeWheelCard(
     testTag: String,
     modifier: Modifier = Modifier
 ) {
-    val shape = RoundedCornerShape(18.dp)
+    val shape = RoundedCornerShape(22.dp)
     CinemaScopeBackdrop(
         backdropUrl = cinemaBackdropUrl(backdropPath),
         topLabel = "NE İZLESEK? • $label",
         modifier = modifier
             .fillMaxWidth()
             .height(224.dp)
-            .shadow(12.dp, shape)
             .clip(shape)
-            .border(1.dp, Color.White.copy(alpha = 0.06f), shape)
+            .border(1.dp, Color(0xFF26242C), shape)
             .clickable(role = Role.Button, onClickLabel = "$title çarkını çevir", onClick = onClick)
             .testTag(testTag)
     ) {
         // Başlık tek başına tam genişlikte: hiçbir telefonda kesilmez
         Text(
             title,
-            fontFamily = FontFamily.Serif,
-            fontStyle = FontStyle.Italic,
-            fontWeight = FontWeight.Bold,
-            fontSize = 28.sp,
+            fontFamily = com.example.ui.theme.DisplayFamily,
+            fontWeight = FontWeight.ExtraBold,
+            fontSize = 26.sp,
             lineHeight = 30.sp,
+            letterSpacing = (-0.6).sp,
             color = SIvory,
             maxLines = 1,
             softWrap = false,
@@ -180,7 +157,7 @@ fun CinemaScopeWheelCard(
                 maxLines = 3
             )
             Spacer(Modifier.height(12.dp))
-            GoldPill("▶ ÇARKI ÇEVİR")
+            GoldPill("Çarkı çevir")
         }
         // Sağ altta üst üste küçük afişler
         Row(modifier = Modifier.align(Alignment.BottomEnd).padding(end = 14.dp, bottom = 36.dp)) {

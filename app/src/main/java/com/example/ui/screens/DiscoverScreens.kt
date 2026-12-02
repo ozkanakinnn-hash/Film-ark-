@@ -24,6 +24,12 @@ import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Album
+import androidx.compose.material.icons.outlined.Movie
+import androidx.compose.material.icons.outlined.SentimentDissatisfied
+import androidx.compose.material.icons.outlined.TheaterComedy
+import androidx.compose.material.icons.outlined.Tv
+import androidx.compose.material.icons.outlined.VisibilityOff
 import androidx.compose.material.icons.automirrored.filled.Chat
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Star
@@ -61,10 +67,15 @@ import com.example.ui.theme.TextSecondary
 
 @Composable
 private fun TabHeader(title: String, subtitle: String) {
-    Column(modifier = Modifier.fillMaxWidth().padding(top = 24.dp, bottom = 6.dp)) {
-        Text(title, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Black, color = PopcornGold)
-        Spacer(Modifier.height(2.dp))
-        Text(subtitle, fontSize = 13.sp, color = TextSecondary, lineHeight = 18.sp)
+    // Noir 2.0: büyük, sıkı başlık + sessiz alt satır (ana sayfadaki karşılama ile aynı dil)
+    Column(modifier = Modifier.fillMaxWidth().padding(top = 20.dp, bottom = 8.dp)) {
+        Text(
+            title,
+            style = MaterialTheme.typography.displaySmall.copy(fontSize = 34.sp, lineHeight = 38.sp, letterSpacing = (-1.1).sp),
+            color = TextPrimary
+        )
+        Spacer(Modifier.height(4.dp))
+        Text(subtitle, fontSize = 14.sp, color = TextMuted, lineHeight = 20.sp)
     }
 }
 
@@ -76,10 +87,9 @@ private fun LazyGridScope.fullWidth(content: @Composable () -> Unit) {
 private fun SectionTitle(text: String) {
     Text(
         text,
-        fontSize = 15.sp,
-        fontWeight = FontWeight.Black,
+        style = MaterialTheme.typography.headlineSmall,
         color = TextPrimary,
-        modifier = Modifier.padding(top = 14.dp, bottom = 2.dp)
+        modifier = Modifier.padding(top = 16.dp, bottom = 2.dp)
     )
 }
 
@@ -126,19 +136,17 @@ private fun SquareTile(
                 )
         )
         if (badge != null) {
-            Surface(
+            Text(
+                badge,
+                fontSize = 10.sp,
+                fontWeight = FontWeight.Bold,
                 color = badgeColor,
-                shape = RoundedCornerShape(8.dp),
-                modifier = Modifier.align(Alignment.TopStart).padding(8.dp)
-            ) {
-                Text(
-                    badge,
-                    fontSize = 10.sp,
-                    fontWeight = FontWeight.Black,
-                    color = Color.Black,
-                    modifier = Modifier.padding(horizontal = 7.dp, vertical = 3.dp)
-                )
-            }
+                modifier = Modifier
+                    .align(Alignment.TopStart)
+                    .padding(8.dp)
+                    .background(Color(0xD90B0B0F), RoundedCornerShape(8.dp))
+                    .padding(horizontal = 7.dp, vertical = 3.dp)
+            )
         }
         if (movie.imdb > 0.0) {
             Row(
@@ -158,7 +166,7 @@ private fun SquareTile(
             Text(
                 movie.title,
                 fontSize = 14.sp,
-                fontWeight = FontWeight.Black,
+                fontWeight = FontWeight.Bold,
                 color = Color.White,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
@@ -196,13 +204,13 @@ fun UpcomingScreen(
         modifier = Modifier.fillMaxSize().testTag("upcoming_screen_grid")
     ) {
         fullWidth { TabHeader("Yakında", "Türkiye'de sinemalarda vizyona girecek filmler") }
-        fullWidth { SectionTitle("🎟️ Yakında Vizyonda") }
+        fullWidth { SectionTitle("Yakında vizyonda") }
         if (upcoming.isEmpty()) fullWidth { EmptyNote("Şu an duyurulmuş yeni vizyon tarihi yok.") }
         upcoming.forEachIndexed { index, item ->
             item(key = "up_${item.id}", span = { GridItemSpan(maxLineSpan) }) {
                 UpcomingRow(
                     item = item,
-                    badge = "🎟 " + formatTurkishDate(item.releaseDate),
+                    badge = formatTurkishDate(item.releaseDate),
                     badgeColor = PopcornGold,
                     posterOnRight = index % 2 == 0,
                     testTag = "upcoming_item_${item.id}",
@@ -211,7 +219,7 @@ fun UpcomingScreen(
             }
         }
         if (nowPlaying.isNotEmpty()) {
-            fullWidth { SectionTitle("🍿 Bu Ay Vizyona Girenler") }
+            fullWidth { SectionTitle("Bu ay vizyona girenler") }
             nowPlaying.forEachIndexed { index, item ->
                 item(key = "np_${item.id}", span = { GridItemSpan(maxLineSpan) }) {
                     UpcomingRow(
@@ -271,26 +279,25 @@ private fun UpcomingRow(
                 year = movie.year,
                 modifier = Modifier
                     .size(width = 118.dp, height = 177.dp)
-                    .border(1.dp, PopcornGold.copy(alpha = 0.35f), RoundedCornerShape(12.dp))
             )
         }
         if (!posterOnRight) poster()
         Column(modifier = Modifier.weight(1f).height(177.dp)) {
             Text(
                 badge,
-                fontSize = 10.5.sp,
-                fontWeight = FontWeight.Black,
-                color = Color(0xFF1A1408),
+                fontSize = 11.5.sp,
+                fontWeight = FontWeight.Bold,
+                color = badgeColor,
                 modifier = Modifier
-                    .background(badgeColor, RoundedCornerShape(7.dp))
-                    .padding(horizontal = 8.dp, vertical = 3.dp)
+                    .background(badgeColor.copy(alpha = 0.14f), RoundedCornerShape(8.dp))
+                    .padding(horizontal = 8.dp, vertical = 4.dp)
             )
             Spacer(Modifier.height(7.dp))
-            Text(item.title, fontSize = 16.sp, fontWeight = FontWeight.Black, color = TextPrimary, maxLines = 2, overflow = TextOverflow.Ellipsis, lineHeight = 19.sp)
+            Text(item.title, fontSize = 16.sp, fontWeight = FontWeight.Bold, color = TextPrimary, maxLines = 2, overflow = TextOverflow.Ellipsis, lineHeight = 19.sp)
             Text(
                 listOfNotNull(item.genre.ifBlank { null }, item.durationMins.takeIf { it > 0 }?.let { "$it dk" }).joinToString(" • "),
-                fontSize = 11.5.sp,
-                color = PopcornGold,
+                fontSize = 12.sp,
+                color = TextMuted,
                 maxLines = 1
             )
             Spacer(Modifier.height(5.dp))
@@ -305,13 +312,14 @@ private fun UpcomingRow(
             )
             if (item.trailerKey != null) {
                 Text(
-                    "▶ Fragmanı İzle",
-                    fontSize = 11.sp,
-                    fontWeight = FontWeight.Black,
-                    color = Color(0xFFFF6B7A),
+                    "▶  Fragmanı izle",
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    color = TextPrimary,
                     modifier = Modifier
-                        .border(1.3.dp, Color(0xFFD63447), RoundedCornerShape(999.dp))
-                        .padding(horizontal = 10.dp, vertical = 4.dp)
+                        .background(com.example.ui.theme.CinemaSurfaceVariant, RoundedCornerShape(12.dp))
+                        .border(1.dp, CinemaBorder, RoundedCornerShape(12.dp))
+                        .padding(horizontal = 12.dp, vertical = 7.dp)
                 )
             }
         }
@@ -358,12 +366,12 @@ fun PopularGridScreen(
 @Composable
 fun ForumScreen() {
     val topics = listOf(
-        Triple("🎬", "Film Önerileri", "Bu akşam ne izlesek? Birbirinize öneri verin"),
-        Triple("📺", "Dizi Sohbetleri", "Bölüm bölüm yorumlar ve sezon tahminleri"),
-        Triple("🎡", "Çark Sonuçları", "Çarkın size neyi seçtiğini paylaşın"),
-        Triple("⚠️", "Spoiler Odası", "Finali konuşmak isteyenlere özel"),
-        Triple("🤦", "Bunu Niye İzledim?", "En kötü film itirafları"),
-        Triple("🍿", "Vizyondakiler", "Sinemada izlediklerinize puan verin")
+        Triple(Icons.Outlined.Movie, "Film Önerileri", "Bu akşam ne izlesek? Birbirinize öneri verin"),
+        Triple(Icons.Outlined.Tv, "Dizi Sohbetleri", "Bölüm bölüm yorumlar ve sezon tahminleri"),
+        Triple(Icons.Outlined.Album, "Çark Sonuçları", "Çarkın size neyi seçtiğini paylaşın"),
+        Triple(Icons.Outlined.VisibilityOff, "Spoiler Odası", "Finali konuşmak isteyenlere özel"),
+        Triple(Icons.Outlined.SentimentDissatisfied, "Bunu Niye İzledim?", "En kötü film itirafları"),
+        Triple(Icons.Outlined.TheaterComedy, "Vizyondakiler", "Sinemada izlediklerinize puan verin")
     )
     LazyVerticalGrid(
         columns = GridCells.Fixed(2),
@@ -375,11 +383,11 @@ fun ForumScreen() {
         fullWidth { TabHeader("Forum", "Film ve dizi severlerle sohbet alanı") }
         fullWidth {
             Surface(
-                color = PopcornGold.copy(alpha = 0.12f),
-                shape = RoundedCornerShape(14.dp),
+                color = CinemaSurface,
+                shape = RoundedCornerShape(18.dp),
                 modifier = Modifier
                     .fillMaxWidth()
-                    .border(1.dp, PopcornGold.copy(alpha = 0.5f), RoundedCornerShape(14.dp))
+                    .border(1.dp, CinemaBorder, RoundedCornerShape(18.dp))
                     .testTag("forum_coming_soon_banner")
             ) {
                 Row(modifier = Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -387,14 +395,14 @@ fun ForumScreen() {
                     Spacer(Modifier.width(10.dp))
                     Text(
                         "Forum çok yakında açılıyor. Şimdilik bölümlere göz atabilirsin; konu açma ve yorum yazma henüz kapalı.",
-                        fontSize = 12.sp,
-                        color = TextPrimary,
-                        lineHeight = 17.sp
+                        fontSize = 13.sp,
+                        color = TextSecondary,
+                        lineHeight = 18.sp
                     )
                 }
             }
         }
-        items(topics, key = { it.second }) { (emoji, title, desc) ->
+        items(topics, key = { it.second }) { (icon, title, desc) ->
             val shape = RoundedCornerShape(18.dp)
             Column(
                 modifier = Modifier
@@ -409,12 +417,12 @@ fun ForumScreen() {
             ) {
                 Box(
                     contentAlignment = Alignment.Center,
-                    modifier = Modifier.size(44.dp).background(PopcornGold.copy(alpha = 0.14f), CircleShape)
-                ) { Text(emoji, fontSize = 22.sp) }
+                    modifier = Modifier.size(42.dp).background(com.example.ui.theme.CinemaSurfaceVariant, RoundedCornerShape(13.dp))
+                ) { Icon(icon, contentDescription = null, tint = PopcornGold, modifier = Modifier.size(21.dp)) }
                 Column {
-                    Text(title, fontSize = 15.sp, fontWeight = FontWeight.Black, color = TextPrimary, maxLines = 2)
+                    Text(title, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = TextPrimary, maxLines = 2)
                     Spacer(Modifier.height(4.dp))
-                    Text(desc, fontSize = 11.sp, color = TextSecondary, maxLines = 3, lineHeight = 15.sp)
+                    Text(desc, fontSize = 12.sp, color = TextMuted, maxLines = 3, lineHeight = 16.sp)
                     Spacer(Modifier.height(6.dp))
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Icon(Icons.AutoMirrored.Filled.Chat, contentDescription = null, tint = TextMuted, modifier = Modifier.size(12.dp))

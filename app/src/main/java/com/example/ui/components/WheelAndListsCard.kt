@@ -16,6 +16,8 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Tune
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.expandVertically
@@ -69,7 +71,7 @@ fun WheelAndListsCard(
             .fillMaxWidth()
             .clip(shape)
             .background(CinemaSurface)
-            .border(1.5.dp, Brush.linearGradient(listOf(ElectricCyan, PopcornGold, Color(0xFF22C55E))), shape)
+            .border(1.dp, CinemaBorder, shape)
             .padding(18.dp)
             .testTag("home_wheel_lists_card")
     ) {
@@ -84,23 +86,23 @@ fun WheelAndListsCard(
             Box(
                 contentAlignment = Alignment.Center,
                 modifier = Modifier
-                    .size(52.dp)
-                    .background(Brush.linearGradient(listOf(Color(0xFF2DD4BF), Color(0xFF14B8A6))), CircleShape)
+                    .size(44.dp)
+                    .background(com.example.ui.theme.CinemaSurfaceVariant, RoundedCornerShape(14.dp))
             ) {
-                Icon(Icons.Default.Person, contentDescription = null, tint = Color.White, modifier = Modifier.size(28.dp))
+                Icon(Icons.Default.Tune, contentDescription = null, tint = PopcornGold, modifier = Modifier.size(22.dp))
             }
             Spacer(Modifier.width(14.dp))
             Column(modifier = Modifier.weight(1f)) {
-                Text("Karar Çarkını Çevir", fontSize = 19.sp, fontWeight = FontWeight.Black, color = TextPrimary)
-                Spacer(Modifier.height(3.dp))
+                Text("Filtreli çark", fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = TextPrimary)
+                Spacer(Modifier.height(2.dp))
                 Text(
-                    "Modunu ve platformunu seç, çark bu akşamki filmini anında belirlesin.",
-                    fontSize = 13.sp,
-                    color = TextSecondary,
+                    "Tür, platform ve puanı seç; çark ona göre kurulsun",
+                    fontSize = 12.5.sp,
+                    color = com.example.ui.theme.TextMuted,
                     lineHeight = 17.sp
                 )
             }
-            Icon(Icons.Default.PlayArrow, contentDescription = null, tint = ElectricCyan, modifier = Modifier.size(24.dp))
+            Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = com.example.ui.theme.TextMuted, modifier = Modifier.size(22.dp))
         }
 
         Spacer(Modifier.height(14.dp))
@@ -109,13 +111,14 @@ fun WheelAndListsCard(
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier
                 .fillMaxWidth()
-                .clip(RoundedCornerShape(14.dp))
-                .background(PopcornGold)
+                .clip(RoundedCornerShape(16.dp))
+                .background(com.example.ui.theme.CinemaSurfaceVariant)
+                .border(1.dp, CinemaBorder, RoundedCornerShape(16.dp))
                 .clickable(onClick = onSpinClick)
-                .padding(vertical = 12.dp)
+                .padding(vertical = 13.dp)
                 .testTag("home_spin_filters_button")
         ) {
-            Text("▶ Filtreleri Seç ve Çevir", fontSize = 15.sp, fontWeight = FontWeight.Black, color = Color(0xFF1A1408))
+            Text("Filtreleri seç ve çevir", fontSize = 14.5.sp, fontWeight = FontWeight.Bold, color = TextPrimary)
         }
 
         if (lists.isNotEmpty()) {
@@ -128,23 +131,15 @@ fun WheelAndListsCard(
                 modifier = Modifier
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(12.dp))
-                    .background(Color(0xFF1B1820))
-                    .border(1.dp, PopcornGold.copy(alpha = if (expanded) 0.55f else 0.3f), RoundedCornerShape(12.dp))
+                    .background(com.example.ui.theme.CinemaSurfaceVariant)
+                    .border(1.dp, CinemaBorder, RoundedCornerShape(12.dp))
                     .clickable(onClickLabel = if (expanded) "Hazır listeleri gizle" else "Hazır listeleri göster") { expanded = !expanded }
                     .padding(horizontal = 12.dp, vertical = 11.dp)
                     .testTag("home_ready_lists_toggle")
             ) {
-                Text("HAZIR LİSTELER", fontSize = 11.sp, letterSpacing = 1.8.sp, fontWeight = FontWeight.Black, color = PopcornGold)
+                Text("Hazır listeler", fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = TextPrimary)
                 Spacer(Modifier.width(8.dp))
-                Text(
-                    "${lists.size} LİSTE",
-                    fontSize = 10.sp,
-                    fontWeight = FontWeight.Black,
-                    color = Color(0xFF22C55E),
-                    modifier = Modifier
-                        .background(Color(0x2222C55E), RoundedCornerShape(6.dp))
-                        .padding(horizontal = 6.dp, vertical = 2.dp)
-                )
+                Text("${lists.size} liste", fontSize = 12.5.sp, color = com.example.ui.theme.TextMuted)
                 Spacer(Modifier.weight(1f))
                 Text(
                     if (expanded) "Gizle" else "Göster",
@@ -156,7 +151,7 @@ fun WheelAndListsCard(
                 Icon(
                     imageVector = Icons.Filled.KeyboardArrowDown,
                     contentDescription = null,
-                    tint = PopcornGold,
+                    tint = TextSecondary,
                     modifier = Modifier.size(22.dp).graphicsLayer { rotationZ = arrowTurn }
                 )
             }
@@ -176,8 +171,8 @@ fun WheelAndListsCard(
                             modifier = Modifier
                                 .weight(1f)
                                 .clip(RoundedCornerShape(12.dp))
-                                .background(Color(0xFF1B1820))
-                                .border(1.dp, icon.neon.copy(alpha = 0.45f), RoundedCornerShape(12.dp))
+                                .background(com.example.ui.theme.CinemaSurfaceVariant)
+                                .border(1.dp, CinemaBorder, RoundedCornerShape(12.dp))
                                 .clickable(onClickLabel = "${list.name} çarkını çevir") { onSpinList(list.id) }
                                 .padding(horizontal = 8.dp, vertical = 7.dp)
                                 .testTag("home_list_tile_${list.id}")
@@ -186,7 +181,7 @@ fun WheelAndListsCard(
                             Spacer(Modifier.width(8.dp))
                             Column {
                                 Text(list.name, fontSize = 12.5.sp, fontWeight = FontWeight.Bold, color = TextPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                                Text("${list.movies.size} film", fontSize = 10.5.sp, color = icon.neon)
+                                Text("${list.movies.size} film", fontSize = 11.sp, color = com.example.ui.theme.TextMuted)
                             }
                         }
                     }
@@ -201,31 +196,31 @@ fun WheelAndListsCard(
         Spacer(Modifier.height(10.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
             Text(
-                "＋ Kendi Listeni Oluştur",
-                fontSize = 12.5.sp,
-                fontWeight = FontWeight.Black,
+                "+ Liste oluştur",
+                fontSize = 13.sp,
+                fontWeight = FontWeight.SemiBold,
                 color = PopcornGold,
                 maxLines = 1,
                 textAlign = androidx.compose.ui.text.style.TextAlign.Center,
                 modifier = Modifier
                     .weight(1f)
                     .clip(RoundedCornerShape(12.dp))
-                    .border(1.5.dp, PopcornGold.copy(alpha = 0.6f), RoundedCornerShape(12.dp))
+                    .border(1.dp, CinemaBorder, RoundedCornerShape(12.dp))
                     .clickable(onClick = onManageLists)
                     .padding(vertical = 10.dp)
                     .testTag("home_create_list_button")
             )
             Text(
-                "Tümünü Düzenle →",
-                fontSize = 12.5.sp,
-                fontWeight = FontWeight.Black,
+                "Listeleri düzenle",
+                fontSize = 13.sp,
+                fontWeight = FontWeight.SemiBold,
                 color = TextSecondary,
                 maxLines = 1,
                 textAlign = androidx.compose.ui.text.style.TextAlign.Center,
                 modifier = Modifier
                     .weight(1f)
                     .clip(RoundedCornerShape(12.dp))
-                    .border(1.5.dp, CinemaBorder, RoundedCornerShape(12.dp))
+                    .border(1.dp, CinemaBorder, RoundedCornerShape(12.dp))
                     .clickable(onClick = onManageLists)
                     .padding(vertical = 10.dp)
                     .testTag("custom_lists_mode_button")
