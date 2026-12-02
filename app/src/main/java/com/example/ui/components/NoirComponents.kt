@@ -78,7 +78,7 @@ fun NoirPrimaryButton(
     val accent = if (danger) colors.velvetCrimson else colors.marqueeGold
     val container = if (enabled) accent else colors.surfaceVariant
     val content = if (enabled) {
-        if (danger || !colors.isDark) Color.White else Color(0xFF17120A)
+        Color.White
     } else colors.textMuted
     Row(
         modifier = modifier
@@ -287,7 +287,7 @@ fun NoirGoldTag(text: String, modifier: Modifier = Modifier, withLogo: Boolean =
     Row(
         modifier = modifier
             .clip(RoundedCornerShape(50))
-            .background(if (onImage) Color(0xD90B0B0F) else colors.marqueeGold.copy(alpha = 0.14f))
+            .background(if (onImage) Color(0xD909090D) else colors.marqueeGold.copy(alpha = 0.14f))
             .border(1.dp, colors.marqueeGold.copy(alpha = if (onImage) 0.45f else 0f), RoundedCornerShape(50))
             .padding(horizontal = 12.dp, vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically
@@ -296,7 +296,7 @@ fun NoirGoldTag(text: String, modifier: Modifier = Modifier, withLogo: Boolean =
             Image(painterResource(R.drawable.brand_mark), contentDescription = null, modifier = Modifier.height(14.dp))
             Spacer(Modifier.width(6.dp))
         }
-        Text(text = text, color = if (onImage) Color(0xFFE9B949) else colors.marqueeGold, fontSize = 12.5.sp, fontWeight = FontWeight.Bold)
+        Text(text = text, color = if (onImage) Color(0xFFFF5C8A) else colors.marqueeGold, fontSize = 12.5.sp, fontWeight = FontWeight.Bold)
     }
 }
 

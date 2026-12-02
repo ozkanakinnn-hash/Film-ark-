@@ -145,7 +145,6 @@ fun DecisionApp(
     val maxYear by viewModel.maxYear.collectAsState()
     val minRating by viewModel.minRating.collectAsState()
     val feedbackToast by viewModel.feedbackToast.collectAsState()
-    val homeWheelMovies by viewModel.homeWheelMovies.collectAsState()
     val compareState by viewModel.compareState.collectAsState()
     val isDarkTheme by viewModel.isDarkTheme.collectAsState()
     val favoriteMovieIds by viewModel.favoriteMovieIds.collectAsState()
@@ -265,19 +264,10 @@ fun DecisionApp(
                         onToggleTheme = { viewModel.toggleTheme() },
                         onSettingsClick = { viewModel.navigateTo(Screen.SETTINGS) },
                         personalPicks = personalPicks,
-                        ticketPosters = remember(dailyNewReleases) {
-                            (com.example.data.repository.HighlightsRepository.popularMovies() + dailyNewReleases)
-                                .filter { it.posterPath.isNotBlank() }
-                                .distinctBy { it.id }
-                                .take(11)
-                        },
                         smartWheelLists = smartWheelLists,
-                        customWheelLists = customWheelLists,
                         onSpinSmartList = { id -> viewModel.spinCustomWheelList(id) },
                         onSoloClick = { viewModel.startSoloFlow() },
                         onCompareClick = { viewModel.openCompareMode() },
-                        homeWheelMovies = homeWheelMovies,
-                        onHomeWheelStopped = { movie -> viewModel.onHomeWheelStopped(movie) },
                         onCustomListsClick = { viewModel.openCustomLists() },
                         onHistoryClick = { viewModel.navigateTo(Screen.HISTORY) },
                         onProfileClick = { viewModel.navigateTo(Screen.PROFILE) },
@@ -511,43 +501,6 @@ fun DecisionApp(
             }
           }
         }
-    }
-    // Ana sayfa bilet çarkının sonucu: tüm uygulamanın üstünde, seçim yapılana kadar açık kalır
-    val homeReveal by viewModel.homeRevealMovie.collectAsState()
-    var homeShareMovie by remember { mutableStateOf<com.example.data.model.Movie?>(null) }
-    val shareCtx = androidx.compose.ui.platform.LocalContext.current
-    androidx.activity.compose.BackHandler(enabled = homeReveal != null) { viewModel.closeHomeReveal() }
-    androidx.compose.animation.AnimatedVisibility(
-        visible = homeReveal != null,
-        enter = androidx.compose.animation.fadeIn(),
-        exit = androidx.compose.animation.fadeOut()
-    ) {
-        val shown = remember { mutableStateOf<com.example.data.model.Movie?>(null) }
-        homeReveal?.let { shown.value = it }
-        shown.value?.let { movie ->
-            com.example.ui.components.GenreRevealOverlay(
-                movie = movie,
-                onFinished = { viewModel.closeHomeReveal() },
-                actions = com.example.ui.components.RevealActions(
-                    canVeto = true,
-                    onVeto = { viewModel.vetoHomeReveal() },
-                    onWatchLater = { viewModel.watchLaterHomeReveal() },
-                    onShare = { com.example.ui.components.shareMovieNative(shareCtx, movie) },
-                    onClose = { viewModel.closeHomeReveal() }
-                )
-            )
-        }
-    }
-    homeShareMovie?.let { movie ->
-        com.example.ui.components.SocialShareDialog(
-            movie = movie,
-            onOpenStoryCard = {
-                homeShareMovie = null
-                viewModel.closeHomeReveal()
-                viewModel.selectMovieForFlex(movie)
-            },
-            onDismiss = { homeShareMovie = null }
-        )
     }
     }
 }
