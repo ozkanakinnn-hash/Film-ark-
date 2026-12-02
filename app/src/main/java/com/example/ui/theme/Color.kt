@@ -39,23 +39,23 @@ data class CinemaPalette(
 val DarkCinemaPalette = CinemaPalette(
     isDark = true,
     background = Color(0xFF09090D),
-    surface = Color(0xFF131117),
-    surfaceVariant = Color(0xFF1C171F),
+    surface = Color(0xFF171116),
+    surfaceVariant = Color(0xFF21171E),
     border = Color(0xFF2C2129),
-    // Küçük metinde okunabilsin diye vurgu, #B51F4B'nin parlak neon tonu (zeminle kontrast ≈ 5:1)
-    marqueeGold = Color(0xFFE8336A),
+    // Küçük metinde okunabilsin diye vurgu, #B51F4B'nin parlak neon tonu (#E92769, zeminle kontrast ≈ 4.9:1)
+    marqueeGold = Color(0xFFE92769),
     marqueeGoldDark = Color(0xFFB51F4B),
     velvetCrimson = Color(0xFFB51F4B),
     rosePremiere = Color(0xFFFF5C8A),
-    filmTeal = Color(0xFF3CC7C0),
+    filmTeal = Color(0xFF32C5BE),
     emeraldTicket = Color(0xFF22C55E),
     vetoRed = Color(0xFFEF4444),
-    textPrimary = Color(0xFFE8E2E6),
-    textSecondary = Color(0xFF9B9699),
-    textMuted = Color(0xFF6F6A6D),
+    textPrimary = Color(0xFFF4F0ED),
+    textSecondary = Color(0xFFAAA2A8),
+    textMuted = Color(0xFF7D767B),
     heroGradientStart = Color(0xFF3A0E1C),
     heroGradientEnd = Color(0xFF0C1A1B),
-    calloutSurface = Color(0xFF16121A),
+    calloutSurface = Color(0xFF171116),
     selectedChipFill = Color(0xFF3A0F1E),
     onAccentTeal = Color(0xFF041F1C),
     onAccentCrimson = Color(0xFFFFFFFF)
@@ -72,13 +72,17 @@ object NeonBrand {
     val Bordo = Color(0xFF65152D)
     val Fuchsia = Color(0xFFB51F4B)
     /** Küçük metin/ince çizgi için fuşyanın parlak neon tonu. */
-    val FuchsiaGlow = Color(0xFFE8336A)
+    val FuchsiaGlow = Color(0xFFE92769)
     val Petrol = Color(0xFF123A3B)
-    val PetrolGlow = Color(0xFF3CC7C0)
-    val Title = Color(0xFFE8E2E6)
-    val Secondary = Color(0xFF9B9699)
+    val PetrolGlow = Color(0xFF32C5BE)
+    val Title = Color(0xFFF4F0ED)
+    val Secondary = Color(0xFFAAA2A8)
     /** Yıldız/puan simgesi (yalnızca puan göstergesi). */
     val Star = Color(0xFFF5B83D)
+    /** Kart zemini. */
+    val Card = Color(0xFF171116)
+    /** Turkuaz vurgu (SOLDAKİ, onay). */
+    val Turquoise = Color(0xFF32C5BE)
 }
 
 val LocalCinemaPalette = staticCompositionLocalOf { DarkCinemaPalette }

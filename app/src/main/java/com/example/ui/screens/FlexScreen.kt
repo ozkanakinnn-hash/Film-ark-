@@ -102,7 +102,7 @@ private fun rememberFlexThemes(): List<FlexThemeOption> {
                 name = "Neon Sinema",
                 borderColors = listOf(crimson, gold, teal),
                 backgroundColors = listOf(Color(0xFF261219), Color(0xFF151218), Color(0xFF0A0A0E)),
-                accentColor = Color(0xFFE8336A)
+                accentColor = Color(0xFFE92769)
             ),
             FlexThemeOption(
                 name = "Kadife Prömiyer",

@@ -34,7 +34,7 @@ import androidx.compose.ui.unit.sp
 import com.example.R
 
 private val CNoir = Color(0xFF09090D)
-private val CIvory = Color(0xFFE8E2E6)
+private val CIvory = Color(0xFFF4F0ED)
 private val CEdge = Color(0xFF2A2530)
 
 /** "Bunu Niye İzledim?" çark ekranı başlığı: logo + açıklama + damga. */

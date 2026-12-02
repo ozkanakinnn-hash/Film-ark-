@@ -572,7 +572,7 @@ fun ProfileScreen(
                                     modifier = Modifier
                                         .fillMaxWidth()
                                         .clip(RoundedCornerShape(999.dp))
-                                        .background(Color(0xFFE8336A))
+                                        .background(Color(0xFFE92769))
                                         .clickable(onClickLabel = "${movie.title} izlendi olarak işaretle") { onMarkWatchLaterWatched(movie) }
                                         .padding(vertical = 6.dp)
                                         .testTag("watch_later_mark_watched_${movie.id}")

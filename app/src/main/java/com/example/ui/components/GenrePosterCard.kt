@@ -68,8 +68,8 @@ enum class PosterCardStyle(val id: String, val label: String) {
 }
 
 private val Noir = Color(0xFF09090D)
-private val Ivory = Color(0xFFE8E2E6)
-private val Gold = Color(0xFFE8336A)
+private val Ivory = Color(0xFFF4F0ED)
+private val Gold = Color(0xFFE92769)
 private val Crimson = Color(0xFFB51F4B)
 
 @Composable

@@ -75,9 +75,9 @@ object SharePosterRenderer {
         val bgTop = if (isDarkTheme) 0xFF0A0A0E.toInt() else 0xFFF9F4EC.toInt()
         val bgBottom = if (isDarkTheme) 0xFF21141C.toInt() else 0xFFEDE2D2.toInt()
         val surfaceColor = if (isDarkTheme) 0xFF15141B.toInt() else 0xFFFFFFFF.toInt()
-        val primaryText = if (isDarkTheme) 0xFFE8E2E6.toInt() else 0xFF1C1917.toInt()
+        val primaryText = if (isDarkTheme) 0xFFF4F0ED.toInt() else 0xFF1C1917.toInt()
         val secondaryText = if (isDarkTheme) 0xFFB5AEA3.toInt() else 0xFF57534E.toInt()
-        val goldColor = if (isDarkTheme) 0xFFE8336A.toInt() else 0xFFB45309.toInt()
+        val goldColor = if (isDarkTheme) 0xFFE92769.toInt() else 0xFFB45309.toInt()
         val crimsonColor = if (isDarkTheme) 0xFFB51F4B.toInt() else 0xFF9F1239.toInt()
         val tealColor = if (isDarkTheme) 0xFF2EC4B6.toInt() else 0xFF0F766E.toInt()
 
@@ -126,7 +126,7 @@ object SharePosterRenderer {
         val imdbBgPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0xE60A0A0E.toInt() }
         canvas.drawRoundRect(imdbRect, 14f, 14f, imdbBgPaint)
         val imdbTextPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = 0xFFE8336A.toInt()
+            color = 0xFFE92769.toInt()
             textSize = 24f
             textAlign = Paint.Align.CENTER
             typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
@@ -207,9 +207,9 @@ object SharePosterRenderer {
         val bgTop = if (isDarkTheme) 0xFF0A0A0E.toInt() else 0xFFF9F4EC.toInt()
         val bgBottom = if (isDarkTheme) 0xFF28121E.toInt() else 0xFFF0E4D4.toInt()
         val surfaceColor = if (isDarkTheme) 0xFF15141B.toInt() else 0xFFFFFFFF.toInt()
-        val primaryText = if (isDarkTheme) 0xFFE8E2E6.toInt() else 0xFF1C1917.toInt()
+        val primaryText = if (isDarkTheme) 0xFFF4F0ED.toInt() else 0xFF1C1917.toInt()
         val secondaryText = if (isDarkTheme) 0xFFB5AEA3.toInt() else 0xFF57534E.toInt()
-        val goldColor = if (isDarkTheme) 0xFFE8336A.toInt() else 0xFFB45309.toInt()
+        val goldColor = if (isDarkTheme) 0xFFE92769.toInt() else 0xFFB45309.toInt()
         val pinkColor = if (isDarkTheme) 0xFFFF5C8A.toInt() else 0xFFBE185D.toInt()
 
         val bgPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -353,7 +353,7 @@ object SharePosterRenderer {
             canvas.drawCircle(rect.centerX(), rect.centerY() - 28f, rect.width() * 0.28f, glowPaint)
 
             val emblemPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-                color = 0xFFE8E2E6.toInt()
+                color = 0xFFF4F0ED.toInt()
                 textSize = (rect.width() * 0.14f).coerceIn(18f, 44f)
                 textAlign = Paint.Align.CENTER
                 typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)

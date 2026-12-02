@@ -125,10 +125,10 @@ import kotlin.math.roundToInt
 import kotlin.math.sin
 import kotlin.random.Random
 
-private val BrandGold = Color(0xFFE8336A)
+private val BrandGold = Color(0xFFE92769)
 private val BrandCrimson = Color(0xFFB51F4B)
 private val BrandNoir = Color(0xFF09090D)
-private val BrandIvory = Color(0xFFE8E2E6)
+private val BrandIvory = Color(0xFFF4F0ED)
 
 /**
  * VS Düello ekranı.

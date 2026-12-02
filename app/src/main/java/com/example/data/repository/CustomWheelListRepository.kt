@@ -258,7 +258,7 @@ object CustomWheelListRepository {
                 emoji = "🎞️",
                 description = "Yıllar geçse de eskimeyen, sinema tarihinin kült başyapıtları",
                 movies = moviesByIds("m13", "m14", "m15", "m12", "m8", "m17"),
-                accentColorHex = 0xFFE8336A,
+                accentColorHex = 0xFFE92769,
                 isPreset = true,
                 updatedAtMillis = now + 1L
             )

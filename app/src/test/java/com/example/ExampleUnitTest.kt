@@ -613,9 +613,9 @@ class DecisionUnitTest {
         // Çerçeve ana vurguyu (neon fuşya) izler
         assertEquals(DarkCinemaPalette.marqueeGold, darkWheel.outerRimColor)
         assertEquals(DarkCinemaPalette.marqueeGoldDark, darkWheel.outerRimAccentColor)
-        assertEquals(androidx.compose.ui.graphics.Color(0xFFE8336A), DarkCinemaPalette.marqueeGold)
+        assertEquals(androidx.compose.ui.graphics.Color(0xFFE92769), DarkCinemaPalette.marqueeGold)
         assertEquals(androidx.compose.ui.graphics.Color(0xFF09090D), DarkCinemaPalette.background)
-        assertEquals(androidx.compose.ui.graphics.Color(0xFFE8E2E6), DarkCinemaPalette.textPrimary)
+        assertEquals(androidx.compose.ui.graphics.Color(0xFFF4F0ED), DarkCinemaPalette.textPrimary)
         assertTrue(darkWheel.sliceColors.isNotEmpty())
 
         // Koyu dilimlerde yazı açık renk olmalı

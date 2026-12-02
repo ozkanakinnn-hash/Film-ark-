@@ -155,9 +155,9 @@ internal fun dominantColor(bitmap: android.graphics.Bitmap): Color? {
  * Yükleme göstergesi: dönen neon film makarası (5 delik + göbek). Azaltılmış harekette durur.
  */
 @Composable
-fun NeonReelLoader(modifier: Modifier = Modifier, color: Color = NeonBrand.FuchsiaGlow) {
+fun NeonReelLoader(modifier: Modifier = Modifier, color: Color = NeonBrand.FuchsiaGlow, spinning: Boolean = true) {
     val reduce = LocalReduceMotion.current
-    val angle = if (reduce) 0f else {
+    val angle = if (reduce || !spinning) 0f else {
         val t = rememberInfiniteTransition(label = "reel_loader")
         t.animateFloat(
             initialValue = 0f,

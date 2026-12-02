@@ -345,7 +345,7 @@ internal fun ResultCardScene(
                             text = "İzlenecek",
                             icon = Icons.Filled.PlayArrow,
                             filled = true,
-                            accent = Color(0xFFE8336A),
+                            accent = Color(0xFFE92769),
                             darkText = true,
                             enabled = enabled,
                             clickLabel = "İzleneceklere ekle",
