@@ -373,25 +373,21 @@ class ExampleRobolectricTest {
   }
 
   @Test
-  fun `theme toggle switches between light and dark cinematic themes across screens`() {
-    assertTrue("App starts in dark cinematic mode", ThemePreferences.isDarkMode.value)
+  fun `app always uses the neon dark theme and offers no light theme toggle`() {
+    assertTrue("Uygulama koyu temada başlar", ThemePreferences.isDarkMode.value)
+    ThemePreferences.setDarkMode(false)
+    assertTrue("Açık tema isteği yok sayılır", ThemePreferences.isDarkMode.value)
+    ThemePreferences.toggleTheme()
+    assertTrue(ThemePreferences.isDarkMode.value)
 
     composeTestRule.onNodeWithTag("home_settings_button").performClick()
     composeTestRule.waitForIdle()
-    composeTestRule.onNodeWithTag("theme_toggle_button").performClick()
-    composeTestRule.waitForIdle()
-    assertFalse("Clicking toggle should switch to light cinematic mode", ThemePreferences.isDarkMode.value)
+    composeTestRule.onAllNodesWithTag("theme_toggle_button").assertCountEquals(0)
     composeTestRule.onNodeWithTag("settings_back_button").performClick()
     composeTestRule.waitForIdle()
-
     composeTestRule.onNodeWithTag("profile_icon_button").performClick()
     composeTestRule.waitForIdle()
-
-    composeTestRule.onNodeWithTag("profile_screen_list")
-      .performScrollToNode(hasTestTag("profile_theme_toggle_card"))
-    composeTestRule.onNodeWithTag("profile_theme_toggle_card").performClick()
-    composeTestRule.waitForIdle()
-    assertTrue("Clicking profile theme card should switch back to dark cinematic mode", ThemePreferences.isDarkMode.value)
+    composeTestRule.onAllNodesWithTag("profile_theme_toggle_card").assertCountEquals(0)
   }
 
   @Test
@@ -895,9 +891,7 @@ class ExampleRobolectricTest {
   }
 
   @Test
-  fun `wheel screen automatically recolors wheel theme when toggling between dark and light themes`() {
-    assertTrue("App starts in dark theme", ThemePreferences.isDarkMode.value)
-
+  fun `wheel screen shows the neon wheel badge and has no theme toggle`() {
     composeTestRule.onNodeWithTag("solo_mode_button").performScrollTo().performClick()
     composeTestRule.waitForIdle()
 
@@ -909,34 +903,9 @@ class ExampleRobolectricTest {
     composeTestRule.onNodeWithTag("wheel_screen_list")
       .performScrollToNode(hasTestTag("wheel_theme_badge"))
     composeTestRule.onNodeWithTag("wheel_theme_badge")
-      .assertTextContains("Noir Sinema Çarkı", substring = true)
-
-    composeTestRule.onNodeWithTag("wheel_screen_list")
-      .performScrollToNode(hasTestTag("wheel_theme_toggle_button"))
-    composeTestRule.onNodeWithTag("wheel_theme_toggle_button").performClick()
-    composeTestRule.mainClock.advanceTimeBy(450L)
-    composeTestRule.waitForIdle()
-    closeRevealIfShown()
-
-    assertFalse("Theme toggle on WheelScreen must switch to light theme", ThemePreferences.isDarkMode.value)
-    composeTestRule.onNodeWithTag("wheel_screen_list")
-      .performScrollToNode(hasTestTag("wheel_theme_badge"))
-    composeTestRule.onNodeWithTag("wheel_theme_badge")
-      .assertTextContains("Matine Fildişi Çarkı", substring = true)
-    composeTestRule.onNodeWithTag("wheel_canvas_box").assertIsDisplayed()
-
-    composeTestRule.onNodeWithTag("wheel_screen_list")
-      .performScrollToNode(hasTestTag("wheel_theme_toggle_button"))
-    composeTestRule.onNodeWithTag("wheel_theme_toggle_button").performClick()
-    composeTestRule.mainClock.advanceTimeBy(450L)
-    composeTestRule.waitForIdle()
-    closeRevealIfShown()
-
-    assertTrue("Second toggle must restore dark theme", ThemePreferences.isDarkMode.value)
-    composeTestRule.onNodeWithTag("wheel_screen_list")
-      .performScrollToNode(hasTestTag("wheel_theme_badge"))
-    composeTestRule.onNodeWithTag("wheel_theme_badge")
-      .assertTextContains("Noir Sinema Çarkı", substring = true)
+      .assertTextContains("Neon Sinema Çarkı", substring = true)
+    composeTestRule.onAllNodesWithTag("wheel_theme_toggle_button").assertCountEquals(0)
+    composeTestRule.onNodeWithTag("wheel_canvas_box").assertExists()
   }
 
   @Test

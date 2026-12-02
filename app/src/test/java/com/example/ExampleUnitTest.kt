@@ -30,7 +30,6 @@ import com.example.ui.components.computeWatchedSummaryStats
 import com.example.ui.components.isHorrorMovie
 import com.example.ui.components.resolveGenreRevealStyle
 import com.example.ui.theme.DarkCinemaPalette
-import com.example.ui.theme.LightCinemaPalette
 import com.example.ui.theme.WheelThemeManager
 import com.example.ui.viewmodel.DecisionViewModel
 import com.example.ui.viewmodel.Screen
@@ -352,16 +351,11 @@ class DecisionUnitTest {
     }
 
     @Test
-    fun testThemePreferences_togglesBetweenDarkAndLightCinematicModes() {
+    fun testThemePreferences_staysInNeonDarkModeEvenWhenToggled() {
         val vm = DecisionViewModel()
-        assertTrue("Default theme should start in Dark Noir mode", vm.isDarkTheme.value)
-
+        assertTrue("Tema koyu başlar", vm.isDarkTheme.value)
         vm.toggleTheme()
-        assertFalse("First toggle should switch to Light Matinee mode", vm.isDarkTheme.value)
-        assertFalse(ThemePreferences.isDarkMode.value)
-
-        vm.toggleTheme()
-        assertTrue("Second toggle should return to Dark Noir mode", vm.isDarkTheme.value)
+        assertTrue("Açık tema yok: geçiş isteği koyu kalır", vm.isDarkTheme.value)
         assertTrue(ThemePreferences.isDarkMode.value)
     }
 
@@ -606,37 +600,26 @@ class DecisionUnitTest {
     }
 
     @Test
-    fun testWheelThemeManager_recolorsWheelPalettesAndPreservesSliceTextContrast() {
+    fun testWheelThemeManager_alwaysUsesNeonDarkWheelAndKeepsSliceTextReadable() {
         val darkWheel = WheelThemeManager.resolveWheelTheme(isDark = true)
-        val lightWheel = WheelThemeManager.resolveWheelTheme(isDark = false)
+        val requestedLight = WheelThemeManager.resolveWheelTheme(isDark = false)
 
+        // Tek tasarım kimliği: açık tema istense bile neon koyu çark gelir
         assertEquals(WheelThemeManager.DARK_THEME_ID, darkWheel.themeId)
-        assertEquals(WheelThemeManager.LIGHT_THEME_ID, lightWheel.themeId)
+        assertEquals(WheelThemeManager.DARK_THEME_ID, requestedLight.themeId)
         assertTrue(darkWheel.isDark)
-        assertFalse(lightWheel.isDark)
+        assertTrue(requestedLight.isDark)
 
-        // Wheel rim and accents must mirror active theme's primary palette
+        // Çerçeve ana vurguyu (neon fuşya) izler
         assertEquals(DarkCinemaPalette.marqueeGold, darkWheel.outerRimColor)
-        assertEquals(LightCinemaPalette.marqueeGold, lightWheel.outerRimColor)
         assertEquals(DarkCinemaPalette.marqueeGoldDark, darkWheel.outerRimAccentColor)
-        assertEquals(LightCinemaPalette.marqueeGoldDark, lightWheel.outerRimAccentColor)
-
-        // Slices, hub, and needle must distinctly recolor across modes
+        assertEquals(androidx.compose.ui.graphics.Color(0xFFE8336A), DarkCinemaPalette.marqueeGold)
+        assertEquals(androidx.compose.ui.graphics.Color(0xFF09090D), DarkCinemaPalette.background)
+        assertEquals(androidx.compose.ui.graphics.Color(0xFFE8E2E6), DarkCinemaPalette.textPrimary)
         assertTrue(darkWheel.sliceColors.isNotEmpty())
-        assertEquals(darkWheel.sliceColors.size, lightWheel.sliceColors.size)
-        assertTrue(
-            "Light mode wheel slices must recolor compared to dark mode",
-            WheelThemeManager.primarySliceArgb(true) != WheelThemeManager.primarySliceArgb(false)
-        )
-        assertTrue(
-            "Inner vignette should be softer and tinted in light mode",
-            darkWheel.innerVignetteColor != lightWheel.innerVignetteColor
-        )
 
-        // Luminance-aware text contrast: bright matinee slice uses dark text, deep velvet slice uses light text
-        val brightSlice = lightWheel.sliceColorAt(0)
+        // Koyu dilimlerde yazı açık renk olmalı
         val deepSlice = darkWheel.sliceColorAt(0)
-        assertEquals(lightWheel.darkSliceTextColor, lightWheel.sliceTextColorFor(brightSlice))
         assertEquals(darkWheel.lightSliceTextColor, darkWheel.sliceTextColorFor(deepSlice))
     }
 

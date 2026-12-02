@@ -236,7 +236,10 @@ fun WheelScreen(
             targetValue = event.targetAngle,
             animationSpec = tween(
                 durationMillis = if (reduceMotion) 1600 else 4400,
-                easing = CubicBezierEasing(0.12f, 0.8f, 0.2f, 1.0f)
+                // Hızlanan başlangıç + uzun yavaşlama (azaltılmış harekette yalnız yavaşlama).
+                // Hedef açı değişmez: iğnenin altındaki dilim her zaman açıklanan filmdir.
+                easing = if (reduceMotion) CubicBezierEasing(0.12f, 0.8f, 0.2f, 1.0f)
+                else CubicBezierEasing(0.36f, 0f, 0.12f, 1.0f)
             )
         ) {
             if (kotlin.math.abs(this.value - lastTickAngle) >= sliceStepAngle) {
@@ -531,12 +534,6 @@ fun WheelScreen(
                                 color = CinemaTheme.colors.textMuted
                             )
                         }
-                        NoirIconButton(
-                            icon = if (isDarkTheme) Icons.Default.LightMode else Icons.Default.DarkMode,
-                            contentDescription = if (isDarkTheme) "Açık Temaya Geç" else "Koyu Temaya Geç",
-                            onClick = onToggleTheme,
-                            modifier = Modifier.testTag("wheel_theme_toggle_button")
-                        )
                     }
                     Spacer(Modifier.height(16.dp))
                 }
@@ -1105,13 +1102,6 @@ private fun WheelResultHero(
                 modifier = Modifier.testTag("wheel_back_button")
             )
             Spacer(Modifier.weight(1f))
-            NoirIconButton(
-                icon = if (isDarkTheme) Icons.Default.LightMode else Icons.Default.DarkMode,
-                contentDescription = if (isDarkTheme) "Açık Temaya Geç" else "Koyu Temaya Geç",
-                onClick = onToggleTheme,
-                onImage = true,
-                modifier = Modifier.testTag("wheel_theme_toggle_button")
-            )
             NoirIconButton(
                 icon = Icons.Default.Share,
                 contentDescription = "Paylaş",

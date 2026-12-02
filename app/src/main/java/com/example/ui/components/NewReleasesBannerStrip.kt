@@ -1,5 +1,8 @@
 package com.example.ui.components
 
+import androidx.compose.runtime.remember
+import androidx.compose.foundation.LocalIndication
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.animation.core.withInfiniteAnimationFrameNanos
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.gestures.scrollBy
@@ -166,11 +169,13 @@ private fun NewReleasePosterCard(
     val isRecentlyAdded = movie.addedDateKey != null
     val badgeText = if (isRecentlyAdded) "SON EKLENEN" else "POPÜLER"
 
+    val zoom = remember { MutableInteractionSource() }
     Card(
         modifier = Modifier
             .width(112.dp)
+            .posterZoom(zoom)
             .clip(RoundedCornerShape(14.dp))
-            .clickable { onClick() }
+            .clickable(interactionSource = zoom, indication = LocalIndication.current) { onClick() }
             .semantics(mergeDescendants = true) {}
             .testTag("new_release_card_${movie.id}"),
         shape = RoundedCornerShape(14.dp),
@@ -204,7 +209,7 @@ private fun NewReleasePosterCard(
                     modifier = Modifier
                         .align(Alignment.TopStart)
                         .padding(8.dp)
-                        .background(Color(0xD90B0B0F), RoundedCornerShape(8.dp))
+                        .background(Color(0xD909090D), RoundedCornerShape(8.dp))
                         .padding(horizontal = 7.dp, vertical = 3.dp)
                 )
             }

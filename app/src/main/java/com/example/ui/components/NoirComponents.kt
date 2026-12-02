@@ -55,12 +55,12 @@ import kotlin.math.cos
 import kotlin.math.sin
 
 /*
- * "Noir Sinema 2.0" ortak yapı taşları.
- * Kural: tek ana vurgu (altın) yalnızca birincil eylemde; ikincil eylemler yüzey + ince kenar.
+ * "Neon Sinema" ortak yapı taşları (eski adıyla Noir 2.0).
+ * Kural: tek ana vurgu (neon fuşya) yalnızca birincil eylemde; ikincil eylemler yüzey + ince kenar.
  * Ölçüler 8 dp ızgarasına oturur: kenar boşluğu 20, kart köşesi 26, düğme köşesi 18, chip tam yuvarlak.
  */
 
-/** Birincil eylem: altın dolgu, koyu metin, yumuşak altın gölge. */
+/** Birincil eylem: neon fuşya gradyan dolgu, açık metin, neon ışıma (Glow). */
 @Composable
 fun NoirPrimaryButton(
     text: String,
@@ -84,9 +84,13 @@ fun NoirPrimaryButton(
         modifier = modifier
             .height(height)
             .pressScale(press)
+            .neonGlow(color = accent, cornerRadius = 18.dp, interactionSource = press, enabled = enabled)
             .shadow(if (enabled) 14.dp else 0.dp, shape, ambientColor = accent, spotColor = accent)
             .clip(shape)
-            .background(container)
+            .background(
+                if (enabled) Brush.horizontalGradient(listOf(lerp(container, Color.White, 0.12f), container, lerp(container, com.example.ui.theme.NeonBrand.Bordo, 0.35f)))
+                else Brush.linearGradient(listOf(container, container))
+            )
             .clickable(interactionSource = press, indication = LocalIndication.current, enabled = enabled, role = Role.Button, onClick = onClick)
             .padding(horizontal = 20.dp),
         horizontalArrangement = Arrangement.Center,
@@ -152,7 +156,7 @@ fun NoirIconButton(
             modifier = modifier
                 .size(42.dp)
                 .clip(CircleShape)
-                .background(if (onImage) Color(0x730B0B0F) else colors.surface)
+                .background(if (onImage) Color(0x7309090D) else colors.surface)
                 .border(1.dp, if (onImage) Color(0x1FFFFFFF) else colors.border, CircleShape)
                 .clickable(role = Role.Button, onClick = onClick)
                 .semantics { this.contentDescription = contentDescription },

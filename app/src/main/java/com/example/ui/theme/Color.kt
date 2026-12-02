@@ -50,7 +50,7 @@ val DarkCinemaPalette = CinemaPalette(
     filmTeal = Color(0xFF3CC7C0),
     emeraldTicket = Color(0xFF22C55E),
     vetoRed = Color(0xFFEF4444),
-    textPrimary = Color(0xFFF4F0ED),
+    textPrimary = Color(0xFFE8E2E6),
     textSecondary = Color(0xFF9B9699),
     textMuted = Color(0xFF6F6A6D),
     heroGradientStart = Color(0xFF3A0E1C),
@@ -62,31 +62,24 @@ val DarkCinemaPalette = CinemaPalette(
 )
 
 /**
- * Açık Tema — "Neon Matine": sıcak kırık beyaz zemin, koyu fuşya vurgu, bordo ve petrol yardımcı tonlar.
+ * Açık tema kaldırıldı (tek tasarım kimliği: Neon Sinema). Eski çağrılar için takma ad.
  */
-val LightCinemaPalette = CinemaPalette(
-    isDark = false,
-    background = Color(0xFFF7F2F1),
-    surface = Color(0xFFFFFFFF),
-    surfaceVariant = Color(0xFFF0E4E7),
-    border = Color(0xFFDCC9CE),
-    marqueeGold = Color(0xFFB51F4B),
-    marqueeGoldDark = Color(0xFF8E1739),
-    velvetCrimson = Color(0xFF65152D),
-    rosePremiere = Color(0xFFC2185B),
-    filmTeal = Color(0xFF123A3B),
-    emeraldTicket = Color(0xFF15803D),
-    vetoRed = Color(0xFFDC2626),
-    textPrimary = Color(0xFF16121A),
-    textSecondary = Color(0xFF575056),
-    textMuted = Color(0xFF7A7278),
-    heroGradientStart = Color(0xFFF8DDE5),
-    heroGradientEnd = Color(0xFFDDEBEA),
-    calloutSurface = Color(0xFFF3E9EC),
-    selectedChipFill = Color(0xFFF8DDE5),
-    onAccentTeal = Color(0xFFFFFFFF),
-    onAccentCrimson = Color(0xFFFFFFFF)
-)
+val LightCinemaPalette = DarkCinemaPalette
+
+/** Neon Sinema marka tonları (KULLANIM_NOTLARI.txt). Sabit marka renkleri gerektiğinde bunları kullan. */
+object NeonBrand {
+    val Noir = Color(0xFF09090D)
+    val Bordo = Color(0xFF65152D)
+    val Fuchsia = Color(0xFFB51F4B)
+    /** Küçük metin/ince çizgi için fuşyanın parlak neon tonu. */
+    val FuchsiaGlow = Color(0xFFE8336A)
+    val Petrol = Color(0xFF123A3B)
+    val PetrolGlow = Color(0xFF3CC7C0)
+    val Title = Color(0xFFE8E2E6)
+    val Secondary = Color(0xFF9B9699)
+    /** Yıldız/puan simgesi (yalnızca puan göstergesi). */
+    val Star = Color(0xFFF5B83D)
+}
 
 val LocalCinemaPalette = staticCompositionLocalOf { DarkCinemaPalette }
 
@@ -168,16 +161,16 @@ val TextMuted: Color
     @ReadOnlyComposable
     get() = LocalCinemaPalette.current.textMuted
 
-// Cinematic Wheel slice colors (warm Hollywood film-grade palette)
+// Çark dilimi yedek renkleri (afiş yüklenemezse): neon bordo / petrol / fuşya ailesi
 val WheelColors = listOf(
-    Color(0xFFB91C1C), // Velvet Theater Red
-    Color(0xFFD97706), // Marquee Amber Gold
-    Color(0xFF0F766E), // Hollywood Teal
-    Color(0xFF9F1239), // Burgundy Premiere
-    Color(0xFF15803D), // Emerald Ticket
-    Color(0xFF1D4ED8), // Midnight IMAX Blue
-    Color(0xFFC2410C), // Tungsten Burnt Orange
-    Color(0xFF334155), // Noir Slate
-    Color(0xFFCA8A04), // Oscar Brass
-    Color(0xFF0E7490)  // Deep Cyan Grade
+    Color(0xFF65152D),
+    Color(0xFF123A3B),
+    Color(0xFFB51F4B),
+    Color(0xFF2A0F1B),
+    Color(0xFF0F2425),
+    Color(0xFF8E1739),
+    Color(0xFF1B4D4E),
+    Color(0xFF3A0E1C),
+    Color(0xFF7A1A36),
+    Color(0xFF163F40)
 )

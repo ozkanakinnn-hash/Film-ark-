@@ -21,7 +21,7 @@ object SmartWheelLists {
                 emoji = "🔥",
                 description = "Türkiye'de platformlarda bu hafta en çok izlenen filmler",
                 movies = it.sortedWith(compareByDescending<com.example.data.model.Movie> { m -> m.year }.thenByDescending { m -> m.imdb }),
-                accentColorHex = 0xFFE9B949,
+                accentColorHex = 0xFFE8336A,
                 isPreset = true
             )
         },

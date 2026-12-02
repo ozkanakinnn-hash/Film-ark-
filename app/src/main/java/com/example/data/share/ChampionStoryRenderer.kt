@@ -26,10 +26,10 @@ object ChampionStoryRenderer {
     const val WIDTH = 1080
     const val HEIGHT = 1920
 
-    private const val GOLD = 0xFFE9B949.toInt()
-    private const val CRIMSON = 0xFFD63447.toInt()
-    private const val IVORY = 0xFFF6F2EA.toInt()
-    private const val NOIR = 0xFF0B0A0F.toInt()
+    private const val GOLD = 0xFFE8336A.toInt()
+    private const val CRIMSON = 0xFFB51F4B.toInt()
+    private const val IVORY = 0xFFE8E2E6.toInt()
+    private const val NOIR = 0xFF09090D.toInt()
 
     fun createShareUri(context: Context, movie: Movie, roundsWon: Int): Uri? = runCatching {
         val poster = SharePosterRenderer.resolveCachedPosterBitmap(context, movie)
@@ -83,17 +83,17 @@ object ChampionStoryRenderer {
 
         // 2) Okunabilirlik için üst ve alt karartma
         c.drawRect(0f, 0f, w, h * 0.30f, Paint().apply {
-            shader = LinearGradient(0f, 0f, 0f, h * 0.30f, 0xE60B0A0F.toInt(), 0x000B0A0F, Shader.TileMode.CLAMP)
+            shader = LinearGradient(0f, 0f, 0f, h * 0.30f, 0xE609090D.toInt(), 0x0009090D, Shader.TileMode.CLAMP)
         })
         c.drawRect(0f, h * 0.42f, w, h, Paint().apply {
-            shader = LinearGradient(0f, h * 0.42f, 0f, h, 0x000B0A0F, 0xF70B0A0F.toInt(), Shader.TileMode.CLAMP)
+            shader = LinearGradient(0f, h * 0.42f, 0f, h, 0x0009090D, 0xF709090D.toInt(), Shader.TileMode.CLAMP)
         })
 
         // 3) Logo karosu + kelime logosu
         val tile = RectF(72f, 96f, 72f + 132f, 96f + 132f)
         c.drawRoundRect(tile, 34f, 34f, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = NOIR })
         c.drawRoundRect(tile, 34f, 34f, Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            style = Paint.Style.STROKE; strokeWidth = 3f; color = 0x55E9B949
+            style = Paint.Style.STROKE; strokeWidth = 3f; color = 0x55E8336A
         })
         ContextCompat.getDrawable(context, R.drawable.brand_mark)?.let { mark ->
             val mh = 92f
@@ -143,7 +143,7 @@ object ChampionStoryRenderer {
 
         var y = badge.bottom + 40f + titleLayout.height + 70f
         val metaPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = 0xCCF6F2EA.toInt(); textSize = 42f; typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.NORMAL)
+            color = 0xCCE8E2E6.toInt(); textSize = 42f; typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.NORMAL)
         }
         c.drawText("${movie.year}  •  ${movie.genre}  •  ${movie.durationMins} dk", 72f, y, metaPaint)
         y += 70f
@@ -158,7 +158,7 @@ object ChampionStoryRenderer {
             shader = LinearGradient(0f, 0f, w, 0f, GOLD, CRIMSON, Shader.TileMode.CLAMP)
         })
         c.drawText("Kararsızlığa son • Ne İzlesek? Karar Çarkı", 72f, h - 72f, Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = 0x99F6F2EA.toInt(); textSize = 34f
+            color = 0x99E8E2E6.toInt(); textSize = 34f
         })
         return bmp
     }

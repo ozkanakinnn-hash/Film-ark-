@@ -1,5 +1,7 @@
 package com.example.ui.components
 
+import androidx.compose.foundation.LocalIndication
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -66,11 +68,13 @@ fun PersonalPicksStrip(
         LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             items(picks, key = { "pp_${it.id}" }) { movie ->
                 val shape = RoundedCornerShape(14.dp)
+                val zoom = remember { MutableInteractionSource() }
                 Column(
                     modifier = Modifier
                         .width(118.dp)
+                        .posterZoom(zoom)
                         .clip(shape)
-                        .clickable(onClickLabel = "${movie.title} kartını aç") { onMovieClick(movie) }
+                        .clickable(interactionSource = zoom, indication = LocalIndication.current, onClickLabel = "${movie.title} kartını aç") { onMovieClick(movie) }
                         .testTag("personal_pick_${movie.id}")
                 ) {
                     MoviePosterImage(

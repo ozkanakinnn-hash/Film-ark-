@@ -418,54 +418,6 @@ fun ProfileScreen(
 
             Spacer(modifier = Modifier.height(14.dp))
 
-            // Theme Appearance Toggle (Açık / Koyu Sinema)
-            Card(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clip(RoundedCornerShape(16.dp))
-                    .clickable { onToggleTheme() }
-                    .border(1.dp, CinemaBorder, RoundedCornerShape(16.dp))
-                    .testTag("profile_theme_toggle_card"),
-                shape = RoundedCornerShape(16.dp),
-                colors = CardDefaults.cardColors(containerColor = CinemaSurface)
-            ) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 16.dp, vertical = 14.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(
-                            text = if (isDarkTheme) "🌙 Koyu Tema: Noir Sinema" else "☀️ Açık Tema: Matine Fildişi",
-                            fontSize = 14.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = TextPrimary
-                        )
-                        Text(
-                            text = "Sinematik renk paletini tek dokunuşla değiştir",
-                            fontSize = 11.sp,
-                            color = TextSecondary
-                        )
-                    }
-                    Surface(
-                        color = PopcornGold.copy(alpha = 0.18f),
-                        shape = RoundedCornerShape(10.dp)
-                    ) {
-                        Text(
-                            text = if (isDarkTheme) "Açığa Geç" else "Koyuya Geç",
-                            fontSize = 12.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = PopcornGold,
-                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
-                        )
-                    }
-                }
-            }
-
-            Spacer(modifier = Modifier.height(12.dp))
-
             // Home Screen Widget Quick-Pin Card
             val profileContext = LocalContext.current
             Card(
@@ -615,12 +567,12 @@ fun ProfileScreen(
                                     text = "✓ İzlendi",
                                     fontSize = 11.sp,
                                     fontWeight = FontWeight.Black,
-                                    color = Color(0xFF1A1408),
+                                    color = Color.White,
                                     textAlign = androidx.compose.ui.text.style.TextAlign.Center,
                                     modifier = Modifier
                                         .fillMaxWidth()
                                         .clip(RoundedCornerShape(999.dp))
-                                        .background(Color(0xFFE9B949))
+                                        .background(Color(0xFFE8336A))
                                         .clickable(onClickLabel = "${movie.title} izlendi olarak işaretle") { onMarkWatchLaterWatched(movie) }
                                         .padding(vertical = 6.dp)
                                         .testTag("watch_later_mark_watched_${movie.id}")

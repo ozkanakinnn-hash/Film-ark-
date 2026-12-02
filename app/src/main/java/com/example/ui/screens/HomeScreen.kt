@@ -165,16 +165,24 @@ fun HomeScreen(
                         .semantics(mergeDescendants = true) { contentDescription = "Ne İzlesek? logosu" }
                         .testTag("home_brand_logo")
                 ) {
+                    // Marka alanı: neon logo simgesi + "NE İZLESEK?" (küçük boyutta okunaklı olsun diye
+                    // kelime logosu metinle çizilir; görsel yatay varyant: R.drawable.brand_logo_horizontal)
                     Image(
                         painter = painterResource(R.drawable.brand_mark),
                         contentDescription = null,
-                        modifier = Modifier.height(30.dp)
+                        contentScale = androidx.compose.ui.layout.ContentScale.Fit,
+                        modifier = Modifier.height(34.dp)
                     )
-                    Spacer(Modifier.width(10.dp))
+                    Spacer(Modifier.width(8.dp))
                     Text(
-                        text = "Ne İzlesek?",
-                        style = MaterialTheme.typography.titleLarge,
-                        fontWeight = FontWeight.Bold,
+                        text = androidx.compose.ui.text.buildAnnotatedString {
+                            append("NE ")
+                            pushStyle(androidx.compose.ui.text.SpanStyle(color = colors.marqueeGold))
+                            append("İZLESEK?")
+                            pop()
+                        },
+                        style = MaterialTheme.typography.titleLarge.copy(letterSpacing = 0.5.sp),
+                        fontWeight = FontWeight.Black,
                         color = colors.textPrimary
                     )
                 }

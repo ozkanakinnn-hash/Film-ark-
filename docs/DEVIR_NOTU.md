@@ -1,5 +1,11 @@
 # Devir notu — Noir Sinema 2.0 tasarımını telefon sürümüne taşıma (2 Aralık 2026)
 
+> **DURUM (2 Aralık 2026, gece): TAMAMLANDI.** Aşağıdaki 7 adım uygulandı ve ardından kullanıcının isteğiyle
+> tasarım **"Neon Sinema"** paketine (`branding/neon-paket/`) geçirildi: yalnızca koyu tema, neon fuşya/bordo/petrol
+> palet, yeni logo/simge/açılış ekranı, afişli karar çarkı, glow/zoom/parallax/ışık patlaması efektleri.
+> Noir 2.0'ın ana sayfa DÜZENİ korunuyor; RENK ve MARKA artık Neon Sinema. Güncel kurallar: `CLAUDE.md`.
+> Bu not geçmiş kaydı olarak duruyor.
+
 Bu not, yarım kalan işi yeni bir oturumda sürdürmek için yazıldı. Önce bunu oku, sonra "Kalan adımlar"a geç.
 
 ## Kullanıcının verdiği kararlar (değiştirme)

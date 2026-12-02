@@ -345,7 +345,7 @@ internal fun ResultCardScene(
                             text = "İzlenecek",
                             icon = Icons.Filled.PlayArrow,
                             filled = true,
-                            accent = Color(0xFFE9B949),
+                            accent = Color(0xFFE8336A),
                             darkText = true,
                             enabled = enabled,
                             clickLabel = "İzleneceklere ekle",
@@ -363,7 +363,7 @@ internal fun ResultCardScene(
                             .height(52.dp)
                             .pressScale(shareSource)
                             .clip(RoundedCornerShape(18.dp))
-                            .background(Color(0x8C0B0B0F))
+                            .background(Color(0x8C09090D))
                             .border(1.dp, Color.White.copy(alpha = 0.16f), RoundedCornerShape(18.dp))
                             .clickable(interactionSource = shareSource, indication = null, enabled = stamp == null, onClickLabel = "Sosyal medyada paylaş") { actions.onShare() }
                             .testTag("reveal_share_button")
@@ -414,7 +414,7 @@ private fun CardButton(
     val source = remember { MutableInteractionSource() }
     // Noir 2.0: köşe 18, tek vurgu (altın dolgu) birincil eylemde; diğerleri koyu cam + ince kenar
     val shape = RoundedCornerShape(18.dp)
-    val fg = if (filled) (if (darkText) Color(0xFF14100A) else Color.White) else Color.White
+    val fg = if (filled) (if (darkText) Color.White else Color.White) else Color.White
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.Center,
@@ -428,7 +428,7 @@ private fun CardButton(
             .clip(shape)
             .background(
                 if (filled) Brush.verticalGradient(listOf(accent, accent))
-                else Brush.verticalGradient(listOf(Color(0x8C0B0B0F), Color(0x8C0B0B0F)))
+                else Brush.verticalGradient(listOf(Color(0x8C09090D), Color(0x8C09090D)))
             )
             .border(if (filled) 0.dp else 1.dp, if (filled) Color.Transparent else Color.White.copy(alpha = 0.16f), shape)
             .clickable(interactionSource = source, indication = null, enabled = enabled, onClickLabel = clickLabel, onClick = onClick)

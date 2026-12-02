@@ -33,8 +33,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.R
 
-private val CNoir = Color(0xFF0B0A0F)
-private val CIvory = Color(0xFFF5EFE6)
+private val CNoir = Color(0xFF09090D)
+private val CIvory = Color(0xFFE8E2E6)
 private val CEdge = Color(0xFF2A2530)
 
 /** "Bunu Niye İzledim?" çark ekranı başlığı: logo + açıklama + damga. */

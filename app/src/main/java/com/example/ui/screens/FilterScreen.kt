@@ -670,7 +670,7 @@ fun FilterScreen(
             ) {
                 Text(
                     text = "▶ Seçtiklerimle Çarkı Çevir • ${eligibleMovies.size} ${eligibleMovies.contentNoun()}",
-                    color = Color(0xFF1A1408),
+                    color = Color.White,
                     fontWeight = FontWeight.Black,
                     fontSize = 15.sp,
                     maxLines = 1

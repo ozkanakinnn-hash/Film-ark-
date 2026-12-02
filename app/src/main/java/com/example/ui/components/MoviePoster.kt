@@ -5,6 +5,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -63,12 +64,12 @@ fun MoviePosterImage(
         .background(
             Brush.verticalGradient(
                 listOf(
-                    Color(accentColorHex),
-                    Color(0xFF0F0A1E)
+                    com.example.ui.theme.NeonBrand.Bordo,
+                    com.example.ui.theme.NeonBrand.Noir
                 )
             )
         )
-        .border(1.dp, Color(0x55FFFFFF), RoundedCornerShape(cornerRadius))
+        .border(1.dp, NeonPosterFrame, RoundedCornerShape(cornerRadius))
         .let { if (testTag != null) it.testTag(testTag) else it }
 
     Box(
@@ -76,17 +77,21 @@ fun MoviePosterImage(
         contentAlignment = Alignment.Center
     ) {
         if (resolvedUrl != null && !loadFailed) {
+            var loading by remember(resolvedUrl) { mutableStateOf(true) }
+            if (loading) {
+                NeonReelLoader(modifier = Modifier.fillMaxSize(0.32f).aspectRatio(1f))
+            }
             AsyncImage(
                 model = ImageRequest.Builder(context)
                     .data(resolvedUrl)
                     .crossfade(true)
-                    .placeholder(R.drawable.img_default_poster_placeholder)
                     .error(R.drawable.img_default_poster_placeholder)
                     .fallback(R.drawable.img_default_poster_placeholder)
                     .build(),
                 contentDescription = title,
                 contentScale = ContentScale.Crop,
-                onError = { loadFailed = true },
+                onError = { loadFailed = true; loading = false },
+                onSuccess = { loading = false },
                 modifier = Modifier.fillMaxSize()
             )
         } else if (genre != null) {

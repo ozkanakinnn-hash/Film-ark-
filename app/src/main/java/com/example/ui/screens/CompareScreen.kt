@@ -125,10 +125,10 @@ import kotlin.math.roundToInt
 import kotlin.math.sin
 import kotlin.random.Random
 
-private val BrandGold = Color(0xFFE9B949)
-private val BrandCrimson = Color(0xFFD63447)
-private val BrandNoir = Color(0xFF0B0A0F)
-private val BrandIvory = Color(0xFFF6F2EA)
+private val BrandGold = Color(0xFFE8336A)
+private val BrandCrimson = Color(0xFFB51F4B)
+private val BrandNoir = Color(0xFF09090D)
+private val BrandIvory = Color(0xFFE8E2E6)
 
 /**
  * VS Düello ekranı.
@@ -769,7 +769,8 @@ private fun ChampionStorySection(
     val context = LocalContext.current
     val view = LocalView.current
     LaunchedEffect(champion.id) {
-        runCatching { view.performHapticFeedback(HapticFeedbackConstants.CONFIRM) }
+        val feedback = if (android.os.Build.VERSION.SDK_INT >= 30) HapticFeedbackConstants.CONFIRM else HapticFeedbackConstants.LONG_PRESS
+        runCatching { view.performHapticFeedback(feedback) }
     }
 
     Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {

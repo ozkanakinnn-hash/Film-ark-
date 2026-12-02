@@ -1,5 +1,9 @@
 package com.example.ui.screens
 
+import com.example.ui.components.posterZoom
+import androidx.compose.runtime.remember
+import androidx.compose.foundation.LocalIndication
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -104,13 +108,15 @@ private fun SquareTile(
     onClick: () -> Unit
 ) {
     val shape = RoundedCornerShape(18.dp)
+    val zoom = remember { MutableInteractionSource() }
     Box(
         modifier = Modifier
             .fillMaxWidth()
             .aspectRatio(1f)
+            .posterZoom(zoom)
             .clip(shape)
-            .border(1.dp, CinemaBorder, shape)
-            .clickable(onClickLabel = "${movie.title} kartını aç", onClick = onClick)
+            .border(1.dp, com.example.ui.components.NeonPosterFrame, shape)
+            .clickable(interactionSource = zoom, indication = LocalIndication.current, onClickLabel = "${movie.title} kartını aç", onClick = onClick)
             .testTag(testTag)
     ) {
         MoviePosterImage(
@@ -144,7 +150,7 @@ private fun SquareTile(
                 modifier = Modifier
                     .align(Alignment.TopStart)
                     .padding(8.dp)
-                    .background(Color(0xD90B0B0F), RoundedCornerShape(8.dp))
+                    .background(Color(0xD909090D), RoundedCornerShape(8.dp))
                     .padding(horizontal = 7.dp, vertical = 3.dp)
             )
         }
@@ -157,7 +163,7 @@ private fun SquareTile(
                     .background(Color.Black.copy(alpha = 0.6f), RoundedCornerShape(8.dp))
                     .padding(horizontal = 6.dp, vertical = 3.dp)
             ) {
-                Icon(Icons.Default.Star, contentDescription = null, tint = Color(0xFFE9B949), modifier = Modifier.size(11.dp))
+                Icon(Icons.Default.Star, contentDescription = null, tint = com.example.ui.theme.NeonBrand.Star, modifier = Modifier.size(11.dp))
                 Spacer(Modifier.width(2.dp))
                 Text("${movie.imdb}", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = Color.White)
             }
@@ -256,14 +262,16 @@ private fun UpcomingRow(
 ) {
     val shape = RoundedCornerShape(18.dp)
     val movie = item.asMovie()
+    val zoom = remember { MutableInteractionSource() }
     Row(
         horizontalArrangement = Arrangement.spacedBy(14.dp),
         modifier = Modifier
             .fillMaxWidth()
+            .posterZoom(zoom)
             .clip(shape)
             .background(CinemaSurface)
             .border(1.dp, CinemaBorder, shape)
-            .clickable(onClickLabel = "${item.title} kartını aç", onClick = onClick)
+            .clickable(interactionSource = zoom, indication = LocalIndication.current, onClickLabel = "${item.title} kartını aç", onClick = onClick)
             .padding(12.dp)
             .testTag(testTag)
     ) {

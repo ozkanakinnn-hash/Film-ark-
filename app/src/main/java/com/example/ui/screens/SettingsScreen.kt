@@ -79,37 +79,6 @@ fun SettingsScreen(
                 Text("Ayarlar", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Black, color = TextPrimary)
             }
         }
-        item {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .background(CinemaSurface, RoundedCornerShape(16.dp))
-                    .border(1.dp, CinemaBorder, RoundedCornerShape(16.dp))
-                    .padding(16.dp)
-            ) {
-                Icon(
-                    if (isDarkTheme) Icons.Default.DarkMode else Icons.Default.LightMode,
-                    contentDescription = null,
-                    tint = PopcornGold
-                )
-                Spacer(Modifier.width(12.dp))
-                Column(modifier = Modifier.weight(1f)) {
-                    Text("Koyu tema", fontSize = 14.sp, fontWeight = FontWeight.Bold, color = TextPrimary)
-                    Text(
-                        if (isDarkTheme) "Sinema salonu karanlığı açık" else "Açık tema kullanılıyor",
-                        fontSize = 11.sp,
-                        color = TextSecondary
-                    )
-                }
-                Switch(
-                    checked = isDarkTheme,
-                    onCheckedChange = { onToggleTheme() },
-                    colors = SwitchDefaults.colors(checkedTrackColor = PopcornGold),
-                    modifier = Modifier.testTag("theme_toggle_button")
-                )
-            }
-        }
         item { ProfileSettingsSection() }
         item {
             Column(

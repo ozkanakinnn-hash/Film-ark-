@@ -70,7 +70,7 @@ fun VetoStampOverlay(movie: Movie, onFinished: () -> Unit) {
                 fontSize = 12.sp,
                 letterSpacing = 2.sp,
                 fontWeight = FontWeight.Black,
-                color = Color(0xFFE9B949)
+                color = Color(0xFFE8336A)
             )
             Spacer(Modifier.height(12.dp))
             Box(
@@ -83,7 +83,7 @@ fun VetoStampOverlay(movie: Movie, onFinished: () -> Unit) {
                         translationY = k * 5.dp.toPx()
                     }
                     .clip(RoundedCornerShape(16.dp))
-                    .border(1.5.dp, Color(0x59E9B949), RoundedCornerShape(16.dp))
+                    .border(1.5.dp, Color(0x59E8336A), RoundedCornerShape(16.dp))
             ) {
                 MoviePosterImage(
                     title = movie.title,

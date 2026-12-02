@@ -87,6 +87,14 @@ fun OnboardingScreen(
         ) {
             item(span = { GridItemSpan(maxLineSpan) }) {
                 Column(modifier = Modifier.padding(top = 22.dp, bottom = 6.dp)) {
+                    // Açılış marka alanı: yatay neon logo (oran korunur)
+                    androidx.compose.foundation.Image(
+                        painter = androidx.compose.ui.res.painterResource(com.example.R.drawable.brand_logo_horizontal),
+                        contentDescription = "Ne İzlesek? logosu",
+                        contentScale = androidx.compose.ui.layout.ContentScale.Fit,
+                        modifier = Modifier.height(54.dp).testTag("onboarding_brand_logo")
+                    )
+                    Spacer(Modifier.height(14.dp))
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(
                             "Seni tanıyalım 🍿",

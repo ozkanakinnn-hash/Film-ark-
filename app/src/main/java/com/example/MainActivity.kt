@@ -15,6 +15,7 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
 import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
 import androidx.compose.ui.graphics.Color
@@ -221,7 +222,7 @@ fun DecisionApp(
             onToggleWatchLater = if (tabDetailIsUpcoming) null else ({ viewModel.toggleWatchLater(movie) })
         )
     }
-    CinematicBackdrop {
+    CinematicBackdrop(sceneKey = currentScreen) {
     Scaffold(
         modifier = Modifier.fillMaxSize(),
         containerColor = Color.Transparent,
@@ -530,8 +531,11 @@ private fun AnimatedContentTransitionScope<Screen>.screenTransition(): ContentTr
     val from = initialState
     val to = targetState
     // Alt menü sekmeleri arasında kısa bir çapraz geçiş
+    // Alt sekmeler: 220 ms fade + hafif yukarı kayma (Neon Sinema geçiş notu: 180–260 ms fade + translateY)
     if (from.isBottomTab && to.isBottomTab) {
-        return fadeIn(tween(180)) togetherWith fadeOut(tween(120))
+        return (fadeIn(tween(220, easing = CinemaMotion.EmphasizedDecelerate)) +
+            slideInVertically(tween(240, easing = CinemaMotion.EmphasizedDecelerate)) { full -> full / 28 }) togetherWith
+            fadeOut(tween(140))
     }
     val enterDuration = CinemaMotion.DurationLong
     val exitDuration = CinemaMotion.DurationMedium

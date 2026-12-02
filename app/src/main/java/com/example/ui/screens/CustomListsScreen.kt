@@ -91,7 +91,7 @@ import com.example.ui.theme.VetoRed
 
 private val CustomCategoryEmojis = listOf("👻", "👨‍👩‍👧‍👦", "🎞️", "🍿", "❤️", "🧠", "🚀", "🔥")
 private val CustomCategoryAccentColors = listOf(
-    0xFFE9B949L, // Gold
+    0xFFE8336AL, // Gold
     0xFFDC2626L, // Horror Crimson
     0xFF10B981L, // Emerald
     0xFF2EC4B6L, // Teal
