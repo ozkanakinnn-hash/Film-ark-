@@ -26,9 +26,9 @@ object ChampionStoryRenderer {
     const val WIDTH = 1080
     const val HEIGHT = 1920
 
-    private const val GOLD = 0xFFE8336A.toInt()
+    private const val GOLD = 0xFFE92769.toInt()
     private const val CRIMSON = 0xFFB51F4B.toInt()
-    private const val IVORY = 0xFFE8E2E6.toInt()
+    private const val IVORY = 0xFFF4F0ED.toInt()
     private const val NOIR = 0xFF09090D.toInt()
 
     fun createShareUri(context: Context, movie: Movie, roundsWon: Int): Uri? = runCatching {
@@ -93,7 +93,7 @@ object ChampionStoryRenderer {
         val tile = RectF(72f, 96f, 72f + 132f, 96f + 132f)
         c.drawRoundRect(tile, 34f, 34f, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = NOIR })
         c.drawRoundRect(tile, 34f, 34f, Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            style = Paint.Style.STROKE; strokeWidth = 3f; color = 0x55E8336A
+            style = Paint.Style.STROKE; strokeWidth = 3f; color = 0x55E92769
         })
         ContextCompat.getDrawable(context, R.drawable.brand_mark)?.let { mark ->
             val mh = 92f
@@ -143,7 +143,7 @@ object ChampionStoryRenderer {
 
         var y = badge.bottom + 40f + titleLayout.height + 70f
         val metaPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = 0xCCE8E2E6.toInt(); textSize = 42f; typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.NORMAL)
+            color = 0xCCF4F0ED.toInt(); textSize = 42f; typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.NORMAL)
         }
         c.drawText("${movie.year}  •  ${movie.genre}  •  ${movie.durationMins} dk", 72f, y, metaPaint)
         y += 70f
@@ -158,7 +158,7 @@ object ChampionStoryRenderer {
             shader = LinearGradient(0f, 0f, w, 0f, GOLD, CRIMSON, Shader.TileMode.CLAMP)
         })
         c.drawText("Kararsızlığa son • Ne İzlesek? Karar Çarkı", 72f, h - 72f, Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = 0x99E8E2E6.toInt(); textSize = 34f
+            color = 0x99F4F0ED.toInt(); textSize = 34f
         })
         return bmp
     }

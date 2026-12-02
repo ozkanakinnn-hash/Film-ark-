@@ -86,7 +86,7 @@ class RevealActions(
 
 internal enum class RevealStamp(val title: String, val sub: String, val color: Color) {
     VETO("VETO", "NE İZLESEK? • REDDEDİLDİ", Color(0xFFE8283C)),
-    WATCH("İZLENECEK", "NE İZLESEK? • LİSTEYE EKLENDİ", Color(0xFFE8336A))
+    WATCH("İZLENECEK", "NE İZLESEK? • LİSTEYE EKLENDİ", Color(0xFFE92769))
 }
 
 /**
@@ -951,7 +951,7 @@ private fun DrawScope.drawCurtains(t: Float) {
             size = Size(sw, sw * 0.7f)
         )
     }
-    drawLine(Color(0xFFE8336A), Offset(0f, valanceH - 2.dp.toPx()), Offset(w, valanceH - 2.dp.toPx()), 2.dp.toPx())
+    drawLine(Color(0xFFE92769), Offset(0f, valanceH - 2.dp.toPx()), Offset(w, valanceH - 2.dp.toPx()), 2.dp.toPx())
 }
 
 

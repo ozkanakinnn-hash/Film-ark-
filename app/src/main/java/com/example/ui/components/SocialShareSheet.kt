@@ -88,7 +88,7 @@ enum class SocialPlatform(
     TWITTER_X("x_twitter", "X (Twitter)", "🐦", "com.twitter.android", 0xFF1D9BF0),
     TELEGRAM("telegram", "Telegram", "✈️", "org.telegram.messenger", 0xFF229ED9),
     FACEBOOK("facebook", "Facebook", "📘", "com.facebook.katana", 0xFF1877F2),
-    SYSTEM_MORE("system_more", "Diğerleri", "🚀", null, 0xFFE8336A)
+    SYSTEM_MORE("system_more", "Diğerleri", "🚀", null, 0xFFE92769)
 }
 
 fun buildMovieShareText(

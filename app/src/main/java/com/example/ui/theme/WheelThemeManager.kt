@@ -105,7 +105,7 @@ object WheelThemeManager {
         val secondary = colorScheme?.secondary ?: palette.velvetCrimson
         val surface = colorScheme?.surface ?: palette.surface
 
-        // Neon Sinema paleti: fuşya (#B51F4B / neon #E8336A), bordo (#65152D), petrol (#123A3B), noir (#09090D)
+        // Neon Sinema paleti: fuşya (#B51F4B / neon #E92769), bordo (#65152D), petrol (#123A3B), noir (#09090D)
         val brandGold = primary
         val brandCrimson = secondary
         val noirHubGradient = listOf(Color(0xFF3A1226), Color(0xFF16101A), Color(0xFF09090D))

@@ -2,6 +2,7 @@ package com.example.data.model
 
 object TmdbImageConfig {
     const val IMAGE_BASE_URL = "https://image.tmdb.org/t/p/w500"
+    const val IMAGE_HOST = "https://image.tmdb.org/t/p/"
 
     /**
      * TMDB afişleri açık mı? Android'de `NeIzlesekApp` açılışta BuildConfig.TMDB_POSTERS_ENABLED ile ayarlar
@@ -13,17 +14,30 @@ object TmdbImageConfig {
      * Builds the full TMDb poster URL for a given [posterPath].
      * Returns null when [posterPath] is null or blank so UI components render the bundled default placeholder.
      */
-    fun getPosterUrl(posterPath: String?): String? {
+    fun getPosterUrl(posterPath: String?): String? = getPosterUrl(posterPath, "w500")
+
+    /**
+     * Aynı afişin istenen TMDB boyutu ("w92", "w185", "w342", "w500", "w780", "original").
+     * Küçük kutucuklar küçük, detay/kaydırmaca büyük boyut ister: bant ve bellek tasarrufu.
+     * Tam TMDB adresi verilmişse boyut parçası değiştirilir; başka adreslere dokunulmaz.
+     */
+    fun getPosterUrl(posterPath: String?, size: String): String? {
         if (!postersEnabled) return null
         val trimmed = posterPath?.trim().orEmpty()
         if (trimmed.isEmpty()) return null
         if (trimmed.startsWith("http://", ignoreCase = true) ||
             trimmed.startsWith("https://", ignoreCase = true)
         ) {
-            return trimmed
+            val marker = "image.tmdb.org/t/p/"
+            val at = trimmed.indexOf(marker)
+            if (at < 0) return trimmed
+            val rest = trimmed.substring(at + marker.length)
+            val slash = rest.indexOf('/')
+            if (slash <= 0) return trimmed
+            return trimmed.substring(0, at + marker.length) + size + rest.substring(slash)
         }
         val normalizedPath = if (trimmed.startsWith("/")) trimmed else "/$trimmed"
-        return "$IMAGE_BASE_URL$normalizedPath"
+        return "$IMAGE_HOST$size$normalizedPath"
     }
 }
 
