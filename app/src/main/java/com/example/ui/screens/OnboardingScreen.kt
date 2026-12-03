@@ -67,12 +67,11 @@ enum class TastePick { WATCHED, LIKED }
  * İzlenenler çarktan çıkar; beğenilenlerin türleri "Sana Özel" önerilerde ve çarkta öne çıkar.
  */
 @Composable
-fun OnboardingScreen(
+internal fun WatchedPicksStep(
     candidates: List<Movie>,
     onFinish: (watched: List<Movie>, liked: List<Movie>) -> Unit,
     onSkip: () -> Unit
 ) {
-    BackHandler { onSkip() }
     val picks = remember { mutableStateMapOf<String, TastePick>() }
     var showSeries by remember { mutableStateOf(false) }
     val shown = candidates.filter { it.isSeries == showSeries }
@@ -260,6 +259,175 @@ fun OnboardingScreen(
                     fontWeight = FontWeight.Black,
                     fontSize = 15.sp
                 )
+            }
+        }
+    }
+}
+
+
+/**
+ * İlk kullanım: 3 kısa adım (içerik türü → sevilen 3 tür → platformlar) + isteğe bağlı 4. adım
+ * ("Daha önce izlediklerini seç"). Ruh hâli, dublaj/altyazı, yıl ve puan burada SORULMAZ; çark filtresindedir.
+ */
+@Composable
+fun OnboardingScreen(
+    candidates: List<Movie>,
+    onSaveBasics: (com.example.data.model.ContentKindFilter, Set<String>, Set<String>) -> Unit,
+    onFinish: (watched: List<Movie>, liked: List<Movie>) -> Unit,
+    onSkip: () -> Unit
+) {
+    var step by remember { mutableStateOf(1) }
+    var kind by remember { mutableStateOf(com.example.data.model.ContentKindFilter.MOVIES) }
+    val genres = remember { mutableStateMapOf<String, Boolean>() }
+    val platforms = remember { mutableStateMapOf<String, Boolean>() }
+    BackHandler { if (step > 1) step-- else onSkip() }
+
+    if (step == 4) {
+        WatchedPicksStep(candidates = candidates, onFinish = onFinish, onSkip = onSkip)
+        return
+    }
+    fun saveBasics() = onSaveBasics(kind, genres.filterValues { it }.keys, platforms.filterValues { it }.keys)
+
+    Column(modifier = Modifier.fillMaxSize().testTag("onboarding_screen").padding(horizontal = 20.dp)) {
+        Spacer(Modifier.height(22.dp))
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            androidx.compose.foundation.Image(
+                painter = androidx.compose.ui.res.painterResource(com.example.R.drawable.brand_logo_horizontal),
+                contentDescription = "Ne İzlesek? logosu",
+                contentScale = androidx.compose.ui.layout.ContentScale.Fit,
+                modifier = Modifier.height(44.dp).weight(1f, fill = false).testTag("onboarding_brand_logo")
+            )
+            Spacer(Modifier.weight(1f))
+            TextButton(onClick = onSkip, modifier = Modifier.testTag("onboarding_skip_button")) {
+                Text("Atla", color = TextSecondary)
+            }
+        }
+        Spacer(Modifier.height(18.dp))
+        // Adım göstergesi
+        Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.testTag("onboarding_step_$step")) {
+            (1..3).forEach { i ->
+                Box(
+                    Modifier
+                        .weight(1f)
+                        .height(4.dp)
+                        .clip(RoundedCornerShape(2.dp))
+                        .background(if (i <= step) com.example.ui.theme.NeonBrand.FuchsiaGlow else CinemaBorder)
+                )
+            }
+        }
+        Spacer(Modifier.height(20.dp))
+        val (title, hint) = when (step) {
+            1 -> "Ne izlemeyi seversin?" to "Çark buna göre hazırlanır; istediğin zaman değiştirebilirsin."
+            2 -> "En sevdiğin 3 tür" to "En fazla 3 tane seç. Önerilerde ve çarkta öne çıkar."
+            else -> "Hangi platformları kullanıyorsun?" to "Çark yalnızca bu platformlardaki yapımları getirir."
+        }
+        Text(title, style = MaterialTheme.typography.headlineMedium, color = TextPrimary)
+        Spacer(Modifier.height(6.dp))
+        Text(hint, fontSize = 13.sp, color = TextSecondary, lineHeight = 18.sp)
+        Spacer(Modifier.height(20.dp))
+
+        Box(modifier = Modifier.weight(1f)) {
+            when (step) {
+                1 -> Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    listOf(
+                        com.example.data.model.ContentKindFilter.MOVIES to "Film",
+                        com.example.data.model.ContentKindFilter.SERIES to "Dizi",
+                        com.example.data.model.ContentKindFilter.BOTH to "İkisi de"
+                    ).forEach { (k, label) ->
+                        OnboardingOption(label = label, selected = kind == k, tag = "onboarding_kind_${k.id}") { kind = k }
+                    }
+                }
+                2 -> OnboardingGrid(
+                    options = com.example.data.repository.MovieRepository.allGenres,
+                    isSelected = { genres[it] == true },
+                    tagPrefix = "onboarding_genre_",
+                    onToggle = { g ->
+                        val on = genres[g] == true
+                        if (on) genres[g] = false
+                        else if (genres.count { it.value } < 3) genres[g] = true
+                    }
+                )
+                else -> OnboardingGrid(
+                    options = com.example.data.model.AvailablePlatforms.map { it.name },
+                    isSelected = { platforms[it] == true },
+                    tagPrefix = "onboarding_platform_",
+                    onToggle = { p -> platforms[p] = platforms[p] != true }
+                )
+            }
+        }
+
+        Column(modifier = Modifier.padding(vertical = 14.dp)) {
+            com.example.ui.components.NoirPrimaryButton(
+                text = if (step < 3) "Devam" else "Bitir",
+                onClick = {
+                    if (step < 3) step++ else {
+                        saveBasics()
+                        onFinish(emptyList(), emptyList())
+                    }
+                },
+                modifier = Modifier.fillMaxWidth().testTag("onboarding_next_button")
+            )
+            if (step == 3) {
+                TextButton(
+                    onClick = { saveBasics(); step = 4 },
+                    modifier = Modifier.fillMaxWidth().testTag("onboarding_open_watched_step")
+                ) {
+                    Text("İzlediklerimi de seçeyim (isteğe bağlı)", color = com.example.ui.theme.NeonBrand.Turquoise, fontWeight = FontWeight.SemiBold)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun OnboardingOption(label: String, selected: Boolean, tag: String, onClick: () -> Unit) {
+    val shape = RoundedCornerShape(18.dp)
+    Box(
+        contentAlignment = Alignment.CenterStart,
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(64.dp)
+            .clip(shape)
+            .background(if (selected) com.example.ui.theme.NeonBrand.DeepBordo else CinemaSurface)
+            .border(if (selected) 1.5.dp else 1.dp, if (selected) com.example.ui.theme.NeonBrand.FuchsiaGlow else CinemaBorder, shape)
+            .clickable(onClick = onClick)
+            .padding(horizontal = 20.dp)
+            .testTag(tag)
+    ) {
+        Text(label, fontSize = 17.sp, fontWeight = FontWeight.Bold, color = TextPrimary)
+        if (selected) Icon(
+            Icons.Default.Check, contentDescription = "Seçili", tint = com.example.ui.theme.NeonBrand.FuchsiaGlow,
+            modifier = Modifier.align(Alignment.CenterEnd)
+        )
+    }
+}
+
+@Composable
+private fun OnboardingGrid(
+    options: List<String>,
+    isSelected: (String) -> Boolean,
+    tagPrefix: String,
+    onToggle: (String) -> Unit
+) {
+    LazyVerticalGrid(
+        columns = GridCells.Fixed(2),
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp)
+    ) {
+        items(options) { option ->
+            val selected = isSelected(option)
+            val shape = RoundedCornerShape(16.dp)
+            Box(
+                contentAlignment = Alignment.Center,
+                modifier = Modifier
+                    .height(56.dp)
+                    .clip(shape)
+                    .background(if (selected) com.example.ui.theme.NeonBrand.DeepBordo else CinemaSurface)
+                    .border(if (selected) 1.5.dp else 1.dp, if (selected) com.example.ui.theme.NeonBrand.FuchsiaGlow else CinemaBorder, shape)
+                    .clickable { onToggle(option) }
+                    .testTag(tagPrefix + option.lowercase().replace(" ", "_").replace("+", "plus"))
+            ) {
+                Text(option, fontSize = 14.sp, fontWeight = if (selected) FontWeight.Bold else FontWeight.SemiBold, color = if (selected) TextPrimary else TextSecondary)
             }
         }
     }

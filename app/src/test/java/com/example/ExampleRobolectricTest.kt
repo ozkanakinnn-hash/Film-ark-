@@ -1613,6 +1613,20 @@ class ExampleRobolectricTest {
     composeTestRule.onNodeWithTag("settings_redo_onboarding").performClick()
     composeTestRule.waitForIdle()
     composeTestRule.onNodeWithTag("onboarding_screen").assertIsDisplayed()
+    // 3 kısa adım: tür (dizi+film), 3 sevilen tür, platform → isteğe bağlı "izlediklerini seç"
+    composeTestRule.onNodeWithTag("onboarding_kind_both").performClick()
+    composeTestRule.onNodeWithTag("onboarding_next_button").performClick()
+    composeTestRule.onNodeWithTag("onboarding_genre_komedi").performClick()
+    composeTestRule.onNodeWithTag("onboarding_genre_dram").performClick()
+    composeTestRule.onNodeWithTag("onboarding_genre_aksiyon").performClick()
+    composeTestRule.onNodeWithTag("onboarding_genre_gerilim").performClick()
+    composeTestRule.onNodeWithTag("onboarding_next_button").performClick()
+    composeTestRule.onNodeWithTag("onboarding_platform_netflix").performClick()
+    composeTestRule.onNodeWithTag("onboarding_open_watched_step").performClick()
+    composeTestRule.waitForIdle()
+    assertEquals(setOf("Komedi", "Dram", "Aksiyon"), com.example.data.repository.TasteProfileRepository.preferredGenres())
+    assertEquals(com.example.data.model.ContentKindFilter.BOTH, decisionViewModel().contentKindFilter.value)
+    assertEquals(setOf("Netflix"), decisionViewModel().selectedPlatforms.value)
     val candidates = com.example.data.repository.HighlightsRepository.popularMovies()
     val watched = candidates[0]
     val liked = candidates[1]
@@ -1650,6 +1664,7 @@ class ExampleRobolectricTest {
   @Test
   fun `home spin card opens the filter screen and VS row opens compare mode`() {
     composeTestRule.onNodeWithText("Seçimi çarka bırak").assertExists()
+    composeTestRule.onNodeWithTag("home_screen_list").performScrollToNode(hasTestTag("home_spin_filters_button"))
     composeTestRule.onNodeWithTag("home_spin_filters_button").performClick()
     composeTestRule.waitForIdle()
     composeTestRule.onNodeWithTag("filter_screen_list").assertIsDisplayed()
@@ -1729,6 +1744,7 @@ class ExampleRobolectricTest {
   @Test
   fun `wheel result watch later stamp moves the film to profile`() {
     com.example.data.repository.WatchLaterRepository.clearForTests()
+    composeTestRule.onNodeWithTag("home_screen_list").performScrollToNode(hasTestTag("home_spin_filters_button"))
     composeTestRule.onNodeWithTag("home_spin_filters_button").performClick()
     composeTestRule.waitForIdle()
     composeTestRule.onNodeWithTag("filter_screen_list")

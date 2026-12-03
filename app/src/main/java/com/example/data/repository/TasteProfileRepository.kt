@@ -14,6 +14,7 @@ import com.example.data.model.Movie
 object TasteProfileRepository {
     private const val PREFS = "taste_profile_prefs"
     private const val KEY_VETO_GENRES = "veto_genres"
+    private const val KEY_PREFERRED_GENRES = "preferred_genres"
 
     private var prefs: SharedPreferences? = null
     private val vetoGenreCounts = mutableMapOf<String, Int>()
@@ -32,6 +33,13 @@ object TasteProfileRepository {
     fun recordVeto(movie: Movie) {
         genresOf(movie.genre).forEach { g -> vetoGenreCounts[g] = (vetoGenreCounts[g] ?: 0) + 1 }
         prefs?.edit()?.putString(KEY_VETO_GENRES, encode(vetoGenreCounts))?.apply()
+    }
+
+    /** İlk kullanımda seçilen en sevilen türler (en fazla 3); zevk profilinde güçlü ağırlık alır. */
+    fun preferredGenres(): Set<String> = prefs?.getStringSet(KEY_PREFERRED_GENRES, null)?.toSet().orEmpty()
+
+    fun setPreferredGenres(genres: Set<String>) {
+        prefs?.edit()?.putStringSet(KEY_PREFERRED_GENRES, genres.take(3).toSet())?.apply()
     }
 
     @Synchronized
@@ -54,6 +62,7 @@ object TasteProfileRepository {
             add(w.genre, if (w.wantToRewatch) 2 else 1)
         }
         WatchLaterRepository.ids.value.forEach { id -> MovieRepository.getMovieById(id)?.let { add(it.genre, 1) } }
+        preferredGenres().forEach { g -> scores[g] = (scores[g] ?: 0) + 3 }
         return scores
     }
 

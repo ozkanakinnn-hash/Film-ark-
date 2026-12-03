@@ -702,6 +702,15 @@ class DecisionViewModel(
         _currentScreen.value = Screen.HOME
     }
 
+    /** İlk kullanımın 3 kısa adımı: içerik türü, sevilen 3 tür, platformlar → çarkın varsayılanları olur. */
+    fun saveTasteBasics(kind: com.example.data.model.ContentKindFilter, genres: Set<String>, platforms: Set<String>) {
+        _contentKindFilter.value = kind
+        if (platforms.isNotEmpty()) _selectedPlatforms.value = platforms
+        com.example.data.repository.TasteProfileRepository.setPreferredGenres(genres)
+        com.example.data.local.OnboardingPreferences.saveBasics(kind.id, platforms)
+        refreshPersonalPicks()
+    }
+
     fun skipTasteOnboarding() {
         com.example.data.local.OnboardingPreferences.markDone()
         _currentScreen.value = Screen.HOME
@@ -710,6 +719,14 @@ class DecisionViewModel(
     private val _personalPicks = MutableStateFlow<List<Movie>>(emptyList())
     /** "Sana Özel": zevk profiline göre izlenmemiş film ve diziler (profil boşsa boş). */
     val personalPicks: StateFlow<List<Movie>> = _personalPicks.asStateFlow()
+
+    init {
+        // İlk kullanımda kaydedilen tercihler çarkın varsayılanı olur
+        com.example.data.local.OnboardingPreferences.savedKindId()?.let { id ->
+            com.example.data.model.ContentKindFilter.entries.firstOrNull { it.id == id }?.let { _contentKindFilter.value = it }
+        }
+        com.example.data.local.OnboardingPreferences.savedPlatforms().takeIf { it.isNotEmpty() }?.let { _selectedPlatforms.value = it }
+    }
 
     init {
         // İzlenenler, favoriler ya da katalog değişince "Sana Özel" listesi yenilenir

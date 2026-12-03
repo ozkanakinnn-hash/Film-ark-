@@ -44,70 +44,12 @@ fun PersonalPicksStrip(
     val topGenre = remember(picks) {
         TasteProfileRepository.likedGenres().maxByOrNull { it.value }?.key
     }
-    Column(modifier = modifier.fillMaxWidth().testTag("home_personal_picks")) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text("✨ Sana Özel", fontSize = 18.sp, fontWeight = FontWeight.Black, color = TextPrimary)
-            Spacer(Modifier.width(8.dp))
-            if (topGenre != null) {
-                Text(
-                    "en sevdiğin tür: $topGenre",
-                    fontSize = 11.sp,
-                    color = NeonPink,
-                    fontWeight = FontWeight.SemiBold,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
-            }
-        }
-        Text(
-            "İzlediklerine ve beğendiklerine göre seçtik",
-            fontSize = 12.sp,
-            color = TextSecondary
-        )
-        Spacer(Modifier.height(10.dp))
-        LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            items(picks, key = { "pp_${it.id}" }) { movie ->
-                val shape = RoundedCornerShape(14.dp)
-                val zoom = remember { MutableInteractionSource() }
-                Column(
-                    modifier = Modifier
-                        .width(118.dp)
-                        .posterZoom(zoom)
-                        .clip(shape)
-                        .clickable(interactionSource = zoom, indication = LocalIndication.current, onClickLabel = "${movie.title} kartını aç") { onMovieClick(movie) }
-                        .testTag("personal_pick_${movie.id}")
-                ) {
-                    MoviePosterImage(
-                        title = movie.title,
-                        posterPath = movie.posterPath,
-                        posterUrl = movie.posterUrl,
-                        accentColorHex = movie.colorHex,
-                        cornerRadius = 14.dp,
-                        showFallbackTitleBadge = false,
-                        genre = movie.genre,
-                        year = movie.year,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(170.dp)
-                            .border(1.dp, CinemaBorder, shape)
-                    )
-                    Spacer(Modifier.height(5.dp))
-                    Text(
-                        movie.title,
-                        fontSize = 12.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = TextPrimary,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                    Text(
-                        listOfNotNull(if (movie.isSeries) "Dizi" else null, "★ ${movie.imdb}").joinToString(" • "),
-                        fontSize = 11.sp,
-                        color = TextSecondary,
-                        modifier = Modifier.padding(bottom = 2.dp)
-                    )
-                }
-            }
-        }
-    }
+    PosterRail(
+        title = "Sana Özel",
+        subtitle = if (topGenre != null) "Zevkine göre seçtik · en sevdiğin tür: $topGenre" else "İzlediklerine ve beğendiklerine göre seçtik",
+        movies = picks,
+        itemTagPrefix = "personal_pick_",
+        onMovieClick = onMovieClick,
+        modifier = modifier.testTag("home_personal_picks")
+    )
 }

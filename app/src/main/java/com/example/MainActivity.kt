@@ -274,6 +274,7 @@ fun DecisionApp(
                         onHistoryClick = { viewModel.navigateTo(Screen.HISTORY) },
                         onProfileClick = { viewModel.navigateTo(Screen.PROFILE) },
                         onStatsClick = { viewModel.navigateTo(Screen.STATS) },
+                        onOpenPopular = { viewModel.navigateTo(Screen.POPULAR) },
                         onSavedDecisionClick = { movie -> viewModel.selectMovieForFlex(movie) }
                     )
                 }
@@ -485,6 +486,7 @@ fun DecisionApp(
                     val candidates = remember { viewModel.onboardingCandidates() }
                     com.example.ui.screens.OnboardingScreen(
                         candidates = candidates,
+                        onSaveBasics = { kind, genres, platforms -> viewModel.saveTasteBasics(kind, genres, platforms) },
                         onFinish = { watched, liked -> viewModel.completeTasteOnboarding(watched, liked) },
                         onSkip = { viewModel.skipTasteOnboarding() }
                     )

@@ -28,6 +28,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
@@ -57,7 +58,9 @@ fun NewReleasesBannerStrip(
     lastUpdatedDate: String,
     @Suppress("UNUSED_PARAMETER") onRefreshClick: () -> Unit,
     onMovieClick: (Movie) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    title: String = "Öne çıkanlar",
+    onSeeAll: (() -> Unit)? = null
 ) {
     if (movies.isEmpty()) return
     val canLoop = movies.size >= 2
@@ -91,21 +94,28 @@ fun NewReleasesBannerStrip(
             .fillMaxWidth()
             .testTag("new_releases_strip_section")
     ) {
-        Column(modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp)) {
-            Text(
-                text = "Öne çıkanlar",
-                style = androidx.compose.material3.MaterialTheme.typography.headlineSmall,
-                color = TextPrimary,
-                maxLines = 1
-            )
-            Text(
-                text = "Haftalık güncel · $lastUpdatedDate",
-                fontSize = 12.5.sp,
-                color = TextMuted,
-                maxLines = 1,
-                modifier = Modifier.testTag("new_releases_date_badge")
-            )
+        NoirSectionHeader(title = title, modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp)) {
+            if (onSeeAll != null) {
+                Text(
+                    text = "Tümü",
+                    fontSize = 13.5.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    color = NeonBrand.FuchsiaGlow,
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(8.dp))
+                        .clickable(onClick = onSeeAll)
+                        .padding(horizontal = 8.dp, vertical = 8.dp)
+                        .testTag("home_popular_see_all")
+                )
+            }
         }
+        Text(
+            text = "Haftalık güncel · $lastUpdatedDate",
+            fontSize = 12.5.sp,
+            color = TextMuted,
+            maxLines = 1,
+            modifier = Modifier.padding(horizontal = 20.dp).testTag("new_releases_date_badge")
+        )
 
         Spacer(modifier = Modifier.height(10.dp))
 
