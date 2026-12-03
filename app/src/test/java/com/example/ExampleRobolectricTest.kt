@@ -262,6 +262,7 @@ class ExampleRobolectricTest {
     composeTestRule.onNodeWithTag("profile_icon_button").performClick()
     composeTestRule.waitForIdle()
 
+    openLibraryTab("istatistik")
     composeTestRule.onNodeWithTag("profile_stats_chart_card").performScrollTo().assertIsDisplayed()
     composeTestRule.onNodeWithTag("genre_pie_chart").assertIsDisplayed()
     composeTestRule.onNodeWithTag("film_zevkiniz_card").performScrollTo().assertIsDisplayed()
@@ -271,6 +272,7 @@ class ExampleRobolectricTest {
     composeTestRule.onNodeWithTag("stats_mode_duration").performScrollTo().performClick()
     composeTestRule.waitForIdle()
 
+    openLibraryTab("izlediklerim")
     composeTestRule.onNodeWithTag("profile_watched_count").assertTextContains("1 Film", substring = true)
     composeTestRule.onNodeWithTag("profile_screen_list")
       .performScrollToNode(hasTestTag("watched_movie_card_$watchedId"))
@@ -505,11 +507,13 @@ class ExampleRobolectricTest {
     composeTestRule.onNodeWithTag("profile_icon_button").performClick()
     composeTestRule.waitForIdle()
 
+    openLibraryTab("istatistik")
     composeTestRule.onNodeWithTag("profile_screen_list")
       .performScrollToNode(hasTestTag("profile_collection_wall"))
     composeTestRule.onNodeWithTag("profile_collection_wall").assertIsDisplayed()
     composeTestRule.onNodeWithTag("collection_wall_tile_${sampleMovie.id}").assertIsDisplayed()
 
+    openLibraryTab("favoriler")
     composeTestRule.onNodeWithTag("profile_screen_list")
       .performScrollToNode(hasTestTag("profile_favorites_section"))
     composeTestRule.onNodeWithTag("profile_favorites_section").assertIsDisplayed()
@@ -767,6 +771,7 @@ class ExampleRobolectricTest {
 
     composeTestRule.onNodeWithTag("profile_icon_button").performClick()
     composeTestRule.waitForIdle()
+    openLibraryTab("kararlar")
     composeTestRule.onNodeWithTag("profile_screen_list")
       .performScrollToNode(hasTestTag("home_stats_entry_card"))
     composeTestRule.onNodeWithTag("home_stats_entry_card").performClick()
@@ -804,6 +809,7 @@ class ExampleRobolectricTest {
     composeTestRule.onNodeWithTag("profile_icon_button").performClick()
     composeTestRule.waitForIdle()
 
+    openLibraryTab("istatistik")
     composeTestRule.onNodeWithTag("profile_screen_list")
       .performScrollToNode(hasTestTag("genre_statistics_panel"))
     composeTestRule.onNodeWithTag("genre_statistics_panel").assertIsDisplayed()
@@ -889,6 +895,7 @@ class ExampleRobolectricTest {
     composeTestRule.onNodeWithTag("profile_icon_button").performClick()
     composeTestRule.waitForIdle()
 
+    openLibraryTab("istatistik")
     composeTestRule.onNodeWithTag("profile_pin_widget_card").performScrollTo().assertIsDisplayed()
   }
 
@@ -959,6 +966,7 @@ class ExampleRobolectricTest {
     val firstDecision = RoomRepository.savedDecisions.value.first()
     composeTestRule.onNodeWithTag("profile_icon_button").performClick()
     composeTestRule.waitForIdle()
+    openLibraryTab("kararlar")
     composeTestRule.onNodeWithTag("profile_screen_list")
       .performScrollToNode(hasTestTag("home_decision_share_${firstDecision.id}"))
     composeTestRule.onNodeWithTag("home_decision_share_${firstDecision.id}").performClick()
@@ -971,6 +979,7 @@ class ExampleRobolectricTest {
 
     // 2. Favorites list collage share dialog from ProfileScreen (zaten profildeyiz)
 
+    openLibraryTab("favoriler")
     composeTestRule.onNodeWithTag("profile_screen_list")
       .performScrollToNode(hasTestTag("share_favorites_list_button"))
     composeTestRule.onNodeWithTag("share_favorites_list_button").performClick()
@@ -1196,6 +1205,7 @@ class ExampleRobolectricTest {
 
     composeTestRule.onNodeWithTag("profile_icon_button").performClick()
     composeTestRule.waitForIdle()
+    openLibraryTab("kararlar")
     composeTestRule.onNodeWithTag("profile_screen_list")
       .performScrollToNode(hasTestTag("home_open_history_button"))
     composeTestRule.onNodeWithTag("home_open_history_button").performClick()
@@ -1233,6 +1243,7 @@ class ExampleRobolectricTest {
     seedSampleDecisions()
     composeTestRule.onNodeWithTag("profile_icon_button").performClick()
     composeTestRule.waitForIdle()
+    openLibraryTab("kararlar")
     composeTestRule.onNodeWithTag("profile_screen_list")
       .performScrollToNode(hasTestTag("home_open_history_button"))
     composeTestRule.onNodeWithTag("home_open_history_button").performClick()
@@ -1452,6 +1463,7 @@ class ExampleRobolectricTest {
     // Open History -> jump straight to DB Dashboard via history_open_dashboard_button
     composeTestRule.onNodeWithTag("profile_icon_button").performClick()
     composeTestRule.waitForIdle()
+    openLibraryTab("kararlar")
     composeTestRule.onNodeWithTag("profile_screen_list")
       .performScrollToNode(hasTestTag("home_open_history_button"))
     composeTestRule.onNodeWithTag("home_open_history_button").performClick()
@@ -1762,6 +1774,14 @@ class ExampleRobolectricTest {
     assertTrue(all.contains("Açılış hatası"))
     assertTrue(all.contains("Raporu Paylaş"))
     com.example.crash.CrashReporter.clear(app)
+  }
+
+  /** Sinema Günlüğüm (profil) sekmesine geç: izlenecekler, izlediklerim, favoriler, kararlar, istatistik. */
+  private fun openLibraryTab(key: String) {
+    composeTestRule.onNodeWithTag("profile_screen_list").performScrollToNode(hasTestTag("library_tabs"))
+    composeTestRule.onNodeWithTag("library_tabs").performScrollToNode(hasTestTag("library_tab_$key"))
+    composeTestRule.onNodeWithTag("library_tab_$key").performClick()
+    composeTestRule.waitForIdle()
   }
 
   private fun decisionViewModel() =

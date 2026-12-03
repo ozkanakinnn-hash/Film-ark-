@@ -63,6 +63,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -132,12 +133,15 @@ fun ProfileScreen(
     onMovieFlexClick: (Movie) -> Unit,
     onStatsClick: () -> Unit = {},
     onHistoryClick: () -> Unit = {},
+    initialTab: Int = 0,
     onBack: () -> Unit
 ) {
     BackHandler { onBack() }
 
     var watchLaterDetail by remember { mutableStateOf<Movie?>(null) }
     var watchedKindTab by remember { mutableStateOf(0) }
+    // Sinema Günlüğüm sekmeleri: 0 İzlenecekler, 1 İzlediklerim, 2 Favoriler, 3 Kararlar, 4 İstatistik
+    var libraryTab by rememberSaveable { mutableStateOf(initialTab) }
     val watchedSeriesCount = watchedMovies.count { it.movieId.startsWith("tv") }
     val watchedFilmCount = watchedMovies.size - watchedSeriesCount
     val shownWatched = when (watchedKindTab) {
@@ -220,7 +224,7 @@ fun ProfileScreen(
                 Spacer(modifier = Modifier.width(12.dp))
                 Column {
                     Text(
-                        text = "Profilim",
+                        text = "Sinema Günlüğüm",
                         style = MaterialTheme.typography.titleLarge,
                         fontWeight = FontWeight.Bold,
                         color = TextPrimary
@@ -327,6 +331,22 @@ fun ProfileScreen(
 
             Spacer(modifier = Modifier.height(14.dp))
 
+            LibraryTabs(selected = libraryTab, onSelect = { libraryTab = it })
+            Spacer(modifier = Modifier.height(16.dp))
+            if (libraryTab == 0 && watchLaterMovies.isEmpty()) {
+                com.example.ui.components.NeonEmptyState(
+                    title = "İzlenecek listen boş",
+                    message = "Bir filmin detayında \"İzleneceklerime Ekle\"ye dokun; burada biriksin."
+                )
+            }
+            if (libraryTab == 2 && favoriteMoviesList.isEmpty()) {
+                com.example.ui.components.NeonEmptyState(
+                    title = "Henüz favorin yok",
+                    message = "İzlediklerinde kalbe dokun ya da ilk kullanımda sevdiklerini seç."
+                )
+            }
+
+            if (libraryTab == 3) {
             // Geçmiş Analiz Dashboard (ana sayfadan buraya taşındı)
             Row(
                 verticalAlignment = Alignment.CenterVertically,
@@ -416,9 +436,11 @@ fun ProfileScreen(
                     }
                 }
             }
+            }
 
             Spacer(modifier = Modifier.height(14.dp))
 
+            if (libraryTab == 4) {
             // Home Screen Widget Quick-Pin Card
             val profileContext = LocalContext.current
             Card(
@@ -489,9 +511,11 @@ fun ProfileScreen(
                     }
                 }
             }
+            }
 
             Spacer(modifier = Modifier.height(18.dp))
 
+            if (libraryTab == 4) {
             // Wheel-Spun vs. Liked Genre Distribution Panel (Charts)
             GenreStatisticsPanel(
                 savedDecisions = savedDecisions,
@@ -512,7 +536,9 @@ fun ProfileScreen(
                 favoriteMovieIds = favoriteMovieIds,
                 onShareMovie = { shareTargetMovie = it }
             )
+            }
 
+            if (libraryTab == 0) {
             // "Daha Sonra İzle" listesi
             if (watchLaterMovies.isNotEmpty()) {
                 Spacer(modifier = Modifier.height(18.dp))
@@ -583,7 +609,9 @@ fun ProfileScreen(
                     }
                 }
             }
+            }
 
+            if (libraryTab == 2) {
             if (favoriteMoviesList.isNotEmpty()) {
                 Spacer(modifier = Modifier.height(18.dp))
 
@@ -755,7 +783,9 @@ fun ProfileScreen(
                     }
                 }
             }
+            }
 
+            if (libraryTab == 1) {
             Spacer(modifier = Modifier.height(24.dp))
 
             // Section Title
@@ -826,8 +856,10 @@ fun ProfileScreen(
                     }
             }
             Spacer(modifier = Modifier.height(12.dp))
+            }
         }
 
+        if (libraryTab == 1) {
         if (shownWatched.isEmpty()) {
             item {
                 Card(
@@ -881,6 +913,7 @@ fun ProfileScreen(
                     onMovieFlexClick = onMovieFlexClick
                 )
             }
+        }
         }
 
         item {
@@ -1411,6 +1444,33 @@ private fun ProfileStatTile(
                 fontSize = 11.sp,
                 color = TextSecondary,
                 maxLines = 1
+            )
+        }
+    }
+}
+
+
+private val LibraryTabLabels = listOf(
+    "izlenecekler" to "İzlenecekler",
+    "izlediklerim" to "İzlediklerim",
+    "favoriler" to "Favoriler",
+    "kararlar" to "Kararlar",
+    "istatistik" to "İstatistik"
+)
+
+/** Sinema Günlüğüm sekme çubuğu (yatay kaydırılabilir hap çipler). */
+@Composable
+private fun LibraryTabs(selected: Int, onSelect: (Int) -> Unit) {
+    androidx.compose.foundation.lazy.LazyRow(
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        modifier = Modifier.fillMaxWidth().testTag("library_tabs")
+    ) {
+        items(LibraryTabLabels.size) { i ->
+            com.example.ui.components.NoirChip(
+                label = LibraryTabLabels[i].second,
+                selected = selected == i,
+                onClick = { onSelect(i) },
+                modifier = Modifier.testTag("library_tab_${LibraryTabLabels[i].first}")
             )
         }
     }
