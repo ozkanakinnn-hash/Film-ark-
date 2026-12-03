@@ -117,6 +117,12 @@ fun HomeScreen(
     onProfileClick: () -> Unit = {},
     onStatsClick: () -> Unit = {},
     onOpenPopular: () -> Unit = {},
+    selectedGenres: Set<String> = emptySet(),
+    selectedPlatforms: Set<String> = emptySet(),
+    quickPoolSize: () -> Int = { 0 },
+    onToggleGenre: (String) -> Unit = {},
+    onTogglePlatform: (String) -> Unit = {},
+    onQuickSpin: () -> Unit = {},
     onSavedDecisionClick: (Movie) -> Unit = {}
 ) {
     val colors = CinemaTheme.colors
@@ -124,6 +130,21 @@ fun HomeScreen(
     var shareTarget by remember { mutableStateOf<Movie?>(null) }
     var detailMovie by remember { mutableStateOf<Movie?>(null) }
     var showSearch by remember { mutableStateOf(false) }
+    var showQuickFilter by remember { mutableStateOf(false) }
+    if (showQuickFilter) {
+        com.example.ui.components.QuickFilterSheet(
+            contentKind = contentKindFilter,
+            selectedGenres = selectedGenres,
+            selectedPlatforms = selectedPlatforms,
+            poolSize = remember(contentKindFilter, selectedGenres, selectedPlatforms) { quickPoolSize() },
+            onContentKindChange = onContentKindChange,
+            onToggleGenre = onToggleGenre,
+            onTogglePlatform = onTogglePlatform,
+            onSpin = { showQuickFilter = false; onQuickSpin() },
+            onMoreFilters = { showQuickFilter = false; onSoloClick() },
+            onDismiss = { showQuickFilter = false }
+        )
+    }
     val (greeting, timeWord) = remember { homeGreeting() }
     val poolCount = remember(contentKindFilter) {
         MovieRepository.allMovies.count { contentKindFilter.accepts(it) }
@@ -145,7 +166,8 @@ fun HomeScreen(
                 onNewReleaseMovieClick(movie)
             },
             isInWatchLater = watchLaterIds.contains(movie.id),
-            onToggleWatchLater = { onToggleWatchLater(movie) }
+            onToggleWatchLater = { onToggleWatchLater(movie) },
+            onOpenMovie = { detailMovie = it }
         )
     }
 
@@ -312,7 +334,7 @@ fun HomeScreen(
                 NoirPrimaryButton(
                     text = "Çevir",
                     icon = Icons.Default.Refresh,
-                    onClick = onSoloClick,
+                    onClick = { showQuickFilter = true },
                     height = 52.dp,
                     modifier = Modifier
                         .align(Alignment.BottomStart)

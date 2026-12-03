@@ -154,7 +154,8 @@ fun ProfileScreen(
                 onAddToWheel(movie)
             },
             isInWatchLater = watchLaterMovies.any { it.id == movie.id },
-            onToggleWatchLater = { onToggleWatchLater(movie) }
+            onToggleWatchLater = { onToggleWatchLater(movie) },
+            onOpenMovie = { watchLaterDetail = it }
         )
     }
 

@@ -390,6 +390,26 @@ class DecisionViewModel(
         }
     }
 
+    /** Hızlı filtre panelindeki havuz büyüklüğü (ruh hâli olmadan: tür + platform + içerik türü). */
+    fun quickPoolSize(): Int = MovieRepository.filterMoviesWithCriteria(
+        genres = _selectedGenres.value,
+        minYear = _minYear.value,
+        maxYear = _maxYear.value,
+        minRating = _minRating.value,
+        platforms = _selectedPlatforms.value,
+        excludedMovieIds = WatchedMovieRepository.excludedWheelMovieIds.value,
+        audioOptions = _selectedAudioOptions.value,
+        contentKinds = _contentKindFilter.value
+    ).movies.size
+
+    /** Hızlı panelden doğrudan çevir: ruh hâli kısıtı olmadan (gelişmiş mod) aynı çark akışı. */
+    fun quickSpin() {
+        _isVetoedOnce.value = false
+        _isDecisionLocked.value = false
+        _isAdvancedFilterMode.value = true
+        proceedToWheel()
+    }
+
     fun proceedToWheel() {
         val excludedIds = WatchedMovieRepository.excludedWheelMovieIds.value
         val filtered = sampleForWheel(computeFilteredWheelMovies())

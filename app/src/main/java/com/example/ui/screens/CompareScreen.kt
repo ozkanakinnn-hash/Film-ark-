@@ -824,14 +824,52 @@ private fun ChampionStorySection(
         runCatching { view.performHapticFeedback(feedback) }
     }
 
+    // Kazanan animasyonu: kart ışık patlamasıyla yakınlaşarak gelir (tek seferlik, azaltılmış harekette yok)
+    val reduceMotion = LocalReduceMotion.current
+    val intro = remember(champion.id) { Animatable(if (reduceMotion) 1f else 0f) }
+    LaunchedEffect(champion.id) {
+        if (!reduceMotion) intro.animateTo(1f, tween(900, easing = CinemaMotion.EmphasizedDecelerate))
+    }
     Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
-        ChampionStoryCard(
-            champion = champion,
-            roundsWon = roundsWon,
-            modifier = Modifier
-                .heightIn(max = maxCardHeight.coerceAtLeast(360.dp))
-                .aspectRatio(9f / 16f, matchHeightConstraintsFirst = true)
-        )
+        Box(contentAlignment = Alignment.Center, modifier = Modifier.testTag("compare_champion_intro")) {
+            if (intro.value < 1f) {
+                Canvas(Modifier.matchParentSize()) {
+                    val t = intro.value
+                    val r = size.maxDimension * (0.3f + 0.7f * t)
+                    drawCircle(
+                        Brush.radialGradient(
+                            listOf(NeonBrand.FuchsiaGlow.copy(alpha = 0.55f * (1f - t)), NeonBrand.Turquoise.copy(alpha = 0.18f * (1f - t)), Color.Transparent),
+                            center = center, radius = r
+                        ),
+                        radius = r
+                    )
+                    for (i in 0 until 12) {
+                        rotate(i * 30f + t * 40f) {
+                            drawLine(
+                                NeonBrand.Title.copy(alpha = 0.35f * (1f - t)),
+                                start = Offset(center.x, center.y - r * 0.35f),
+                                end = Offset(center.x, center.y - r * 0.95f),
+                                strokeWidth = 3f
+                            )
+                        }
+                    }
+                }
+            }
+            ChampionStoryCard(
+                champion = champion,
+                roundsWon = roundsWon,
+                modifier = Modifier
+                    .heightIn(max = maxCardHeight.coerceAtLeast(360.dp))
+                    .aspectRatio(9f / 16f, matchHeightConstraintsFirst = true)
+                    .graphicsLayer {
+                        val t = intro.value
+                        val sc = 0.82f + 0.18f * t
+                        scaleX = sc
+                        scaleY = sc
+                        alpha = (t * 1.6f).coerceAtMost(1f)
+                    }
+            )
+        }
 
         Spacer(modifier = Modifier.height(14.dp))
 

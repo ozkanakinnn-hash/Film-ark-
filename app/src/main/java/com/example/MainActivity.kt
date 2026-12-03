@@ -220,7 +220,8 @@ fun DecisionApp(
             }),
             isInWatchLater = watchLaterIds.contains(movie.id),
             onToggleWatchLater = if (tabDetailIsUpcoming) null else ({ viewModel.toggleWatchLater(movie) }),
-            showVeto = !tabDetailIsUpcoming
+            showVeto = !tabDetailIsUpcoming,
+            onOpenMovie = if (tabDetailIsUpcoming) null else ({ tabDetailMovie = it })
         )
     }
     CinematicBackdrop(sceneKey = currentScreen) {
@@ -275,6 +276,12 @@ fun DecisionApp(
                         onProfileClick = { viewModel.navigateTo(Screen.PROFILE) },
                         onStatsClick = { viewModel.navigateTo(Screen.STATS) },
                         onOpenPopular = { viewModel.navigateTo(Screen.POPULAR) },
+                        selectedGenres = selectedGenres,
+                        selectedPlatforms = selectedPlatforms,
+                        quickPoolSize = { viewModel.quickPoolSize() },
+                        onToggleGenre = { viewModel.toggleGenre(it) },
+                        onTogglePlatform = { viewModel.togglePlatform(it) },
+                        onQuickSpin = { viewModel.quickSpin() },
                         onSavedDecisionClick = { movie -> viewModel.selectMovieForFlex(movie) }
                     )
                 }

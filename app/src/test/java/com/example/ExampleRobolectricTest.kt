@@ -17,6 +17,8 @@ import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.onChildren
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
@@ -1513,6 +1515,38 @@ class ExampleRobolectricTest {
   }
 
   @Test
+  fun `quick filter sheet spins the wheel directly with chosen genre`() {
+    composeTestRule.onNodeWithTag("home_screen_list").performScrollToNode(hasTestTag("home_spin_filters_button"))
+    composeTestRule.onNodeWithTag("home_spin_filters_button").performClick()
+    composeTestRule.waitForIdle()
+    composeTestRule.onNodeWithTag("quick_filter_genre_komedi").performScrollTo().performClick()
+    composeTestRule.onNodeWithTag("quick_filter_spin_button").performClick()
+    composeTestRule.waitForIdle()
+    assertEquals(com.example.ui.viewmodel.Screen.WHEEL, decisionViewModel().currentScreen.value)
+    assertTrue(decisionViewModel().selectedGenres.value.contains("Komedi"))
+    composeTestRule.onNodeWithTag("spin_wheel_button").assertExists()
+  }
+
+  @Test
+  fun `movie detail marks watched and opens a similar movie`() {
+    val movie = MovieRepository.dailyUpdatedMovies.value.first()
+    composeTestRule.onNodeWithTag("home_screen_list").performScrollToNode(hasTestTag("new_releases_strip_section"))
+    composeTestRule.onNodeWithTag("new_releases_carousel")
+      .performScrollToNode(hasTestTag("new_release_card_${movie.id}"))
+    composeTestRule.onNodeWithTag("new_release_card_${movie.id}").performClick()
+    composeTestRule.waitForIdle()
+    composeTestRule.onNodeWithTag("movie_detail_watched").performScrollTo().performClick()
+    composeTestRule.waitForIdle()
+    assertTrue(WatchedMovieRepository.isWatched(movie.id))
+    composeTestRule.onNodeWithTag("movie_detail_similar").performScrollTo().assertIsDisplayed()
+    val similarNode = composeTestRule.onNodeWithTag("movie_detail_similar").onChildren().onFirst()
+    similarNode.performClick()
+    composeTestRule.waitForIdle()
+    composeTestRule.onNodeWithTag("movie_detail_title").assertExists()
+    composeTestRule.onNodeWithTag("movie_detail_close").performClick()
+  }
+
+  @Test
   fun `new release card opens movie detail with watch later and shows it in profile`() {
     val movie = MovieRepository.dailyUpdatedMovies.value.first()
     composeTestRule.onNodeWithTag("home_screen_list").performScrollToNode(hasTestTag("new_releases_strip_section"))
@@ -1667,6 +1701,9 @@ class ExampleRobolectricTest {
     composeTestRule.onNodeWithTag("home_screen_list").performScrollToNode(hasTestTag("home_spin_filters_button"))
     composeTestRule.onNodeWithTag("home_spin_filters_button").performClick()
     composeTestRule.waitForIdle()
+    composeTestRule.onNodeWithTag("quick_filter_sheet").assertIsDisplayed()
+    composeTestRule.onNodeWithTag("quick_filter_more_button").performClick()
+    composeTestRule.waitForIdle()
     composeTestRule.onNodeWithTag("filter_screen_list").assertIsDisplayed()
     composeTestRule.onNodeWithTag("filter_custom_lists_row")
       .performScrollToNode(hasTestTag("filter_custom_list_${com.example.data.repository.SmartWheelLists.WORST}"))
@@ -1746,6 +1783,9 @@ class ExampleRobolectricTest {
     com.example.data.repository.WatchLaterRepository.clearForTests()
     composeTestRule.onNodeWithTag("home_screen_list").performScrollToNode(hasTestTag("home_spin_filters_button"))
     composeTestRule.onNodeWithTag("home_spin_filters_button").performClick()
+    composeTestRule.waitForIdle()
+    composeTestRule.onNodeWithTag("quick_filter_sheet").assertIsDisplayed()
+    composeTestRule.onNodeWithTag("quick_filter_more_button").performClick()
     composeTestRule.waitForIdle()
     composeTestRule.onNodeWithTag("filter_screen_list")
       .performScrollToNode(hasTestTag("launch_wheel_button"))
