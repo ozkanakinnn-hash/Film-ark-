@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.example.ui.theme.NeonTokens
 import com.example.ui.components.filmIcon
 
 import com.example.ui.components.FilmIconView
@@ -217,11 +218,11 @@ fun FilterScreen(
                         Spacer(modifier = Modifier.width(8.dp))
                         Surface(
                             color = if (isAdvancedFilterMode) NeonPurple else PopcornGold,
-                            shape = RoundedCornerShape(6.dp)
+                            shape = NeonTokens.ShapeSmall
                         ) {
                             Text(
                                 text = if (isAdvancedFilterMode) "Tür • Yıl • Puan" else "10 Saniye ⚡",
-                                fontSize = 10.sp,
+                                fontSize = NeonTokens.TextMicro,
                                 fontWeight = FontWeight.Bold,
                                 color = if (isAdvancedFilterMode) Color.White else Color.Black,
                                 modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
@@ -253,7 +254,7 @@ fun FilterScreen(
                 ) {
                     Text(
                         text = "⚡ Özel Çark Kategorileri",
-                        fontSize = 12.sp,
+                        fontSize = NeonTokens.TextCaption,
                         fontWeight = FontWeight.Bold,
                         color = PopcornGold
                     )
@@ -278,7 +279,7 @@ fun FilterScreen(
                             Spacer(modifier = Modifier.width(3.dp))
                             Text(
                                 text = "Oluştur / Düzenle",
-                                fontSize = 11.sp,
+                                fontSize = NeonTokens.TextLabel,
                                 fontWeight = FontWeight.Bold,
                                 color = ElectricCyan
                             )
@@ -296,10 +297,10 @@ fun FilterScreen(
                         val accent = Color(customList.accentColorHex)
                         Surface(
                             color = accent.copy(alpha = 0.14f),
-                            shape = RoundedCornerShape(12.dp),
+                            shape = NeonTokens.ShapeMedium,
                             border = androidx.compose.foundation.BorderStroke(1.dp, accent.copy(alpha = 0.65f)),
                             modifier = Modifier
-                                .clip(RoundedCornerShape(12.dp))
+                                .clip(NeonTokens.ShapeMedium)
                                 .clickable { onSpinCustomList(customList.id) }
                                 .testTag("filter_custom_list_${customList.id}")
                         ) {
@@ -308,7 +309,7 @@ fun FilterScreen(
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 if (com.example.data.repository.SmartWheelLists.isSmart(customList.id)) {
-                                    Text(text = customList.emoji, fontSize = 14.sp)
+                                    Text(text = customList.emoji, fontSize = NeonTokens.TextBody)
                                 } else {
                                     com.example.ui.components.FilmIconView(
                                         icon = com.example.ui.components.filmIconForList(customList),
@@ -319,13 +320,13 @@ fun FilterScreen(
                                 Column {
                                     Text(
                                         text = customList.name,
-                                        fontSize = 12.sp,
+                                        fontSize = NeonTokens.TextCaption,
                                         fontWeight = FontWeight.Bold,
                                         color = TextPrimary
                                     )
                                     Text(
                                         text = "${customList.movies.size} ${customList.movies.contentNoun()} • Çevir",
-                                        fontSize = 10.sp,
+                                        fontSize = NeonTokens.TextMicro,
                                         color = accent,
                                         fontWeight = FontWeight.SemiBold
                                     )
@@ -352,7 +353,7 @@ fun FilterScreen(
                 },
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(14.dp))
+                    .clip(NeonTokens.ShapeMedium)
                     .testTag("filter_mode_tabs")
             ) {
                 Tab(
@@ -364,7 +365,7 @@ fun FilterScreen(
                             text = "Hızlı Mod (10 Sn) ⚡",
                             fontWeight = if (!isAdvancedFilterMode) FontWeight.Bold else FontWeight.Normal,
                             color = if (!isAdvancedFilterMode) PopcornGold else TextSecondary,
-                            fontSize = 13.sp
+                            fontSize = NeonTokens.TextBody
                         )
                     }
                 )
@@ -377,7 +378,7 @@ fun FilterScreen(
                             text = "Tür, Yıl & Puan 🎯",
                             fontWeight = if (isAdvancedFilterMode) FontWeight.Bold else FontWeight.Normal,
                             color = if (isAdvancedFilterMode) PopcornGold else TextSecondary,
-                            fontSize = 13.sp
+                            fontSize = NeonTokens.TextBody
                         )
                     }
                 )
@@ -414,7 +415,7 @@ fun FilterScreen(
             item {
                 Text(
                     text = "1. Bu Akşamki Modumuz Ne?",
-                    fontSize = 16.sp,
+                    fontSize = NeonTokens.TextBodyLarge,
                     fontWeight = FontWeight.Bold,
                     color = TextPrimary,
                     modifier = Modifier.fillMaxWidth()
@@ -430,12 +431,12 @@ fun FilterScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(vertical = 5.dp)
-                        .clip(RoundedCornerShape(16.dp))
+                        .clip(NeonTokens.ShapeLarge)
                         .clickable { onToggleMood(mood.id) }
                         .border(
                             1.5.dp,
                             if (isSelected) PopcornGold else CinemaBorder,
-                            RoundedCornerShape(16.dp)
+                            NeonTokens.ShapeLarge
                         )
                         .testTag("mood_card_${mood.id}"),
                     colors = CardDefaults.cardColors(
@@ -453,14 +454,14 @@ fun FilterScreen(
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
                                 text = mood.label,
-                                fontSize = 15.sp,
+                                fontSize = NeonTokens.TextBodyLarge,
                                 fontWeight = FontWeight.Bold,
                                 color = if (isSelected) PopcornGold else TextPrimary
                             )
                             Spacer(modifier = Modifier.height(2.dp))
                             Text(
                                 text = mood.description,
-                                fontSize = 12.sp,
+                                fontSize = NeonTokens.TextCaption,
                                 color = TextSecondary
                             )
                         }
@@ -491,7 +492,7 @@ fun FilterScreen(
 
             Text(
                 text = if (isAdvancedFilterMode) "Platform Filtresi (Açık Olanlar)" else "2. Hangi Platformlar Açık?",
-                fontSize = 16.sp,
+                fontSize = NeonTokens.TextBodyLarge,
                 fontWeight = FontWeight.Bold,
                 color = TextPrimary,
                 modifier = Modifier.fillMaxWidth()
@@ -508,13 +509,13 @@ fun FilterScreen(
                     val isSelected = activePlatforms.contains(platform.name)
                     Box(
                         modifier = Modifier
-                            .clip(RoundedCornerShape(14.dp))
+                            .clip(NeonTokens.ShapeMedium)
                             .clickable { onTogglePlatform(platform.name) }
                             .background(if (isSelected) CinemaSurfaceVariant else CinemaSurface)
                             .border(
                                 1.5.dp,
                                 if (isSelected) PopcornGold else CinemaBorder,
-                                RoundedCornerShape(14.dp)
+                                NeonTokens.ShapeMedium
                             )
                             .padding(horizontal = 14.dp, vertical = 10.dp)
                             .testTag("platform_chip_${platform.id}")
@@ -523,14 +524,14 @@ fun FilterScreen(
                             // Nötr kısaltma karosu (marka logosu/rengi kullanılmaz)
                             Surface(
                                 color = CinemaTheme.colors.background,
-                                shape = RoundedCornerShape(6.dp),
+                                shape = NeonTokens.ShapeSmall,
                                 border = BorderStroke(1.dp, if (isSelected) PopcornGold.copy(alpha = 0.6f) else CinemaBorder),
                                 modifier = Modifier.size(width = 30.dp, height = 24.dp)
                             ) {
                                 Box(contentAlignment = Alignment.Center) {
                                     Text(
                                         text = platform.iconName,
-                                        fontSize = 9.sp,
+                                        fontSize = NeonTokens.TextMicro,
                                         fontWeight = FontWeight.Black,
                                         color = if (isSelected) PopcornGold else TextSecondary,
                                         maxLines = 1
@@ -540,7 +541,7 @@ fun FilterScreen(
                             Spacer(modifier = Modifier.width(8.dp))
                             Text(
                                 text = platform.name,
-                                fontSize = 13.sp,
+                                fontSize = NeonTokens.TextBody,
                                 fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
                                 color = if (isSelected) PopcornGold else TextPrimary
                             )
@@ -558,10 +559,10 @@ fun FilterScreen(
                     .border(
                         1.dp,
                         if (selectedAudioOptions.isNotEmpty()) ElectricCyan else CinemaBorder,
-                        RoundedCornerShape(18.dp)
+                        NeonTokens.ShapeLarge
                     )
                     .testTag("audio_filter_section"),
-                shape = RoundedCornerShape(18.dp),
+                shape = NeonTokens.ShapeLarge,
                 colors = CardDefaults.cardColors(containerColor = CinemaSurface)
             ) {
                 Column(
@@ -576,13 +577,13 @@ fun FilterScreen(
                     ) {
                         Text(
                             text = "🎧 Dil & Altyazı Seçeneği",
-                            fontSize = 14.sp,
+                            fontSize = NeonTokens.TextBody,
                             fontWeight = FontWeight.Bold,
                             color = TextPrimary
                         )
                         Text(
                             text = if (selectedAudioOptions.isEmpty()) "Tümü açık" else "${selectedAudioOptions.size} seçenek",
-                            fontSize = 11.sp,
+                            fontSize = NeonTokens.TextLabel,
                             fontWeight = FontWeight.SemiBold,
                             color = if (selectedAudioOptions.isEmpty()) TextMuted else ElectricCyan
                         )
@@ -590,7 +591,7 @@ fun FilterScreen(
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
                         text = "Filmleri Türkçe dublaj veya Türkçe altyazı tercihine göre filtrele",
-                        fontSize = 11.sp,
+                        fontSize = NeonTokens.TextLabel,
                         color = TextSecondary
                     )
                     Spacer(modifier = Modifier.height(10.dp))
@@ -602,20 +603,20 @@ fun FilterScreen(
                         val isAllAudio = selectedAudioOptions.isEmpty()
                         Box(
                             modifier = Modifier
-                                .clip(RoundedCornerShape(12.dp))
+                                .clip(NeonTokens.ShapeMedium)
                                 .clickable { onClearAudioOptions() }
                                 .background(if (isAllAudio) CinemaTheme.colors.selectedChipFill else CinemaSurfaceVariant)
                                 .border(
                                     1.dp,
                                     if (isAllAudio) ElectricCyan else CinemaBorder,
-                                    RoundedCornerShape(12.dp)
+                                    NeonTokens.ShapeMedium
                                 )
                                 .padding(horizontal = 12.dp, vertical = 10.dp)
                                 .testTag("audio_chip_all")
                         ) {
                             Text(
                                 text = "✨ Tümü",
-                                fontSize = 12.sp,
+                                fontSize = NeonTokens.TextCaption,
                                 fontWeight = if (isAllAudio) FontWeight.Bold else FontWeight.Medium,
                                 color = if (isAllAudio) ElectricCyan else TextSecondary
                             )
@@ -626,19 +627,19 @@ fun FilterScreen(
                             val emoji = if (option == AudioLanguageOption.DUBBED) "🎙️" else "💬"
                             Box(
                                 modifier = Modifier
-                                    .clip(RoundedCornerShape(12.dp))
+                                    .clip(NeonTokens.ShapeMedium)
                                     .clickable { onToggleAudioOption(option.id) }
                                     .background(if (selected) CinemaTheme.colors.selectedChipFill else CinemaSurfaceVariant)
                                     .border(
                                         1.2.dp,
                                         if (selected) PopcornGold else CinemaBorder,
-                                        RoundedCornerShape(12.dp)
+                                        NeonTokens.ShapeMedium
                                     )
                                     .padding(horizontal = 12.dp, vertical = 10.dp)
                                     .testTag("audio_chip_${option.id}")
                             ) {
                                 Row(verticalAlignment = Alignment.CenterVertically) {
-                                    Text(text = "$emoji ${option.label}", fontSize = 12.sp, fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium, color = if (selected) PopcornGold else TextPrimary)
+                                    Text(text = "$emoji ${option.label}", fontSize = NeonTokens.TextCaption, fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium, color = if (selected) PopcornGold else TextPrimary)
                                     if (selected) {
                                         Spacer(modifier = Modifier.width(4.dp))
                                         Icon(
@@ -666,13 +667,13 @@ fun FilterScreen(
                     .height(56.dp)
                     .testTag("filter_spin_selected_button"),
                 colors = ButtonDefaults.buttonColors(containerColor = PopcornGold),
-                shape = RoundedCornerShape(16.dp)
+                shape = NeonTokens.ShapeLarge
             ) {
                 Text(
                     text = "▶ Seçtiklerimle Çarkı Çevir • ${eligibleMovies.size} ${eligibleMovies.contentNoun()}",
                     color = Color.White,
                     fontWeight = FontWeight.Black,
-                    fontSize = 15.sp,
+                    fontSize = NeonTokens.TextBodyLarge,
                     maxLines = 1
                 )
             }
@@ -686,10 +687,10 @@ fun FilterScreen(
                     .border(
                         1.dp,
                         Brush.horizontalGradient(listOf(PopcornGold.copy(alpha = 0.65f), NeonPurple.copy(alpha = 0.65f))),
-                        RoundedCornerShape(18.dp)
+                        NeonTokens.ShapeLarge
                     )
                     .testTag("other_cult_category_section"),
-                shape = RoundedCornerShape(18.dp),
+                shape = NeonTokens.ShapeLarge,
                 colors = CardDefaults.cardColors(containerColor = CinemaSurface)
             ) {
                 Column(
@@ -705,23 +706,23 @@ fun FilterScreen(
                         Column(modifier = Modifier.weight(1f).padding(end = 8.dp)) {
                             Text(
                                 text = "🏛️ Diğer: Kült & Çok İzlenenler",
-                                fontSize = 14.sp,
+                                fontSize = NeonTokens.TextBody,
                                 fontWeight = FontWeight.ExtraBold,
                                 color = PopcornGold
                             )
                             Text(
                                 text = "Platformlarda yer almasa da tüm zamanların efsane yapımları",
-                                fontSize = 11.sp,
+                                fontSize = NeonTokens.TextLabel,
                                 color = TextSecondary
                             )
                         }
                         Surface(
                             color = PopcornGold.copy(alpha = 0.16f),
-                            shape = RoundedCornerShape(8.dp)
+                            shape = NeonTokens.ShapeSmall
                         ) {
                             Text(
                                 text = "${cultOtherMovies.size} Film",
-                                fontSize = 11.sp,
+                                fontSize = NeonTokens.TextLabel,
                                 fontWeight = FontWeight.Bold,
                                 color = PopcornGold,
                                 modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
@@ -739,11 +740,11 @@ fun FilterScreen(
                                 Card(
                                     modifier = Modifier
                                         .width(126.dp)
-                                        .clip(RoundedCornerShape(14.dp))
+                                        .clip(NeonTokens.ShapeMedium)
                                         .clickable { onQuickSelectCultMovie(movie) }
-                                        .border(1.dp, CinemaBorder, RoundedCornerShape(14.dp))
+                                        .border(1.dp, CinemaBorder, NeonTokens.ShapeMedium)
                                         .testTag("cult_movie_card_${movie.id}"),
-                                    shape = RoundedCornerShape(14.dp),
+                                    shape = NeonTokens.ShapeMedium,
                                     colors = CardDefaults.cardColors(containerColor = CinemaSurfaceVariant)
                                 ) {
                                     Column(modifier = Modifier.padding(8.dp)) {
@@ -762,7 +763,7 @@ fun FilterScreen(
                                         Spacer(modifier = Modifier.height(6.dp))
                                         Text(
                                             text = movie.title,
-                                            fontSize = 12.sp,
+                                            fontSize = NeonTokens.TextCaption,
                                             fontWeight = FontWeight.Bold,
                                             color = TextPrimary,
                                             maxLines = 1,
@@ -770,13 +771,13 @@ fun FilterScreen(
                                         )
                                         Text(
                                             text = "${movie.year} • ★${movie.imdb}",
-                                            fontSize = 10.sp,
+                                            fontSize = NeonTokens.TextMicro,
                                             fontWeight = FontWeight.SemiBold,
                                             color = PopcornGold
                                         )
                                         Text(
                                             text = if (movie.platforms.contains("Diğer")) "Platformsuz • Kült" else movie.platforms.firstOrNull().orEmpty(),
-                                            fontSize = 9.sp,
+                                            fontSize = NeonTokens.TextMicro,
                                             color = ElectricCyan,
                                             maxLines = 1,
                                             overflow = TextOverflow.Ellipsis
@@ -792,7 +793,7 @@ fun FilterScreen(
                     Button(
                         onClick = onSpinCultOtherClick,
                         colors = ButtonDefaults.buttonColors(containerColor = CinemaTheme.colors.selectedChipFill),
-                        shape = RoundedCornerShape(12.dp),
+                        shape = NeonTokens.ShapeMedium,
                         border = androidx.compose.foundation.BorderStroke(1.dp, PopcornGold),
                         modifier = Modifier
                             .fillMaxWidth()
@@ -801,7 +802,7 @@ fun FilterScreen(
                     ) {
                         Text(
                             text = "Kült Seçkiyi Çarka Al 🎡",
-                            fontSize = 13.sp,
+                            fontSize = NeonTokens.TextBody,
                             fontWeight = FontWeight.Bold,
                             color = PopcornGold
                         )
@@ -816,13 +817,13 @@ fun FilterScreen(
                 Card(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(18.dp))
+                        .clip(NeonTokens.ShapeLarge)
                         .border(
                             1.dp,
                             if (activeNarrowingCount > 0 || showQuickNarrowFilters) NeonPurple else CinemaBorder,
-                            RoundedCornerShape(18.dp)
+                            NeonTokens.ShapeLarge
                         ),
-                    shape = RoundedCornerShape(18.dp),
+                    shape = NeonTokens.ShapeLarge,
                     colors = CardDefaults.cardColors(containerColor = CinemaSurface)
                 ) {
                     Column(modifier = Modifier.fillMaxWidth()) {
@@ -857,7 +858,7 @@ fun FilterScreen(
                                     Row(verticalAlignment = Alignment.CenterVertically) {
                                         Text(
                                             text = "Seçimi Daralt: Tür • Yıl • Puan",
-                                            fontSize = 14.sp,
+                                            fontSize = NeonTokens.TextBody,
                                             fontWeight = FontWeight.Bold,
                                             color = TextPrimary
                                         )
@@ -869,7 +870,7 @@ fun FilterScreen(
                                             ) {
                                                 Text(
                                                     text = "$activeNarrowingCount",
-                                                    fontSize = 10.sp,
+                                                    fontSize = NeonTokens.TextMicro,
                                                     fontWeight = FontWeight.Black,
                                                     color = Color.Black,
                                                     modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
@@ -883,7 +884,7 @@ fun FilterScreen(
                                         } else {
                                             "Opsiyonel: Havuzu tür, dönem veya puanla daralt"
                                         },
-                                        fontSize = 11.sp,
+                                        fontSize = NeonTokens.TextLabel,
                                         color = if (narrowingSummaryParts.isNotEmpty()) ElectricCyan else TextSecondary
                                     )
                                 }
@@ -934,7 +935,7 @@ fun FilterScreen(
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(20.dp))
+                    .clip(NeonTokens.ShapeLarge)
                     .background(
                         Brush.horizontalGradient(
                             listOf(
@@ -946,7 +947,7 @@ fun FilterScreen(
                     .border(
                         1.dp,
                         Brush.horizontalGradient(listOf(NeonPurple, ElectricCyan)),
-                        RoundedCornerShape(20.dp)
+                        NeonTokens.ShapeLarge
                     )
                     .padding(16.dp)
             ) {
@@ -967,7 +968,7 @@ fun FilterScreen(
                             Text(
                                 text = if (isAdvancedFilterMode) "FİLTRELENEN HAVUZ"
                                 else "HAZIR HAVUZ",
-                                fontSize = 11.sp,
+                                fontSize = NeonTokens.TextLabel,
                                 fontWeight = FontWeight.Bold,
                                 color = ElectricCyan,
                                 letterSpacing = 1.sp
@@ -976,7 +977,7 @@ fun FilterScreen(
                         Spacer(modifier = Modifier.height(4.dp))
                         Text(
                             text = "${eligibleMovies.size} ${eligibleMovies.contentNoun()} Çarka Eklendi 🎡",
-                            fontSize = 16.sp,
+                            fontSize = NeonTokens.TextBodyLarge,
                             fontWeight = FontWeight.ExtraBold,
                             color = PopcornGold,
                             modifier = Modifier.testTag("pool_summary_count")
@@ -988,7 +989,7 @@ fun FilterScreen(
                                 isAdvancedFilterMode -> "Kriterlerinize tam uyan seçki"
                                 else -> "Kavgasız, adil ve sürprizli!"
                             } + if (watchedMovieIds.isNotEmpty()) " • ${watchedMovieIds.size} izlenen hariç" else "",
-                            fontSize = 11.sp,
+                            fontSize = NeonTokens.TextLabel,
                             color = if (!isExactMatch) PopcornGold else TextSecondary
                         )
                     }
@@ -999,13 +1000,13 @@ fun FilterScreen(
                             .height(48.dp)
                             .testTag("launch_wheel_button"),
                         colors = ButtonDefaults.buttonColors(containerColor = PopcornGold),
-                        shape = RoundedCornerShape(14.dp)
+                        shape = NeonTokens.ShapeMedium
                     ) {
                         Text(
                             text = "Çarkı Aç 🎯",
                             color = Color.Black,
                             fontWeight = FontWeight.Bold,
-                            fontSize = 14.sp
+                            fontSize = NeonTokens.TextBody
                         )
                     }
                 }
@@ -1030,7 +1031,7 @@ private fun ContentKindSelector(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .background(CinemaSurface, RoundedCornerShape(14.dp))
+            .background(CinemaSurface, NeonTokens.ShapeMedium)
             .padding(4.dp)
             .testTag("content_kind_selector"),
         horizontalArrangement = Arrangement.spacedBy(4.dp)
@@ -1042,7 +1043,7 @@ private fun ContentKindSelector(
                 modifier = Modifier
                     .weight(1f)
                     .height(40.dp)
-                    .clip(RoundedCornerShape(10.dp))
+                    .clip(NeonTokens.ShapeSmall)
                     .background(if (isSelected) PopcornGold else Color.Transparent)
                     .clickable(onClickLabel = "${option.label} göster") { onSelect(option) }
                     .testTag("content_kind_${option.id}")
@@ -1053,7 +1054,7 @@ private fun ContentKindSelector(
                         com.example.data.model.ContentKindFilter.MOVIES -> "Film"
                         com.example.data.model.ContentKindFilter.SERIES -> "Dizi"
                     },
-                    fontSize = 13.sp,
+                    fontSize = NeonTokens.TextBody,
                     fontWeight = if (isSelected) FontWeight.Black else FontWeight.SemiBold,
                     color = if (isSelected) MaterialTheme.colorScheme.onPrimary else TextSecondary
                 )

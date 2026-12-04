@@ -51,7 +51,7 @@ fun PosterRail(
             if (seeAllLabel != null && onSeeAll != null) {
                 Text(
                     text = seeAllLabel,
-                    fontSize = 13.5.sp,
+                    fontSize = NeonTokens.TextBody,
                     fontWeight = FontWeight.SemiBold,
                     color = NeonBrand.FuchsiaGlow,
                     modifier = Modifier

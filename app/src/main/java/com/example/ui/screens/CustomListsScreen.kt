@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.example.ui.theme.NeonTokens
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -155,12 +156,12 @@ fun CustomListsScreen(
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     Surface(
                         color = PopcornGold.copy(alpha = 0.16f),
-                        shape = RoundedCornerShape(8.dp),
+                        shape = NeonTokens.ShapeSmall,
                         border = BorderStroke(1.dp, PopcornGold.copy(alpha = 0.65f))
                     ) {
                         Text(
                             text = "ÖZEL ÇARK LİSTELERİ",
-                            fontSize = 11.sp,
+                            fontSize = NeonTokens.TextLabel,
                             fontWeight = FontWeight.Black,
                             letterSpacing = 1.sp,
                             color = PopcornGold,
@@ -170,7 +171,7 @@ fun CustomListsScreen(
                     Spacer(modifier = Modifier.height(3.dp))
                     Text(
                         text = "${customLists.size} Kategori • Kendi Çarkını Kur",
-                        fontSize = 11.sp,
+                        fontSize = NeonTokens.TextLabel,
                         color = TextSecondary
                     )
                 }
@@ -200,7 +201,7 @@ fun CustomListsScreen(
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(20.dp))
+                    .clip(NeonTokens.ShapeLarge)
                     .background(
                         Brush.linearGradient(
                             listOf(
@@ -212,21 +213,21 @@ fun CustomListsScreen(
                     .border(
                         1.dp,
                         Brush.horizontalGradient(listOf(PopcornGold, ElectricCyan)),
-                        RoundedCornerShape(20.dp)
+                        NeonTokens.ShapeLarge
                     )
                     .padding(16.dp)
             ) {
                 Column {
                     Text(
                         text = "Kendi Temalı Çarkını Oluştur 🎡",
-                        fontSize = 16.sp,
+                        fontSize = NeonTokens.TextBodyLarge,
                         fontWeight = FontWeight.Black,
                         color = TextPrimary
                     )
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
                         text = "Korku Gecesi, Aile Dostu, Klasikler veya tamamen kendi belirlediğin filmlerden oluşan özel çark kategorileri kurup tek dokunuşla çevir.",
-                        fontSize = 12.sp,
+                        fontSize = NeonTokens.TextCaption,
                         color = TextSecondary,
                         lineHeight = 17.sp
                     )
@@ -241,7 +242,7 @@ fun CustomListsScreen(
                                 showEditorDialog = true
                             },
                             colors = ButtonDefaults.buttonColors(containerColor = PopcornGold),
-                            shape = RoundedCornerShape(14.dp),
+                            shape = NeonTokens.ShapeMedium,
                             modifier = Modifier
                                 .weight(1.4f)
                                 .height(48.dp)
@@ -256,15 +257,17 @@ fun CustomListsScreen(
                             Spacer(modifier = Modifier.width(6.dp))
                             Text(
                                 text = "Yeni Kategori Ekle",
-                                fontSize = 13.sp,
+                                fontSize = NeonTokens.TextCaption,
                                 fontWeight = FontWeight.Black,
-                                color = MaterialTheme.colorScheme.onPrimary
+                                color = MaterialTheme.colorScheme.onPrimary,
+                                maxLines = 1,
+                                softWrap = false
                             )
                         }
 
                         OutlinedButton(
                             onClick = onRestorePresets,
-                            shape = RoundedCornerShape(14.dp),
+                            shape = NeonTokens.ShapeMedium,
                             border = BorderStroke(1.dp, CinemaBorder),
                             contentPadding = PaddingValues(horizontal = 10.dp),
                             modifier = Modifier
@@ -281,7 +284,7 @@ fun CustomListsScreen(
                             Spacer(modifier = Modifier.width(4.dp))
                             Text(
                                 text = "Hazırlar",
-                                fontSize = 12.sp,
+                                fontSize = NeonTokens.TextCaption,
                                 fontWeight = FontWeight.Bold,
                                 color = ElectricCyan
                             )
@@ -300,7 +303,7 @@ fun CustomListsScreen(
                         .fillMaxWidth()
                         .padding(vertical = 12.dp)
                         .testTag("custom_lists_empty_state"),
-                    shape = RoundedCornerShape(20.dp),
+                    shape = NeonTokens.ShapeLarge,
                     colors = CardDefaults.cardColors(containerColor = CinemaSurface)
                 ) {
                     Column(
@@ -318,14 +321,14 @@ fun CustomListsScreen(
                         Spacer(modifier = Modifier.height(10.dp))
                         Text(
                             text = "Henüz Özel Çark Listen Yok",
-                            fontSize = 16.sp,
+                            fontSize = NeonTokens.TextBodyLarge,
                             fontWeight = FontWeight.Bold,
                             color = TextPrimary
                         )
                         Spacer(modifier = Modifier.height(4.dp))
                         Text(
                             text = "Yukarıdaki butonla kendi özel kategorini oluşturabilir veya hazır kategorileri geri yükleyebilirsin.",
-                            fontSize = 12.sp,
+                            fontSize = NeonTokens.TextCaption,
                             color = TextSecondary
                         )
                     }
@@ -378,10 +381,10 @@ private fun CustomWheelCategoryCard(
             .border(
                 width = 1.2.dp,
                 color = accent.copy(alpha = 0.55f),
-                shape = RoundedCornerShape(20.dp)
+                shape = NeonTokens.ShapeLarge
             )
             .testTag("custom_list_card_${customList.id}"),
-        shape = RoundedCornerShape(20.dp),
+        shape = NeonTokens.ShapeLarge,
         colors = CardDefaults.cardColors(containerColor = CinemaSurface)
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
@@ -404,7 +407,7 @@ private fun CustomWheelCategoryCard(
                     ) {
                         Text(
                             text = customList.name,
-                            fontSize = 16.sp,
+                            fontSize = NeonTokens.TextBodyLarge,
                             fontWeight = FontWeight.Black,
                             color = TextPrimary,
                             maxLines = 1,
@@ -413,11 +416,11 @@ private fun CustomWheelCategoryCard(
                         )
                         Surface(
                             color = if (customList.isPreset) accent.copy(alpha = 0.16f) else ElectricCyan.copy(alpha = 0.16f),
-                            shape = RoundedCornerShape(6.dp)
+                            shape = NeonTokens.ShapeSmall
                         ) {
                             Text(
                                 text = if (customList.isPreset) "HAZIR" else "ÖZEL",
-                                fontSize = 9.sp,
+                                fontSize = NeonTokens.TextMicro,
                                 fontWeight = FontWeight.Black,
                                 color = if (customList.isPreset) accent else ElectricCyan,
                                 modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
@@ -429,7 +432,7 @@ private fun CustomWheelCategoryCard(
                     Text(
                         text = "${customList.movies.size} Film" +
                             if (customList.description.isNotBlank()) " • ${customList.description}" else "",
-                        fontSize = 12.sp,
+                        fontSize = NeonTokens.TextCaption,
                         color = TextSecondary,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis
@@ -462,7 +465,7 @@ private fun CustomWheelCategoryCard(
                 items(customList.movies, key = { "${customList.id}_${it.id}" }) { movie ->
                     Surface(
                         color = CinemaSurfaceVariant,
-                        shape = RoundedCornerShape(10.dp),
+                        shape = NeonTokens.ShapeSmall,
                         border = BorderStroke(1.dp, CinemaBorder)
                     ) {
                         Row(
@@ -486,7 +489,7 @@ private fun CustomWheelCategoryCard(
                             Column {
                                 Text(
                                     text = movie.title,
-                                    fontSize = 11.sp,
+                                    fontSize = NeonTokens.TextLabel,
                                     fontWeight = FontWeight.Bold,
                                     color = TextPrimary,
                                     maxLines = 1,
@@ -494,7 +497,7 @@ private fun CustomWheelCategoryCard(
                                 )
                                 Text(
                                     text = "★ ${movie.imdb} • ${movie.year}",
-                                    fontSize = 10.sp,
+                                    fontSize = NeonTokens.TextMicro,
                                     color = PopcornGold
                                 )
                             }
@@ -514,7 +517,7 @@ private fun CustomWheelCategoryCard(
                     onClick = onSpinClick,
                     enabled = customList.movies.isNotEmpty(),
                     colors = ButtonDefaults.buttonColors(containerColor = PopcornGold),
-                    shape = RoundedCornerShape(14.dp),
+                    shape = NeonTokens.ShapeMedium,
                     modifier = Modifier
                         .weight(1.4f)
                         .height(48.dp)
@@ -529,7 +532,7 @@ private fun CustomWheelCategoryCard(
                     Spacer(modifier = Modifier.width(6.dp))
                     Text(
                         text = "Bu Listeyi Çevir",
-                        fontSize = 13.sp,
+                        fontSize = NeonTokens.TextBody,
                         fontWeight = FontWeight.Black,
                         color = MaterialTheme.colorScheme.onPrimary
                     )
@@ -537,7 +540,7 @@ private fun CustomWheelCategoryCard(
 
                 OutlinedButton(
                     onClick = onEditClick,
-                    shape = RoundedCornerShape(14.dp),
+                    shape = NeonTokens.ShapeMedium,
                     border = BorderStroke(1.dp, accent.copy(alpha = 0.7f)),
                     modifier = Modifier
                         .weight(0.9f)
@@ -553,7 +556,7 @@ private fun CustomWheelCategoryCard(
                     Spacer(modifier = Modifier.width(4.dp))
                     Text(
                         text = "Düzenle",
-                        fontSize = 12.sp,
+                        fontSize = NeonTokens.TextCaption,
                         fontWeight = FontWeight.Bold,
                         color = accent
                     )
@@ -614,10 +617,10 @@ private fun CustomWheelListEditorDialog(
                 .border(
                     width = 1.5.dp,
                     brush = Brush.linearGradient(listOf(PopcornGold, ElectricCyan, NeonPink)),
-                    shape = RoundedCornerShape(24.dp)
+                    shape = NeonTokens.ShapeSheet
                 )
                 .testTag("custom_list_editor_dialog"),
-            shape = RoundedCornerShape(24.dp),
+            shape = NeonTokens.ShapeSheet,
             colors = CardDefaults.cardColors(containerColor = CinemaSurface)
         ) {
             LazyColumn(
@@ -636,7 +639,7 @@ private fun CustomWheelListEditorDialog(
                     ) {
                         Text(
                             text = if (initialList == null) "Yeni Çark Kategorisi" else "Kategoriyi Düzenle",
-                            fontSize = 17.sp,
+                            fontSize = NeonTokens.TextTitleSmall,
                             fontWeight = FontWeight.Black,
                             color = TextPrimary
                         )
@@ -692,7 +695,7 @@ private fun CustomWheelListEditorDialog(
                 item {
                     Text(
                         text = "Simge & Renk Seç",
-                        fontSize = 12.sp,
+                        fontSize = NeonTokens.TextCaption,
                         fontWeight = FontWeight.Bold,
                         color = TextSecondary
                     )
@@ -717,7 +720,7 @@ private fun CustomWheelListEditorDialog(
                                     .testTag("custom_list_emoji_$idx")
                             ) {
                                 Box(contentAlignment = Alignment.Center) {
-                                    Text(text = emoji, fontSize = 18.sp)
+                                    Text(text = emoji, fontSize = NeonTokens.TextTitleSmall)
                                 }
                             }
                         }
@@ -749,7 +752,7 @@ private fun CustomWheelListEditorDialog(
                     // Add custom movie title inline (beyond built-in catalog)
                     Text(
                         text = "Listeye Özel Film Adı Ekle",
-                        fontSize = 12.sp,
+                        fontSize = NeonTokens.TextCaption,
                         fontWeight = FontWeight.Bold,
                         color = ElectricCyan
                     )
@@ -790,7 +793,7 @@ private fun CustomWheelListEditorDialog(
                             },
                             enabled = customMovieTitleInput.trim().isNotEmpty(),
                             colors = ButtonDefaults.buttonColors(containerColor = ElectricCyan),
-                            shape = RoundedCornerShape(12.dp),
+                            shape = NeonTokens.ShapeMedium,
                             contentPadding = PaddingValues(horizontal = 12.dp),
                             modifier = Modifier
                                 .height(52.dp)
@@ -805,7 +808,7 @@ private fun CustomWheelListEditorDialog(
                             Spacer(modifier = Modifier.width(4.dp))
                             Text(
                                 text = "Ekle",
-                                fontSize = 12.sp,
+                                fontSize = NeonTokens.TextCaption,
                                 fontWeight = FontWeight.Black,
                                 color = CinemaTheme.colors.onAccentTeal
                             )
@@ -833,7 +836,7 @@ private fun CustomWheelListEditorDialog(
                                     ) {
                                         Text(
                                             text = "✨ ${customMov.title}",
-                                            fontSize = 11.sp,
+                                            fontSize = NeonTokens.TextLabel,
                                             fontWeight = FontWeight.Bold,
                                             color = TextPrimary
                                         )
@@ -859,14 +862,14 @@ private fun CustomWheelListEditorDialog(
                     ) {
                         Text(
                             text = "Katalogdan Film Seç (${selectedMovies.size} seçili)",
-                            fontSize = 12.sp,
+                            fontSize = NeonTokens.TextCaption,
                             fontWeight = FontWeight.Bold,
                             color = PopcornGold
                         )
                         if (selectedMovies.size < 2) {
                             Text(
                                 text = "En az 2 film seçin",
-                                fontSize = 11.sp,
+                                fontSize = NeonTokens.TextLabel,
                                 color = VetoRed,
                                 fontWeight = FontWeight.SemiBold
                             )
@@ -901,14 +904,14 @@ private fun CustomWheelListEditorDialog(
                     val isChecked = selectedMovies.any { it.id == movie.id }
                     Surface(
                         color = if (isChecked) EmeraldGreen.copy(alpha = 0.14f) else CinemaSurfaceVariant,
-                        shape = RoundedCornerShape(12.dp),
+                        shape = NeonTokens.ShapeMedium,
                         border = BorderStroke(
                             1.dp,
                             if (isChecked) EmeraldGreen else CinemaBorder
                         ),
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clip(RoundedCornerShape(12.dp))
+                            .clip(NeonTokens.ShapeMedium)
                             .clickable {
                                 if (isChecked) {
                                     selectedMovies.removeAll { it.id == movie.id }
@@ -927,7 +930,7 @@ private fun CustomWheelListEditorDialog(
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(
                                     text = movie.title,
-                                    fontSize = 13.sp,
+                                    fontSize = NeonTokens.TextBody,
                                     fontWeight = FontWeight.Bold,
                                     color = TextPrimary,
                                     maxLines = 1,
@@ -935,7 +938,7 @@ private fun CustomWheelListEditorDialog(
                                 )
                                 Text(
                                     text = "${movie.year} • ${movie.genre}",
-                                    fontSize = 11.sp,
+                                    fontSize = NeonTokens.TextLabel,
                                     color = TextSecondary,
                                     maxLines = 1
                                 )
@@ -950,7 +953,7 @@ private fun CustomWheelListEditorDialog(
                                 Spacer(modifier = Modifier.width(3.dp))
                                 Text(
                                     text = "${movie.imdb}",
-                                    fontSize = 11.sp,
+                                    fontSize = NeonTokens.TextLabel,
                                     fontWeight = FontWeight.Bold,
                                     color = PopcornGold
                                 )
@@ -998,7 +1001,7 @@ private fun CustomWheelListEditorDialog(
                         },
                         enabled = canSave,
                         colors = ButtonDefaults.buttonColors(containerColor = PopcornGold),
-                        shape = RoundedCornerShape(14.dp),
+                        shape = NeonTokens.ShapeMedium,
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(50.dp)
@@ -1006,7 +1009,7 @@ private fun CustomWheelListEditorDialog(
                     ) {
                         Text(
                             text = if (initialList == null) "Özel Çark Listesini Kaydet ✅" else "Değişiklikleri Kaydet ✅",
-                            fontSize = 14.sp,
+                            fontSize = NeonTokens.TextBody,
                             fontWeight = FontWeight.Black,
                             color = MaterialTheme.colorScheme.onPrimary
                         )

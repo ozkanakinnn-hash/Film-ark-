@@ -1,5 +1,7 @@
 package com.example.ui.components
 
+import com.example.ui.theme.NeonBrand
+import com.example.ui.theme.NeonTokens
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -73,7 +75,7 @@ fun NoirPrimaryButton(
     danger: Boolean = false
 ) {
     val colors = CinemaTheme.colors
-    val shape = RoundedCornerShape(18.dp)
+    val shape = NeonTokens.ShapeLarge
     val press = rememberPressSource()
     val accent = if (danger) colors.velvetCrimson else colors.marqueeGold
     val container = if (enabled) accent else colors.surfaceVariant
@@ -100,7 +102,7 @@ fun NoirPrimaryButton(
             Icon(icon, contentDescription = null, tint = content, modifier = Modifier.size(20.dp))
             Spacer(Modifier.width(10.dp))
         }
-        Text(text = text, color = content, fontSize = 16.sp, fontWeight = FontWeight.Bold, maxLines = 1)
+        Text(text = text, color = content, fontSize = NeonTokens.TextBodyLarge, fontWeight = FontWeight.Bold, maxLines = 1)
     }
 }
 
@@ -115,7 +117,7 @@ fun NoirSecondaryButton(
     contentColor: Color = CinemaTheme.colors.textPrimary
 ) {
     val colors = CinemaTheme.colors
-    val shape = RoundedCornerShape(16.dp)
+    val shape = NeonTokens.ShapeLarge
     val press = rememberPressSource()
     Row(
         modifier = modifier
@@ -133,7 +135,7 @@ fun NoirSecondaryButton(
             Icon(icon, contentDescription = null, tint = contentColor, modifier = Modifier.size(19.dp))
             Spacer(Modifier.width(8.dp))
         }
-        Text(text = text, color = contentColor, fontSize = 14.5.sp, fontWeight = FontWeight.Bold, maxLines = 1)
+        Text(text = text, color = contentColor, fontSize = NeonTokens.TextBody, fontWeight = FontWeight.Bold, maxLines = 1)
     }
 }
 
@@ -193,7 +195,7 @@ fun NoirChip(
     ) {
         Text(
             text = label,
-            fontSize = 13.5.sp,
+            fontSize = NeonTokens.TextBody,
             fontWeight = FontWeight.SemiBold,
             color = if (selected) colors.background else colors.textSecondary,
             maxLines = 1
@@ -300,7 +302,7 @@ fun NoirGoldTag(text: String, modifier: Modifier = Modifier, withLogo: Boolean =
             Image(painterResource(R.drawable.brand_mark), contentDescription = null, modifier = Modifier.height(14.dp))
             Spacer(Modifier.width(6.dp))
         }
-        Text(text = text, color = if (onImage) Color(0xFFFF5C8A) else colors.marqueeGold, fontSize = 12.5.sp, fontWeight = FontWeight.Bold)
+        Text(text = text, color = if (onImage) Color(0xFFFF5C8A) else colors.marqueeGold, fontSize = NeonTokens.TextCaption, fontWeight = FontWeight.Bold)
     }
 }
 
@@ -339,7 +341,7 @@ fun NoirBottomBar(items: List<NoirNavItem>, modifier: Modifier = Modifier) {
                 androidx.compose.foundation.layout.Column(
                     modifier = Modifier
                         .weight(1f)
-                        .clip(RoundedCornerShape(16.dp))
+                        .clip(NeonTokens.ShapeLarge)
                         .clickable(role = Role.Tab, onClick = item.onClick)
                         .semantics { selected = item.selected }
                         .padding(vertical = 6.dp)
@@ -348,7 +350,7 @@ fun NoirBottomBar(items: List<NoirNavItem>, modifier: Modifier = Modifier) {
                 ) {
                     Icon(item.icon, contentDescription = null, tint = tint, modifier = Modifier.size(24.dp))
                     Spacer(Modifier.height(4.dp))
-                    Text(item.label, color = tint, fontSize = 11.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
+                    Text(item.label, color = tint, fontSize = NeonTokens.TextLabel, fontWeight = FontWeight.SemiBold, maxLines = 1)
                     Spacer(Modifier.height(3.dp))
                     Box(
                         modifier = Modifier

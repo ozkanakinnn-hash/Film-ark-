@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.example.ui.theme.NeonTokens
 import com.example.ui.components.NoirGoldTag
 import com.example.ui.components.NoirIconButton
 import com.example.ui.components.NoirPrimaryButton
@@ -322,21 +323,21 @@ fun WheelScreen(
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
                             verticalArrangement = Arrangement.spacedBy(4.dp)
                         ) {
-                            Text("★ ${selectedMovie.imdb}", color = colors.marqueeGold, fontWeight = FontWeight.Bold, fontSize = 14.sp)
-                            Text("·", color = colors.textMuted, fontSize = 14.sp)
-                            Text("${selectedMovie.year}", color = colors.textSecondary, fontSize = 14.sp)
-                            Text("·", color = colors.textMuted, fontSize = 14.sp)
+                            Text("★ ${selectedMovie.imdb}", color = colors.marqueeGold, fontWeight = FontWeight.Bold, fontSize = NeonTokens.TextBody)
+                            Text("·", color = colors.textMuted, fontSize = NeonTokens.TextBody)
+                            Text("${selectedMovie.year}", color = colors.textSecondary, fontSize = NeonTokens.TextBody)
+                            Text("·", color = colors.textMuted, fontSize = NeonTokens.TextBody)
                             Text(
                                 if (selectedMovie.isSeries) "Dizi · ${selectedMovie.durationLabel()}" else "${selectedMovie.durationMins} dk",
-                                color = colors.textSecondary, fontSize = 14.sp
+                                color = colors.textSecondary, fontSize = NeonTokens.TextBody
                             )
-                            Text("·", color = colors.textMuted, fontSize = 14.sp)
-                            Text(selectedMovie.genre, color = colors.textSecondary, fontSize = 14.sp)
+                            Text("·", color = colors.textMuted, fontSize = NeonTokens.TextBody)
+                            Text(selectedMovie.genre, color = colors.textSecondary, fontSize = NeonTokens.TextBody)
                         }
                         Spacer(Modifier.height(12.dp))
                         Text(
                             text = selectedMovie.logline,
-                            fontSize = 14.sp,
+                            fontSize = NeonTokens.TextBody,
                             lineHeight = 21.sp,
                             color = colors.textSecondary
                         )
@@ -346,18 +347,18 @@ fun WheelScreen(
                             verticalArrangement = Arrangement.spacedBy(4.dp)
                         ) {
                             if (selectedMovie.platforms.isNotEmpty()) {
-                                Text("İzle:", color = colors.textMuted, fontSize = 13.sp)
+                                Text("İzle:", color = colors.textMuted, fontSize = NeonTokens.TextBody)
                                 Text(
                                     selectedMovie.platforms.joinToString("  ·  "),
                                     color = colors.textPrimary,
                                     fontWeight = FontWeight.SemiBold,
-                                    fontSize = 13.sp
+                                    fontSize = NeonTokens.TextBody
                                 )
                             }
                             Text(
                                 text = selectedMovie.audioBadgesText(),
                                 color = colors.textMuted,
-                                fontSize = 13.sp,
+                                fontSize = NeonTokens.TextBody,
                                 modifier = Modifier.testTag("wheel_movie_audio_badge")
                             )
                         }
@@ -375,8 +376,8 @@ fun WheelScreen(
                                     modifier = Modifier
                                         .weight(1f)
                                         .height(50.dp)
-                                        .background(colors.filmTeal.copy(alpha = 0.12f), RoundedCornerShape(16.dp))
-                                        .border(1.dp, colors.filmTeal.copy(alpha = 0.45f), RoundedCornerShape(16.dp))
+                                        .background(colors.filmTeal.copy(alpha = 0.12f), NeonTokens.ShapeLarge)
+                                        .border(1.dp, colors.filmTeal.copy(alpha = 0.45f), NeonTokens.ShapeLarge)
                                         .semantics(mergeDescendants = true) {}
                                         .testTag("watched_confirmed_badge"),
                                     horizontalArrangement = Arrangement.Center,
@@ -384,7 +385,7 @@ fun WheelScreen(
                                 ) {
                                     Icon(Icons.Default.CheckCircle, contentDescription = "İzlendi", tint = colors.filmTeal, modifier = Modifier.size(19.dp))
                                     Spacer(Modifier.width(8.dp))
-                                    Text("İzlendi · Çarktan çıkarıldı", color = colors.filmTeal, fontWeight = FontWeight.Bold, fontSize = 14.sp)
+                                    Text("İzlendi · Çarktan çıkarıldı", color = colors.filmTeal, fontWeight = FontWeight.Bold, fontSize = NeonTokens.TextBody)
                                 }
                             } else {
                                 NoirSecondaryButton(
@@ -444,7 +445,7 @@ fun WheelScreen(
                             Text(
                                 text = if (isDecisionLocked) "Karar kilitlendi · İtiraz yok, mısırlar hazır" else "Veto kullanıldı · Bu tur son karar",
                                 color = colors.textMuted,
-                                fontSize = 12.5.sp,
+                                fontSize = NeonTokens.TextCaption,
                                 textAlign = TextAlign.Center,
                                 modifier = Modifier.fillMaxWidth()
                             )
@@ -463,22 +464,22 @@ fun WheelScreen(
                         Column(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .background(colors.surface, RoundedCornerShape(20.dp))
-                                .border(1.dp, colors.border, RoundedCornerShape(20.dp))
+                                .background(colors.surface, NeonTokens.ShapeLarge)
+                                .border(1.dp, colors.border, NeonTokens.ShapeLarge)
                                 .padding(16.dp)
                         ) {
-                            Text("Neden bu ${selectedMovie.kindNoun.lowercase(java.util.Locale.forLanguageTag("tr"))}?", color = colors.marqueeGold, fontWeight = FontWeight.Bold, fontSize = 12.5.sp)
+                            Text("Neden bu ${selectedMovie.kindNoun.lowercase(java.util.Locale.forLanguageTag("tr"))}?", color = colors.marqueeGold, fontWeight = FontWeight.Bold, fontSize = NeonTokens.TextCaption)
                             Spacer(Modifier.height(6.dp))
                             Text(
                                 text = personalReason,
                                 color = colors.textPrimary,
-                                fontSize = 14.sp,
+                                fontSize = NeonTokens.TextBody,
                                 lineHeight = 20.sp,
                                 fontWeight = FontWeight.Medium,
                                 modifier = Modifier.testTag("wheel_why_this_movie")
                             )
                             Spacer(Modifier.height(6.dp))
-                            Text(selectedMovie.whyWatch, color = colors.textSecondary, fontSize = 13.sp, lineHeight = 19.sp)
+                            Text(selectedMovie.whyWatch, color = colors.textSecondary, fontSize = NeonTokens.TextBody, lineHeight = 19.sp)
                         }
                         Spacer(Modifier.height(16.dp))
                         WheelRevealAnimationBanner(movie = selectedMovie)
@@ -530,7 +531,7 @@ fun WheelScreen(
                             )
                             Text(
                                 text = "${movies.size} ${movies.contentNoun().lowercase(java.util.Locale.forLanguageTag("tr"))}",
-                                fontSize = 12.5.sp,
+                                fontSize = NeonTokens.TextCaption,
                                 color = CinemaTheme.colors.textMuted
                             )
                         }
@@ -555,9 +556,9 @@ fun WheelScreen(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .padding(bottom = 12.dp)
-                                .clip(RoundedCornerShape(16.dp))
+                                .clip(NeonTokens.ShapeLarge)
                                 .background(colors.surface)
-                                .border(1.dp, colors.border, RoundedCornerShape(16.dp))
+                                .border(1.dp, colors.border, NeonTokens.ShapeLarge)
                                 .clickable { onOpenCustomLists() }
                                 .semantics(mergeDescendants = true) {}
                                 .padding(horizontal = 14.dp, vertical = 12.dp)
@@ -566,14 +567,14 @@ fun WheelScreen(
                         ) {
                             Text(
                                 text = "${activeCustomList.emoji}  ${activeCustomList.name} · ${movies.size} yapım",
-                                fontSize = 13.5.sp,
+                                fontSize = NeonTokens.TextBody,
                                 fontWeight = FontWeight.SemiBold,
                                 color = colors.textPrimary,
                                 modifier = Modifier.weight(1f),
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis
                             )
-                            Text("Listeler", fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = colors.marqueeGold)
+                            Text("Listeler", fontSize = NeonTokens.TextBody, fontWeight = FontWeight.SemiBold, color = colors.marqueeGold)
                         }
                     }
 
@@ -596,7 +597,7 @@ fun WheelScreen(
                             pills.forEach { label ->
                                 Text(
                                     text = label,
-                                    fontSize = 12.5.sp,
+                                    fontSize = NeonTokens.TextCaption,
                                     fontWeight = FontWeight.SemiBold,
                                     color = colors.textSecondary,
                                     modifier = Modifier
@@ -632,14 +633,14 @@ fun WheelScreen(
                     ) {
                         Icon(Icons.Default.Palette, contentDescription = "Aktif çark teması", tint = colors.textMuted, modifier = Modifier.size(13.dp))
                         Spacer(Modifier.width(6.dp))
-                        Text(wheelTheme.themeLabel, fontSize = 12.sp, color = colors.textMuted)
+                        Text(wheelTheme.themeLabel, fontSize = NeonTokens.TextCaption, color = colors.textMuted)
                     }
 
                     if (isSpinning) {
                         Spacer(Modifier.height(8.dp))
                         Text(
                             text = "Çark dönüyor…",
-                            fontSize = 12.5.sp,
+                            fontSize = NeonTokens.TextCaption,
                             fontWeight = FontWeight.SemiBold,
                             color = colors.marqueeGold,
                             modifier = Modifier
@@ -650,7 +651,7 @@ fun WheelScreen(
                         Spacer(Modifier.height(8.dp))
                         Text(
                             text = "Seçilen: ${selectedMovie.title}",
-                            fontSize = 12.5.sp,
+                            fontSize = NeonTokens.TextCaption,
                             fontWeight = FontWeight.SemiBold,
                             color = colors.marqueeGold,
                             maxLines = 1,
@@ -665,7 +666,7 @@ fun WheelScreen(
                         Spacer(Modifier.height(22.dp))
                         Text(
                             text = if (isSpinning) "Kader dönüyor" else "Hazırsan çevir",
-                            style = MaterialTheme.typography.headlineMedium.copy(fontSize = 26.sp, letterSpacing = (-0.8).sp),
+                            style = MaterialTheme.typography.headlineMedium.copy(fontSize = NeonTokens.TextTitleLarge, letterSpacing = (-0.8).sp),
                             color = colors.textPrimary
                         )
                         Spacer(Modifier.height(6.dp))
@@ -675,7 +676,7 @@ fun WheelScreen(
                                 isVetoedOnce -> "Veto kullanıldı · Bu tur son karar"
                                 else -> "${movies.size} ${movies.contentNoun().lowercase(java.util.Locale.forLanguageTag("tr"))} · Beğenmezsen 1 veto hakkın var"
                             },
-                            fontSize = 14.sp,
+                            fontSize = NeonTokens.TextBody,
                             color = colors.textSecondary,
                             textAlign = TextAlign.Center
                         )
@@ -695,7 +696,7 @@ fun WheelScreen(
                         )
                         if (hasAccelerometer && isShakeEnabled && !isSpinning) {
                             Spacer(Modifier.height(12.dp))
-                            Text("ya da telefonu salla", fontSize = 12.5.sp, color = colors.textMuted)
+                            Text("ya da telefonu salla", fontSize = NeonTokens.TextCaption, color = colors.textMuted)
                         }
                     }
 
@@ -821,9 +822,9 @@ private fun WheelMinImdbFilterBar(
     Card(
         modifier = Modifier
             .fillMaxWidth()
-            .border(1.dp, CinemaBorder, RoundedCornerShape(16.dp))
+            .border(1.dp, CinemaBorder, NeonTokens.ShapeLarge)
             .testTag("wheel_min_imdb_filter_bar"),
-        shape = RoundedCornerShape(16.dp),
+        shape = NeonTokens.ShapeLarge,
         colors = CardDefaults.cardColors(containerColor = CinemaSurface)
     ) {
         Column(
@@ -846,7 +847,7 @@ private fun WheelMinImdbFilterBar(
                     Spacer(modifier = Modifier.width(6.dp))
                     Text(
                         text = "Minimum Puan",
-                        fontSize = 13.sp,
+                        fontSize = NeonTokens.TextBody,
                         fontWeight = FontWeight.Bold,
                         color = TextPrimary
                     )
@@ -854,11 +855,11 @@ private fun WheelMinImdbFilterBar(
 
                 Surface(
                     color = CinemaSurfaceVariant,
-                    shape = RoundedCornerShape(8.dp)
+                    shape = NeonTokens.ShapeSmall
                 ) {
                     Text(
                         text = if (poolTotal > poolCount) "$poolCount/$poolTotal $poolNoun" else "$poolCount $poolNoun",
-                        fontSize = 11.sp,
+                        fontSize = NeonTokens.TextLabel,
                         fontWeight = FontWeight.Bold,
                         color = TextSecondary,
                         modifier = Modifier
@@ -879,19 +880,19 @@ private fun WheelMinImdbFilterBar(
                     val isSelected = kotlin.math.abs(currentMinRating - preset.minRating) < 0.05
                     Surface(
                         color = if (isSelected) PopcornGold else CinemaSurfaceVariant,
-                        shape = RoundedCornerShape(10.dp),
+                        shape = NeonTokens.ShapeSmall,
                         border = BorderStroke(
                             1.dp,
                             if (isSelected) PopcornGold else CinemaBorder
                         ),
                         modifier = Modifier
-                            .clip(RoundedCornerShape(10.dp))
+                            .clip(NeonTokens.ShapeSmall)
                             .clickable(enabled = !isSpinning) { onSelectMinRating(preset.minRating) }
                             .testTag(preset.tag)
                     ) {
                         Text(
                             text = if (preset.minRating > 0.0) "★ ${preset.label}" else preset.label,
-                            fontSize = 12.sp,
+                            fontSize = NeonTokens.TextCaption,
                             fontWeight = if (isSelected) FontWeight.Black else FontWeight.SemiBold,
                             color = if (isSelected) MaterialTheme.colorScheme.onPrimary else TextSecondary,
                             modifier = Modifier.padding(horizontal = 11.dp, vertical = 7.dp)
@@ -1007,11 +1008,11 @@ private fun WheelSettingChip(
 ) {
     Surface(
         color = if (enabled) CinemaSurfaceVariant else CinemaSurface,
-        shape = RoundedCornerShape(12.dp),
+        shape = NeonTokens.ShapeMedium,
         border = BorderStroke(1.dp, CinemaBorder),
         modifier = modifier
             .minimumInteractiveComponentSize()
-            .clip(RoundedCornerShape(12.dp))
+            .clip(NeonTokens.ShapeMedium)
             .clickable(onClickLabel = "$title ayarını değiştir") { onClick() }
             .semantics { this.contentDescription = contentDescription }
             .testTag(clickTag)
@@ -1030,14 +1031,14 @@ private fun WheelSettingChip(
             Column {
                 Text(
                     text = title,
-                    fontSize = 11.sp,
+                    fontSize = NeonTokens.TextLabel,
                     fontWeight = FontWeight.SemiBold,
                     color = if (enabled) TextPrimary else TextSecondary,
                     maxLines = 1
                 )
                 Text(
                     text = statusText,
-                    fontSize = 10.sp,
+                    fontSize = NeonTokens.TextMicro,
                     fontWeight = FontWeight.Bold,
                     color = if (enabled) PopcornGold else TextMuted,
                     maxLines = 1,
@@ -1132,7 +1133,7 @@ private fun WheelResultHero(
             )
             if (movie.originalTitle.isNotEmpty() && movie.originalTitle != movie.title) {
                 Spacer(Modifier.height(2.dp))
-                Text(movie.originalTitle, fontSize = 13.sp, color = colors.textSecondary)
+                Text(movie.originalTitle, fontSize = NeonTokens.TextBody, color = colors.textSecondary)
             }
         }
     }

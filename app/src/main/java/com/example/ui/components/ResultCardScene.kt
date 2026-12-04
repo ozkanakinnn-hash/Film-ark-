@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import com.example.ui.theme.NeonBrand
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.LinearEasing
@@ -292,7 +293,7 @@ internal fun ResultCardScene(
                         Spacer(Modifier.width(5.dp))
                         Text("${movie.year}", color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
                         MetaDivider()
-                        Icon(Icons.Filled.Star, null, tint = Color(0xFFFACC15), modifier = Modifier.size(16.dp))
+                        Icon(Icons.Filled.Star, null, tint = NeonBrand.Star, modifier = Modifier.size(16.dp))
                         Spacer(Modifier.width(4.dp))
                         Text(String.format(Locale.US, "%.1f", movie.imdb), color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.Bold)
                         MetaDivider()
@@ -345,7 +346,7 @@ internal fun ResultCardScene(
                             text = "İzlenecek",
                             icon = Icons.Filled.PlayArrow,
                             filled = true,
-                            accent = Color(0xFFE92769),
+                            accent = NeonBrand.FuchsiaGlow,
                             darkText = true,
                             enabled = enabled,
                             clickLabel = "İzleneceklere ekle",

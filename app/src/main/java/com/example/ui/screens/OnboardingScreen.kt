@@ -1,5 +1,7 @@
 package com.example.ui.screens
 
+import com.example.ui.theme.NeonBrand
+import com.example.ui.theme.NeonTokens
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -109,7 +111,7 @@ internal fun WatchedPicksStep(
                     Text(
                         "Daha önce izlediklerini seç; önerileri sana göre ayarlayalım.\n" +
                             "Bir dokunuş: İzledim ✓   •   İki dokunuş: Beğendim ❤   •   Üç: kaldır",
-                        fontSize = 13.sp,
+                        fontSize = NeonTokens.TextBody,
                         color = TextSecondary,
                         lineHeight = 18.sp
                     )
@@ -117,7 +119,7 @@ internal fun WatchedPicksStep(
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .background(CinemaSurface, RoundedCornerShape(12.dp))
+                            .background(CinemaSurface, NeonTokens.ShapeMedium)
                             .padding(4.dp)
                     ) {
                         listOf(false to "Filmler", true to "Diziler").forEach { (series, label) ->
@@ -127,7 +129,7 @@ internal fun WatchedPicksStep(
                                 modifier = Modifier
                                     .weight(1f)
                                     .height(38.dp)
-                                    .clip(RoundedCornerShape(9.dp))
+                                    .clip(NeonTokens.ShapeSmall)
                                     .background(if (selected) PopcornGold else Color.Transparent)
                                     .clickable { showSeries = series }
                                     .testTag(if (series) "onboarding_tab_series" else "onboarding_tab_movies")
@@ -136,7 +138,7 @@ internal fun WatchedPicksStep(
                                     label,
                                     fontWeight = if (selected) FontWeight.Black else FontWeight.SemiBold,
                                     color = if (selected) MaterialTheme.colorScheme.onPrimary else TextSecondary,
-                                    fontSize = 13.sp
+                                    fontSize = NeonTokens.TextBody
                                 )
                             }
                         }
@@ -145,7 +147,7 @@ internal fun WatchedPicksStep(
             }
             items(shown, key = { it.id }) { movie ->
                 val pick = picks[movie.id]
-                val shape = RoundedCornerShape(14.dp)
+                val shape = NeonTokens.ShapeMedium
                 val borderColor = when (pick) {
                     TastePick.LIKED -> NeonPink
                     TastePick.WATCHED -> EmeraldGreen
@@ -214,7 +216,7 @@ internal fun WatchedPicksStep(
                     Spacer(Modifier.height(4.dp))
                     Text(
                         movie.title,
-                        fontSize = 11.sp,
+                        fontSize = NeonTokens.TextLabel,
                         fontWeight = FontWeight.SemiBold,
                         color = TextPrimary,
                         maxLines = 1,
@@ -234,7 +236,7 @@ internal fun WatchedPicksStep(
         ) {
             Text(
                 "$watchedCount izledim • $likedCount beğendim",
-                fontSize = 12.sp,
+                fontSize = NeonTokens.TextCaption,
                 color = TextSecondary,
                 modifier = Modifier.testTag("onboarding_counter")
             )
@@ -247,7 +249,7 @@ internal fun WatchedPicksStep(
                         picks.filterValues { it == TastePick.LIKED }.keys.mapNotNull { byId[it] }
                     )
                 },
-                shape = RoundedCornerShape(14.dp),
+                shape = NeonTokens.ShapeMedium,
                 colors = ButtonDefaults.buttonColors(containerColor = PopcornGold),
                 modifier = Modifier
                     .fillMaxWidth()
@@ -257,7 +259,7 @@ internal fun WatchedPicksStep(
                 Text(
                     if (picks.isEmpty()) "Seçmeden Devam Et" else "Önerilerimi Hazırla",
                     fontWeight = FontWeight.Black,
-                    fontSize = 15.sp
+                    fontSize = NeonTokens.TextBodyLarge
                 )
             }
         }
@@ -323,7 +325,7 @@ fun OnboardingScreen(
         }
         Text(title, style = MaterialTheme.typography.headlineMedium, color = TextPrimary)
         Spacer(Modifier.height(6.dp))
-        Text(hint, fontSize = 13.sp, color = TextSecondary, lineHeight = 18.sp)
+        Text(hint, fontSize = NeonTokens.TextBody, color = TextSecondary, lineHeight = 18.sp)
         Spacer(Modifier.height(20.dp))
 
         Box(modifier = Modifier.weight(1f)) {
@@ -381,7 +383,7 @@ fun OnboardingScreen(
 
 @Composable
 private fun OnboardingOption(label: String, selected: Boolean, tag: String, onClick: () -> Unit) {
-    val shape = RoundedCornerShape(18.dp)
+    val shape = NeonTokens.ShapeLarge
     Box(
         contentAlignment = Alignment.CenterStart,
         modifier = Modifier
@@ -394,7 +396,7 @@ private fun OnboardingOption(label: String, selected: Boolean, tag: String, onCl
             .padding(horizontal = 20.dp)
             .testTag(tag)
     ) {
-        Text(label, fontSize = 17.sp, fontWeight = FontWeight.Bold, color = TextPrimary)
+        Text(label, fontSize = NeonTokens.TextTitleSmall, fontWeight = FontWeight.Bold, color = TextPrimary)
         if (selected) Icon(
             Icons.Default.Check, contentDescription = "Seçili", tint = com.example.ui.theme.NeonBrand.FuchsiaGlow,
             modifier = Modifier.align(Alignment.CenterEnd)
@@ -416,7 +418,7 @@ private fun OnboardingGrid(
     ) {
         items(options) { option ->
             val selected = isSelected(option)
-            val shape = RoundedCornerShape(16.dp)
+            val shape = NeonTokens.ShapeLarge
             Box(
                 contentAlignment = Alignment.Center,
                 modifier = Modifier
@@ -427,7 +429,7 @@ private fun OnboardingGrid(
                     .clickable { onToggle(option) }
                     .testTag(tagPrefix + option.lowercase().replace(" ", "_").replace("+", "plus"))
             ) {
-                Text(option, fontSize = 14.sp, fontWeight = if (selected) FontWeight.Bold else FontWeight.SemiBold, color = if (selected) TextPrimary else TextSecondary)
+                Text(option, fontSize = NeonTokens.TextBody, fontWeight = if (selected) FontWeight.Bold else FontWeight.SemiBold, color = if (selected) TextPrimary else TextSecondary)
             }
         }
     }

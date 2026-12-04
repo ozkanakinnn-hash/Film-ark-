@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import com.example.ui.theme.NeonTokens
 import android.content.ClipData
 import android.content.Context
 import android.content.Intent
@@ -238,10 +239,10 @@ fun SocialShareDialog(
                 .border(
                     width = 1.5.dp,
                     brush = Brush.linearGradient(listOf(NeonPurple, PopcornGold, ElectricCyan)),
-                    shape = RoundedCornerShape(24.dp)
+                    shape = NeonTokens.ShapeSheet
                 )
                 .testTag("social_share_dialog"),
-            shape = RoundedCornerShape(24.dp),
+            shape = NeonTokens.ShapeSheet,
             colors = CardDefaults.cardColors(containerColor = CinemaSurface)
         ) {
             Column(
@@ -265,7 +266,7 @@ fun SocialShareDialog(
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
                             text = "Posterle Sosyal Medyada Paylaş",
-                            fontSize = 15.sp,
+                            fontSize = NeonTokens.TextBodyLarge,
                             fontWeight = FontWeight.Black,
                             color = TextPrimary
                         )
@@ -292,9 +293,9 @@ fun SocialShareDialog(
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(16.dp))
+                        .clip(NeonTokens.ShapeLarge)
                         .background(CinemaTheme.colors.calloutSurface)
-                        .border(1.dp, CinemaBorder, RoundedCornerShape(16.dp))
+                        .border(1.dp, CinemaBorder, NeonTokens.ShapeLarge)
                         .padding(12.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
@@ -315,14 +316,14 @@ fun SocialShareDialog(
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
                             text = movie.title,
-                            fontSize = 15.sp,
+                            fontSize = NeonTokens.TextBodyLarge,
                             fontWeight = FontWeight.Bold,
                             color = TextPrimary
                         )
                         Spacer(modifier = Modifier.height(2.dp))
                         Text(
                             text = "${movie.year} • ${movie.genre}",
-                            fontSize = 12.sp,
+                            fontSize = NeonTokens.TextCaption,
                             color = TextSecondary
                         )
                         Spacer(modifier = Modifier.height(4.dp))
@@ -336,7 +337,7 @@ fun SocialShareDialog(
                             Spacer(modifier = Modifier.width(4.dp))
                             Text(
                                 text = "★ ${movie.imdb} • ${movie.durationLabel()}",
-                                fontSize = 12.sp,
+                                fontSize = NeonTokens.TextCaption,
                                 fontWeight = FontWeight.Bold,
                                 color = PopcornGold
                             )
@@ -352,7 +353,7 @@ fun SocialShareDialog(
 
                 Text(
                     text = "Platform Seç & Poster Görseliyle Paylaş",
-                    fontSize = 13.sp,
+                    fontSize = NeonTokens.TextBody,
                     fontWeight = FontWeight.Bold,
                     color = TextPrimary
                 )
@@ -396,7 +397,7 @@ fun SocialShareDialog(
                             .weight(1f)
                             .height(48.dp)
                             .testTag("share_copy_button"),
-                        shape = RoundedCornerShape(12.dp)
+                        shape = NeonTokens.ShapeMedium
                     ) {
                         Icon(
                             imageVector = Icons.Default.ContentCopy,
@@ -407,7 +408,7 @@ fun SocialShareDialog(
                         Spacer(modifier = Modifier.width(6.dp))
                         Text(
                             text = if (copied) "Kopyalandı ✓" else "Metni Kopyala",
-                            fontSize = 12.sp,
+                            fontSize = NeonTokens.TextCaption,
                             fontWeight = FontWeight.SemiBold,
                             color = if (copied) EmeraldGreen else TextSecondary
                         )
@@ -424,7 +425,7 @@ fun SocialShareDialog(
                                 .height(48.dp)
                                 .testTag("share_open_story_card_button"),
                             colors = ButtonDefaults.buttonColors(containerColor = PopcornGold),
-                            shape = RoundedCornerShape(12.dp)
+                            shape = NeonTokens.ShapeMedium
                         ) {
                             Icon(
                                 imageVector = Icons.Default.AutoAwesome,
@@ -435,7 +436,7 @@ fun SocialShareDialog(
                             Spacer(modifier = Modifier.width(6.dp))
                             Text(
                                 text = "9:16 Hikaye",
-                                fontSize = 12.sp,
+                                fontSize = NeonTokens.TextCaption,
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.onPrimary
                             )
@@ -473,10 +474,10 @@ fun FavoritesSocialShareDialog(
                 .border(
                     width = 1.5.dp,
                     brush = Brush.linearGradient(listOf(NeonPink, PopcornGold, ElectricCyan)),
-                    shape = RoundedCornerShape(24.dp)
+                    shape = NeonTokens.ShapeSheet
                 )
                 .testTag("favorites_social_share_dialog"),
-            shape = RoundedCornerShape(24.dp),
+            shape = NeonTokens.ShapeSheet,
             colors = CardDefaults.cardColors(containerColor = CinemaSurface)
         ) {
             Column(
@@ -500,7 +501,7 @@ fun FavoritesSocialShareDialog(
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
                             text = "Favori Listemi Posterle Paylaş",
-                            fontSize = 15.sp,
+                            fontSize = NeonTokens.TextBodyLarge,
                             fontWeight = FontWeight.Black,
                             color = TextPrimary
                         )
@@ -527,14 +528,14 @@ fun FavoritesSocialShareDialog(
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(16.dp))
+                        .clip(NeonTokens.ShapeLarge)
                         .background(CinemaTheme.colors.calloutSurface)
-                        .border(1.dp, NeonPink.copy(alpha = 0.4f), RoundedCornerShape(16.dp))
+                        .border(1.dp, NeonPink.copy(alpha = 0.4f), NeonTokens.ShapeLarge)
                         .padding(12.dp)
                 ) {
                     Text(
                         text = "❤️ Seçkin Koleksiyon (${favoriteMovies.size} Film)",
-                        fontSize = 13.sp,
+                        fontSize = NeonTokens.TextBody,
                         fontWeight = FontWeight.Bold,
                         color = PopcornGold
                     )
@@ -564,7 +565,7 @@ fun FavoritesSocialShareDialog(
                                 Spacer(modifier = Modifier.height(4.dp))
                                 Text(
                                     text = fav.title,
-                                    fontSize = 10.sp,
+                                    fontSize = NeonTokens.TextMicro,
                                     color = TextPrimary,
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis
@@ -582,7 +583,7 @@ fun FavoritesSocialShareDialog(
 
                 Text(
                     text = "Platform Seç & Poster Kolajını Gönder",
-                    fontSize = 13.sp,
+                    fontSize = NeonTokens.TextBody,
                     fontWeight = FontWeight.Bold,
                     color = TextPrimary
                 )
@@ -622,7 +623,7 @@ fun FavoritesSocialShareDialog(
                         .fillMaxWidth()
                         .height(48.dp)
                         .testTag("favorites_share_copy_button"),
-                    shape = RoundedCornerShape(12.dp)
+                    shape = NeonTokens.ShapeMedium
                 ) {
                     Icon(
                         imageVector = Icons.Default.ContentCopy,
@@ -633,7 +634,7 @@ fun FavoritesSocialShareDialog(
                     Spacer(modifier = Modifier.width(6.dp))
                     Text(
                         text = if (copied) "Liste Kopyalandı ✓" else "Favori Listesini Kopyala",
-                        fontSize = 12.sp,
+                        fontSize = NeonTokens.TextCaption,
                         fontWeight = FontWeight.SemiBold,
                         color = if (copied) EmeraldGreen else TextSecondary
                     )
@@ -647,7 +648,7 @@ fun FavoritesSocialShareDialog(
 private fun PosterAttachmentReadyBadge() {
     Surface(
         color = ElectricCyan.copy(alpha = 0.14f),
-        shape = RoundedCornerShape(10.dp),
+        shape = NeonTokens.ShapeSmall,
         border = BorderStroke(1.dp, ElectricCyan.copy(alpha = 0.45f)),
         modifier = Modifier
             .fillMaxWidth()
@@ -667,7 +668,7 @@ private fun PosterAttachmentReadyBadge() {
             Spacer(modifier = Modifier.width(6.dp))
             Text(
                 text = "Yüksek kaliteli PNG poster görseli otomatik eklenecek ✓",
-                fontSize = 11.sp,
+                fontSize = NeonTokens.TextLabel,
                 fontWeight = FontWeight.SemiBold,
                 color = ElectricCyan
             )
@@ -693,11 +694,11 @@ private fun PlatformShareGrid(
                     val accent = PopcornGold
                     Surface(
                         color = accent.copy(alpha = 0.14f),
-                        shape = RoundedCornerShape(14.dp),
+                        shape = NeonTokens.ShapeMedium,
                         border = BorderStroke(1.dp, accent.copy(alpha = 0.65f)),
                         modifier = Modifier
                             .weight(1f)
-                            .clip(RoundedCornerShape(14.dp))
+                            .clip(NeonTokens.ShapeMedium)
                             .clickable { onPlatformClick(platform) }
                             .testTag("share_platform_${platform.id}")
                     ) {
@@ -707,11 +708,11 @@ private fun PlatformShareGrid(
                                 .padding(horizontal = 6.dp, vertical = 10.dp),
                             horizontalAlignment = Alignment.CenterHorizontally
                         ) {
-                            Text(text = platform.emoji, fontSize = 19.sp)
+                            Text(text = platform.emoji, fontSize = NeonTokens.TextTitleSmall)
                             Spacer(modifier = Modifier.height(4.dp))
                             Text(
                                 text = platform.label,
-                                fontSize = 11.sp,
+                                fontSize = NeonTokens.TextLabel,
                                 fontWeight = FontWeight.Bold,
                                 color = TextPrimary,
                                 maxLines = 1

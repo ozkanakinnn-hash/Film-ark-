@@ -1,5 +1,7 @@
 package com.example.ui.components
 
+import com.example.ui.theme.NeonBrand
+import com.example.ui.theme.NeonTokens
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
@@ -263,10 +265,10 @@ fun WatchedStatsChartCard(
             .border(
                 1.dp,
                 Brush.horizontalGradient(listOf(ElectricCyan.copy(alpha = 0.6f), NeonPurple.copy(alpha = 0.6f))),
-                RoundedCornerShape(22.dp)
+                NeonTokens.ShapeLarge
             )
             .testTag("profile_stats_chart_card"),
-        shape = RoundedCornerShape(22.dp),
+        shape = NeonTokens.ShapeLarge,
         colors = CardDefaults.cardColors(containerColor = CinemaSurface)
     ) {
         Column(
@@ -282,7 +284,7 @@ fun WatchedStatsChartCard(
                 Box(
                     modifier = Modifier
                         .size(38.dp)
-                        .background(Color(0x3306B6D4), CircleShape),
+                        .background(NeonBrand.Turquoise.copy(alpha = 0.2f), CircleShape),
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
@@ -296,13 +298,13 @@ fun WatchedStatsChartCard(
                 Column {
                     Text(
                         text = "En Sık İzlenen Türler & Süre",
-                        fontSize = 15.sp,
+                        fontSize = NeonTokens.TextBodyLarge,
                         fontWeight = FontWeight.Bold,
                         color = TextPrimary
                     )
                     Text(
                         text = "İzleme geçmişinden canlı pasta grafiği analizi",
-                        fontSize = 11.sp,
+                        fontSize = NeonTokens.TextLabel,
                         color = TextSecondary
                     )
                 }
@@ -314,7 +316,7 @@ fun WatchedStatsChartCard(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .background(CinemaSurfaceVariant, RoundedCornerShape(12.dp))
+                    .background(CinemaSurfaceVariant, NeonTokens.ShapeMedium)
                     .padding(4.dp),
                 horizontalArrangement = Arrangement.spacedBy(6.dp)
             ) {
@@ -382,7 +384,7 @@ fun WatchedStatsChartCard(
                     Spacer(modifier = Modifier.height(10.dp))
                     Text(
                         text = "Film izledikçe tür pasta grafiğin ve 'Film Zevkiniz' özetin burada oluşacak.",
-                        fontSize = 12.sp,
+                        fontSize = NeonTokens.TextCaption,
                         color = TextSecondary,
                         textAlign = TextAlign.Center
                     )
@@ -487,7 +489,7 @@ fun WatchedStatsChartCard(
                                         Spacer(modifier = Modifier.width(6.dp))
                                         Text(
                                             text = stat.genre,
-                                            fontSize = 12.sp,
+                                            fontSize = NeonTokens.TextCaption,
                                             fontWeight = FontWeight.Bold,
                                             color = TextPrimary,
                                             maxLines = 1
@@ -499,7 +501,7 @@ fun WatchedStatsChartCard(
                                         } else {
                                             "${stat.movieCount} film (%$pct)"
                                         },
-                                        fontSize = 11.sp,
+                                        fontSize = NeonTokens.TextLabel,
                                         fontWeight = FontWeight.SemiBold,
                                         color = color
                                     )
@@ -534,7 +536,7 @@ fun WatchedStatsChartCard(
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(16.dp))
+                    .clip(NeonTokens.ShapeLarge)
                     .background(
                         Brush.linearGradient(
                             listOf(
@@ -546,7 +548,7 @@ fun WatchedStatsChartCard(
                     .border(
                         1.dp,
                         Brush.horizontalGradient(listOf(NeonPurple, PopcornGold)),
-                        RoundedCornerShape(16.dp)
+                        NeonTokens.ShapeLarge
                     )
                     .padding(14.dp)
                     .testTag("film_zevkiniz_card")
@@ -567,7 +569,7 @@ fun WatchedStatsChartCard(
                             Spacer(modifier = Modifier.width(6.dp))
                             Text(
                                 text = "FİLM ZEVKİNİZ",
-                                fontSize = 11.sp,
+                                fontSize = NeonTokens.TextLabel,
                                 fontWeight = FontWeight.Black,
                                 letterSpacing = 1.sp,
                                 color = PopcornGold,
@@ -577,12 +579,12 @@ fun WatchedStatsChartCard(
 
                         if (summary.totalMovies > 0) {
                             Surface(
-                                color = Color(0x3306B6D4),
-                                shape = RoundedCornerShape(6.dp)
+                                color = NeonBrand.Turquoise.copy(alpha = 0.2f),
+                                shape = NeonTokens.ShapeSmall
                             ) {
                                 Text(
                                     text = formattedTotalTime,
-                                    fontSize = 10.sp,
+                                    fontSize = NeonTokens.TextMicro,
                                     fontWeight = FontWeight.Bold,
                                     color = ElectricCyan,
                                     modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
@@ -595,7 +597,7 @@ fun WatchedStatsChartCard(
 
                     Text(
                         text = summary.tastePersonaTitle,
-                        fontSize = 16.sp,
+                        fontSize = NeonTokens.TextBodyLarge,
                         fontWeight = FontWeight.ExtraBold,
                         color = TextPrimary,
                         modifier = Modifier.testTag("film_zevkiniz_persona")
@@ -605,7 +607,7 @@ fun WatchedStatsChartCard(
 
                     Text(
                         text = summary.tasteSummaryText,
-                        fontSize = 12.sp,
+                        fontSize = NeonTokens.TextCaption,
                         color = TextSecondary,
                         lineHeight = 17.sp,
                         modifier = Modifier.testTag("film_zevkiniz_summary")
@@ -638,12 +640,12 @@ fun WatchedStatsChartCard(
 private fun TasteMetricPill(text: String, color: Color) {
     Surface(
         color = CinemaSurface,
-        shape = RoundedCornerShape(8.dp),
+        shape = NeonTokens.ShapeSmall,
         border = androidx.compose.foundation.BorderStroke(1.dp, color.copy(alpha = 0.45f))
     ) {
         Text(
             text = text,
-            fontSize = 11.sp,
+            fontSize = NeonTokens.TextLabel,
             fontWeight = FontWeight.SemiBold,
             color = color,
             modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
@@ -661,19 +663,19 @@ private fun ChartModeChip(
     Box(
         modifier = modifier
             .height(48.dp)
-            .clip(RoundedCornerShape(10.dp))
+            .clip(NeonTokens.ShapeSmall)
             .background(if (selected) CinemaTheme.colors.selectedChipFill else Color.Transparent)
             .border(
                 width = if (selected) 1.dp else 0.dp,
                 color = if (selected) PopcornGold else Color.Transparent,
-                shape = RoundedCornerShape(10.dp)
+                shape = NeonTokens.ShapeSmall
             )
             .clickable { onClick() },
         contentAlignment = Alignment.Center
     ) {
         Text(
             text = label,
-            fontSize = 12.sp,
+            fontSize = NeonTokens.TextCaption,
             fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
             color = if (selected) PopcornGold else TextSecondary,
             maxLines = 1

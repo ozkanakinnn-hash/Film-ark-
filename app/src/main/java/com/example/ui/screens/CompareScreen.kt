@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.example.ui.theme.NeonTokens
 import android.view.HapticFeedbackConstants
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
@@ -129,10 +130,10 @@ import kotlin.math.roundToInt
 import kotlin.math.sin
 import kotlin.random.Random
 
-private val BrandGold = Color(0xFFE92769)
-private val BrandCrimson = Color(0xFFB51F4B)
-private val BrandNoir = Color(0xFF09090D)
-private val BrandIvory = Color(0xFFF4F0ED)
+private val BrandGold = NeonBrand.FuchsiaGlow
+private val BrandCrimson = NeonBrand.Fuchsia
+private val BrandNoir = NeonBrand.Noir
+private val BrandIvory = NeonBrand.Title
 
 /**
  * VS Düello ekranı.
@@ -190,7 +191,7 @@ fun CompareScreen(
                 Spacer(modifier = Modifier.height(10.dp))
                 Text(
                     text = "Bir tür seç: karşılaştırma tam ekran başlasın. Kartları kaydırarak seç!",
-                    fontSize = 12.sp,
+                    fontSize = NeonTokens.TextCaption,
                     color = TextSecondary,
                     textAlign = TextAlign.Center,
                     modifier = Modifier.fillMaxWidth()
@@ -248,12 +249,12 @@ private fun CompareHeader(onBack: () -> Unit, onRestartDuel: () -> Unit) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Surface(
                 color = NeonPink.copy(alpha = 0.16f),
-                shape = RoundedCornerShape(8.dp),
+                shape = NeonTokens.ShapeSmall,
                 border = BorderStroke(1.dp, NeonPink)
             ) {
                 Text(
                     text = "FİLM KARŞILAŞTIR • VS",
-                    fontSize = 11.sp,
+                    fontSize = NeonTokens.TextLabel,
                     fontWeight = FontWeight.Black,
                     letterSpacing = 1.sp,
                     color = NeonPink,
@@ -261,7 +262,7 @@ private fun CompareHeader(onBack: () -> Unit, onRestartDuel: () -> Unit) {
                 )
             }
             Spacer(modifier = Modifier.height(2.dp))
-            Text(text = "Kaydır, seç, kazananı paylaş", fontSize = 11.sp, color = TextSecondary)
+            Text(text = "Kaydır, seç, kazananı paylaş", fontSize = NeonTokens.TextLabel, color = TextSecondary)
         }
         IconButton(
             onClick = onRestartDuel,
@@ -288,7 +289,7 @@ private fun GenreStrip(selectedGenre: String?, onGenreSelected: (String?) -> Uni
             FilterChip(
                 selected = selectedGenre == null,
                 onClick = { onGenreSelected(null) },
-                label = { Text(text = "Tümü 🎬", fontSize = 12.sp, fontWeight = FontWeight.SemiBold) },
+                label = { Text(text = "Tümü 🎬", fontSize = NeonTokens.TextCaption, fontWeight = FontWeight.SemiBold) },
                 colors = FilterChipDefaults.filterChipColors(
                     selectedContainerColor = NeonPurple,
                     selectedLabelColor = Color.White,
@@ -305,7 +306,7 @@ private fun GenreStrip(selectedGenre: String?, onGenreSelected: (String?) -> Uni
             FilterChip(
                 selected = selected,
                 onClick = { onGenreSelected(genre) },
-                label = { Text(text = genre, fontSize = 12.sp, fontWeight = FontWeight.SemiBold) },
+                label = { Text(text = genre, fontSize = NeonTokens.TextCaption, fontWeight = FontWeight.SemiBold) },
                 colors = FilterChipDefaults.filterChipColors(
                     selectedContainerColor = ElectricCyan,
                     selectedLabelColor = CinemaTheme.colors.onAccentTeal,
@@ -353,7 +354,7 @@ private fun ImmersiveTopBar(genreLabel: String, onExitImmersive: () -> Unit, onR
                     modifier = Modifier.height(18.dp)
                 )
                 Spacer(modifier = Modifier.width(8.dp))
-                Text(text = "VS • $genreLabel", fontSize = 13.sp, fontWeight = FontWeight.Black, color = TextPrimary)
+                Text(text = "VS • $genreLabel", fontSize = NeonTokens.TextBody, fontWeight = FontWeight.Black, color = TextPrimary)
                 Spacer(modifier = Modifier.width(6.dp))
                 Icon(Icons.Default.Tune, contentDescription = null, tint = TextSecondary, modifier = Modifier.size(14.dp))
             }
@@ -381,7 +382,7 @@ private fun RoundProgress(state: CompareUiState) {
         ) {
             Text(
                 text = "Tur ${state.roundNumber} / ${state.totalRounds}",
-                fontSize = 13.sp,
+                fontSize = NeonTokens.TextBody,
                 fontWeight = FontWeight.Bold,
                 color = PopcornGold,
                 modifier = Modifier.testTag("compare_round_label")
@@ -389,7 +390,7 @@ private fun RoundProgress(state: CompareUiState) {
             Text(
                 text = if (state.currentStreakCount >= 2) "🔥 ${state.currentStreakCount} Galibiyet Serisi"
                 else "Kalan Rakip: ${state.queue.size}",
-                fontSize = 12.sp,
+                fontSize = NeonTokens.TextCaption,
                 fontWeight = if (state.currentStreakCount >= 2) FontWeight.Bold else FontWeight.Normal,
                 color = if (state.currentStreakCount >= 2) PopcornGold else TextSecondary
             )
@@ -564,7 +565,7 @@ private fun NeonVsBadge(modifier: Modifier = Modifier) {
             drawCircle(NeonBrand.FuchsiaGlow.copy(alpha = 0.35f), radius = r * 0.7f, style = androidx.compose.ui.graphics.drawscope.Stroke(width = r * 0.14f))
             drawCircle(NeonBrand.FuchsiaGlow, radius = r * 0.66f, style = androidx.compose.ui.graphics.drawscope.Stroke(width = r * 0.06f))
         }
-        Text(text = "VS", fontSize = 17.sp, fontWeight = FontWeight.Black, color = NeonBrand.Title, letterSpacing = 0.5.sp)
+        Text(text = "VS", fontSize = NeonTokens.TextTitleSmall, fontWeight = FontWeight.Black, color = NeonBrand.Title, letterSpacing = 0.5.sp)
     }
 }
 
@@ -572,7 +573,7 @@ private fun NeonVsBadge(modifier: Modifier = Modifier) {
 private fun SwipeStamp(text: String, bg: Color, fg: Color, rotation: Float, progress: Float, modifier: Modifier) {
     Surface(
         color = bg.copy(alpha = 0.94f),
-        shape = RoundedCornerShape(10.dp),
+        shape = NeonTokens.ShapeSmall,
         border = BorderStroke(2.dp, NeonBrand.Title),
         modifier = modifier.graphicsLayer {
             alpha = progress
@@ -584,7 +585,7 @@ private fun SwipeStamp(text: String, bg: Color, fg: Color, rotation: Float, prog
     ) {
         Text(
             text = "$text SEÇİLDİ",
-            fontSize = 12.sp,
+            fontSize = NeonTokens.TextCaption,
             fontWeight = FontWeight.Black,
             color = fg,
             modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
@@ -615,7 +616,7 @@ private fun DuelPosterCard(
     onLockNow: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val shape = RoundedCornerShape(22.dp)
+    val shape = NeonTokens.ShapeLarge
     Box(
         modifier = modifier
             .graphicsLayer {
@@ -660,10 +661,10 @@ private fun DuelPosterCard(
             modifier = Modifier.align(Alignment.TopStart).padding(9.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Surface(color = accent, shape = RoundedCornerShape(8.dp)) {
+            Surface(color = accent, shape = NeonTokens.ShapeSmall) {
                 Text(
                     text = sideLabel,
-                    fontSize = 10.sp,
+                    fontSize = NeonTokens.TextMicro,
                     fontWeight = FontWeight.Black,
                     letterSpacing = 0.8.sp,
                     color = labelTextColor,
@@ -672,10 +673,10 @@ private fun DuelPosterCard(
             }
             if (isDefendingChampion && streakCount >= 1) {
                 Spacer(modifier = Modifier.width(6.dp))
-                Surface(color = NeonBrand.Star, shape = RoundedCornerShape(8.dp)) {
+                Surface(color = NeonBrand.Star, shape = NeonTokens.ShapeSmall) {
                     Text(
                         text = "👑 $streakCount",
-                        fontSize = 10.sp,
+                        fontSize = NeonTokens.TextMicro,
                         fontWeight = FontWeight.Black,
                         color = NeonBrand.Noir,
                         modifier = Modifier.padding(horizontal = 7.dp, vertical = 3.dp)
@@ -692,7 +693,7 @@ private fun DuelPosterCard(
         ) {
             Text(
                 text = movie.title,
-                fontSize = 17.sp,
+                fontSize = NeonTokens.TextTitleSmall,
                 lineHeight = 20.sp,
                 fontWeight = FontWeight.Black,
                 color = NeonBrand.Title,
@@ -702,7 +703,7 @@ private fun DuelPosterCard(
             Spacer(modifier = Modifier.height(3.dp))
             Text(
                 text = "${movie.year} • ${movie.genre}",
-                fontSize = 11.sp,
+                fontSize = NeonTokens.TextLabel,
                 color = NeonBrand.Secondary,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
@@ -711,10 +712,10 @@ private fun DuelPosterCard(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(Icons.Default.Star, contentDescription = null, tint = NeonBrand.Star, modifier = Modifier.size(13.dp))
                 Spacer(modifier = Modifier.width(3.dp))
-                Text(text = "${movie.imdb}", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = NeonBrand.Title)
+                Text(text = "${movie.imdb}", fontSize = NeonTokens.TextCaption, fontWeight = FontWeight.Bold, color = NeonBrand.Title)
                 Text(
                     text = "  •  ${movie.durationLabel()}",
-                    fontSize = 11.sp,
+                    fontSize = NeonTokens.TextLabel,
                     color = NeonBrand.Secondary,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
@@ -724,7 +725,7 @@ private fun DuelPosterCard(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Button(
                     onClick = onSelect,
-                    shape = RoundedCornerShape(12.dp),
+                    shape = NeonTokens.ShapeMedium,
                     colors = ButtonDefaults.buttonColors(containerColor = accent, contentColor = labelTextColor),
                     contentPadding = PaddingValues(horizontal = 8.dp),
                     modifier = Modifier
@@ -734,15 +735,15 @@ private fun DuelPosterCard(
                 ) {
                     Icon(Icons.Default.Check, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(modifier = Modifier.width(4.dp))
-                    Text(text = "Seç", fontSize = 13.sp, fontWeight = FontWeight.Black)
+                    Text(text = "Seç", fontSize = NeonTokens.TextBody, fontWeight = FontWeight.Black)
                 }
                 Spacer(modifier = Modifier.width(6.dp))
                 IconButton(
                     onClick = onLockNow,
                     modifier = Modifier
                         .size(40.dp)
-                        .background(NeonBrand.Noir.copy(alpha = 0.75f), RoundedCornerShape(12.dp))
-                        .border(1.dp, accent.copy(alpha = 0.75f), RoundedCornerShape(12.dp))
+                        .background(NeonBrand.Noir.copy(alpha = 0.75f), NeonTokens.ShapeMedium)
+                        .border(1.dp, accent.copy(alpha = 0.75f), NeonTokens.ShapeMedium)
                         .testTag(lockTestTag)
                 ) {
                     Icon(Icons.Default.Lock, contentDescription = "Hemen onayla: ${movie.title}", tint = accent, modifier = Modifier.size(18.dp))
@@ -783,7 +784,7 @@ private fun DuelControlButton(
 ) {
     OutlinedButton(
         onClick = onClick,
-        shape = RoundedCornerShape(14.dp),
+        shape = NeonTokens.ShapeMedium,
         border = BorderStroke(1.2.dp, if (muted) NeonBrand.Secondary.copy(alpha = 0.45f) else accent),
         colors = ButtonDefaults.outlinedButtonColors(containerColor = if (muted) NeonBrand.Card else accent.copy(alpha = 0.10f)),
         contentPadding = PaddingValues(horizontal = 6.dp),
@@ -793,7 +794,7 @@ private fun DuelControlButton(
     ) {
         Text(
             text = text,
-            fontSize = 12.sp,
+            fontSize = NeonTokens.TextCaption,
             lineHeight = 14.sp,
             fontWeight = if (muted) FontWeight.SemiBold else FontWeight.Bold,
             color = if (muted) NeonBrand.Title.copy(alpha = 0.8f) else accent,
@@ -875,7 +876,7 @@ private fun ChampionStorySection(
 
         Button(
             onClick = { ChampionStoryRenderer.share(context, champion, roundsWon) },
-            shape = RoundedCornerShape(16.dp),
+            shape = NeonTokens.ShapeLarge,
             colors = ButtonDefaults.buttonColors(containerColor = BrandGold, contentColor = BrandNoir),
             modifier = Modifier
                 .fillMaxWidth()
@@ -884,7 +885,7 @@ private fun ChampionStorySection(
         ) {
             Icon(Icons.Default.Share, contentDescription = null)
             Spacer(modifier = Modifier.width(8.dp))
-            Text(text = "Hikâye Olarak Paylaş", fontSize = 16.sp, fontWeight = FontWeight.Black)
+            Text(text = "Hikâye Olarak Paylaş", fontSize = NeonTokens.TextBodyLarge, fontWeight = FontWeight.Black)
         }
 
         Spacer(modifier = Modifier.height(10.dp))
@@ -898,7 +899,7 @@ private fun ChampionStorySection(
             if (isWatched) {
                 Surface(
                     color = EmeraldGreen.copy(alpha = 0.14f),
-                    shape = RoundedCornerShape(14.dp),
+                    shape = NeonTokens.ShapeMedium,
                     border = BorderStroke(1.dp, EmeraldGreen),
                     modifier = Modifier
                         .weight(1f)
@@ -907,13 +908,13 @@ private fun ChampionStorySection(
                     Row(horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
                         Icon(Icons.Default.CheckCircle, contentDescription = null, tint = EmeraldGreen, modifier = Modifier.size(16.dp))
                         Spacer(modifier = Modifier.width(6.dp))
-                        Text(text = "İzlendi", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = EmeraldGreen)
+                        Text(text = "İzlendi", fontSize = NeonTokens.TextBody, fontWeight = FontWeight.Bold, color = EmeraldGreen)
                     }
                 }
             } else {
                 OutlinedButton(
                     onClick = onMarkAsWatched,
-                    shape = RoundedCornerShape(14.dp),
+                    shape = NeonTokens.ShapeMedium,
                     border = BorderStroke(1.2.dp, EmeraldGreen),
                     modifier = Modifier
                         .weight(1f)
@@ -922,12 +923,12 @@ private fun ChampionStorySection(
                 ) {
                     Icon(Icons.Default.Visibility, contentDescription = null, tint = EmeraldGreen, modifier = Modifier.size(16.dp))
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text(text = "İzledim", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = EmeraldGreen)
+                    Text(text = "İzledim", fontSize = NeonTokens.TextBody, fontWeight = FontWeight.Bold, color = EmeraldGreen)
                 }
             }
             OutlinedButton(
                 onClick = onRestartDuel,
-                shape = RoundedCornerShape(14.dp),
+                shape = NeonTokens.ShapeMedium,
                 border = BorderStroke(1.2.dp, CinemaBorder),
                 modifier = Modifier
                     .weight(1f)
@@ -936,12 +937,12 @@ private fun ChampionStorySection(
             ) {
                 Icon(Icons.Default.Refresh, contentDescription = null, tint = TextPrimary, modifier = Modifier.size(16.dp))
                 Spacer(modifier = Modifier.width(6.dp))
-                Text(text = "Yeni Karşılaştırma", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = TextPrimary)
+                Text(text = "Yeni Karşılaştırma", fontSize = NeonTokens.TextBody, fontWeight = FontWeight.Bold, color = TextPrimary)
             }
         }
 
         TextButton(onClick = onOpenMoreShareOptions, modifier = Modifier.testTag("compare_more_share_options")) {
-            Text(text = "Diğer paylaşım seçenekleri", fontSize = 12.sp, color = TextSecondary)
+            Text(text = "Diğer paylaşım seçenekleri", fontSize = NeonTokens.TextCaption, color = TextSecondary)
         }
     }
 }
@@ -960,8 +961,8 @@ private fun ChampionStoryCard(champion: Movie, roundsWon: Int, modifier: Modifie
         val rnd = Random(champion.id.hashCode())
         List(70) { floatArrayOf(rnd.nextFloat() * 6.283f, 0.5f + rnd.nextFloat(), rnd.nextFloat(), rnd.nextFloat()) }
     }
-    val confettiColors = listOf(BrandGold, BrandCrimson, BrandIvory, Color(0xFF34D399), Color(0xFF60A5FA))
-    val shape = RoundedCornerShape(26.dp)
+    val confettiColors = listOf(BrandGold, BrandCrimson, BrandIvory, NeonBrand.Turquoise, NeonBrand.FuchsiaGlow)
+    val shape = NeonTokens.ShapeSheet
 
     Box(
         modifier = modifier
@@ -1015,15 +1016,15 @@ private fun ChampionStoryCard(champion: Movie, roundsWon: Int, modifier: Modifie
                 contentAlignment = Alignment.Center,
                 modifier = Modifier
                     .size(36.dp)
-                    .background(BrandNoir, RoundedCornerShape(10.dp))
-                    .border(1.dp, BrandGold.copy(alpha = 0.35f), RoundedCornerShape(10.dp))
+                    .background(BrandNoir, NeonTokens.ShapeSmall)
+                    .border(1.dp, BrandGold.copy(alpha = 0.35f), NeonTokens.ShapeSmall)
             ) {
                 Image(painter = painterResource(id = R.drawable.brand_mark), contentDescription = null, modifier = Modifier.height(24.dp))
             }
             Spacer(modifier = Modifier.width(9.dp))
             Column {
-                Text(text = "Ne İzlesek?", fontSize = 17.sp, fontWeight = FontWeight.Black, color = BrandIvory, letterSpacing = (-0.3).sp)
-                Text(text = "FİLM KARŞILAŞTIR", fontSize = 9.sp, fontWeight = FontWeight.Black, color = BrandGold, letterSpacing = 2.sp)
+                Text(text = "Ne İzlesek?", fontSize = NeonTokens.TextTitleSmall, fontWeight = FontWeight.Black, color = BrandIvory, letterSpacing = (-0.3).sp)
+                Text(text = "FİLM KARŞILAŞTIR", fontSize = NeonTokens.TextMicro, fontWeight = FontWeight.Black, color = BrandGold, letterSpacing = 2.sp)
             }
         }
 
@@ -1043,13 +1044,13 @@ private fun ChampionStoryCard(champion: Movie, roundsWon: Int, modifier: Modifie
                 Row(modifier = Modifier.padding(horizontal = 12.dp, vertical = 5.dp), verticalAlignment = Alignment.CenterVertically) {
                     Icon(Icons.Default.EmojiEvents, contentDescription = null, tint = BrandNoir, modifier = Modifier.size(15.dp))
                     Spacer(modifier = Modifier.width(5.dp))
-                    Text(text = "KAZANAN", fontSize = 12.sp, fontWeight = FontWeight.Black, color = BrandNoir, letterSpacing = 2.sp)
+                    Text(text = "KAZANAN", fontSize = NeonTokens.TextCaption, fontWeight = FontWeight.Black, color = BrandNoir, letterSpacing = 2.sp)
                 }
             }
             Spacer(modifier = Modifier.height(10.dp))
             Text(
                 text = champion.title,
-                fontSize = 28.sp,
+                fontSize = NeonTokens.TextDisplay,
                 lineHeight = 31.sp,
                 fontWeight = FontWeight.Black,
                 color = BrandIvory,
@@ -1060,7 +1061,7 @@ private fun ChampionStoryCard(champion: Movie, roundsWon: Int, modifier: Modifie
             Spacer(modifier = Modifier.height(6.dp))
             Text(
                 text = "${champion.year} • ${champion.genre} • ${champion.durationLabel()}",
-                fontSize = 12.sp,
+                fontSize = NeonTokens.TextCaption,
                 color = BrandIvory.copy(alpha = 0.8f),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
@@ -1069,10 +1070,10 @@ private fun ChampionStoryCard(champion: Movie, roundsWon: Int, modifier: Modifie
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(Icons.Default.Star, contentDescription = null, tint = BrandGold, modifier = Modifier.size(14.dp))
                 Spacer(modifier = Modifier.width(3.dp))
-                Text(text = "${champion.imdb}", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = BrandGold)
+                Text(text = "${champion.imdb}", fontSize = NeonTokens.TextBody, fontWeight = FontWeight.Bold, color = BrandGold)
                 Text(
                     text = if (roundsWon > 0) "  •  $roundsWon turda rakiplerini eledi" else "  •  Karşılaştırmanın galibi",
-                    fontSize = 12.sp,
+                    fontSize = NeonTokens.TextCaption,
                     color = BrandIvory.copy(alpha = 0.8f)
                 )
             }

@@ -119,6 +119,6 @@ fun QuickFilterSheet(
 @Composable
 private fun SheetLabel(text: String) {
     Spacer(Modifier.height(16.dp))
-    Text(text, fontSize = 12.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.6.sp, color = NeonBrand.Secondary)
+    Text(text, fontSize = NeonTokens.TextCaption, fontWeight = FontWeight.Bold, letterSpacing = 0.6.sp, color = NeonBrand.Secondary)
     Spacer(Modifier.height(8.dp))
 }

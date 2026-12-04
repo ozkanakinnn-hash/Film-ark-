@@ -40,10 +40,17 @@ object NeonTokens {
     val ButtonHeight = 52.dp
     val ButtonHeightSmall = 44.dp
 
-    // Küçük yazı ölçekleri (başlıklar Type.kt'den)
+    // Yazı ölçeği: 10 adım (eski ekranlardaki 23 farklı boyut buna indirildi)
+    val TextMicro = 10.sp
+    val TextLabel = 11.sp
     val TextCaption = 12.sp
     val TextBody = 14.sp
-    val TextLabel = 11.sp
+    val TextBodyLarge = 16.sp
+    val TextTitleSmall = 18.sp
+    val TextTitle = 20.sp
+    val TextTitleLarge = 24.sp
+    val TextDisplay = 28.sp
+    val TextHero = 36.sp
 
     // Animasyon süreleri (ms)
     const val MotionFast = 180

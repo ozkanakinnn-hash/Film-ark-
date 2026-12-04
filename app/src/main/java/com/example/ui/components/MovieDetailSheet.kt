@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import com.example.ui.theme.NeonTokens
 import androidx.compose.runtime.collectAsState
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material3.MaterialTheme
@@ -105,7 +106,7 @@ fun MovieDetailSheet(
     val context = LocalContext.current
     val enter = remember(movie.id) { Animatable(0f) }
     LaunchedEffect(movie.id) { enter.animateTo(1f, tween(CinemaMotion.DurationLong, easing = CinemaMotion.EmphasizedDecelerate)) }
-    val shape = RoundedCornerShape(28.dp)
+    val shape = NeonTokens.ShapeSheet
     val fuchsia = NeonBrand.FuchsiaGlow
     // Afişin baskın renginden üretilen atmosfer (yüklenene kadar marka fuşyası)
     val posterAccent by androidx.compose.animation.animateColorAsState(
@@ -187,26 +188,26 @@ fun MovieDetailSheet(
                 Column(modifier = Modifier.padding(horizontal = 20.dp)) {
                     Text(
                         text = movie.title,
-                        fontSize = 24.sp,
+                        fontSize = NeonTokens.TextTitleLarge,
                         lineHeight = 28.sp,
                         fontWeight = FontWeight.Black,
                         color = NeonBrand.Title,
                         modifier = Modifier.testTag("movie_detail_title")
                     )
                     if (movie.originalTitle.isNotBlank() && movie.originalTitle != movie.title) {
-                        Text(text = movie.originalTitle, fontSize = 13.sp, color = TextMuted)
+                        Text(text = movie.originalTitle, fontSize = NeonTokens.TextBody, color = TextMuted)
                     }
                     Spacer(Modifier.height(8.dp))
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         if (movie.imdb > 0.0) {
                             Icon(Icons.Default.Star, contentDescription = null, tint = NeonBrand.Star, modifier = Modifier.size(15.dp))
                             Spacer(Modifier.width(3.dp))
-                            Text("${movie.imdb}", fontSize = 14.sp, fontWeight = FontWeight.Bold, color = NeonBrand.Title)
-                            Text("  •  ", fontSize = 13.sp, color = NeonBrand.Secondary)
+                            Text("${movie.imdb}", fontSize = NeonTokens.TextBody, fontWeight = FontWeight.Bold, color = NeonBrand.Title)
+                            Text("  •  ", fontSize = NeonTokens.TextBody, color = NeonBrand.Secondary)
                         }
                         Text(
                             text = "${movie.year} • ${movie.genre} • ${movie.durationLabel()}${if (movie.isSeries) " • Dizi" else ""}",
-                            fontSize = 13.sp,
+                            fontSize = NeonTokens.TextBody,
                             color = NeonBrand.Secondary,
                             modifier = Modifier.testTag("movie_detail_meta")
                         )
@@ -215,24 +216,24 @@ fun MovieDetailSheet(
 
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         movie.platforms.forEach { platform ->
-                            Surface(color = NeonBrand.Card, shape = RoundedCornerShape(8.dp), border = BorderStroke(1.dp, CinemaBorder)) {
-                                Text(platform, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = NeonBrand.Title,
+                            Surface(color = NeonBrand.Card, shape = NeonTokens.ShapeSmall, border = BorderStroke(1.dp, CinemaBorder)) {
+                                Text(platform, fontSize = NeonTokens.TextCaption, fontWeight = FontWeight.SemiBold, color = NeonBrand.Title,
                                     modifier = Modifier.padding(horizontal = 9.dp, vertical = 4.dp))
                             }
                         }
-                        Surface(color = fuchsia.copy(alpha = 0.14f), shape = RoundedCornerShape(8.dp)) {
-                            Text(movie.audioBadgesText(), fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = fuchsia,
+                        Surface(color = fuchsia.copy(alpha = 0.14f), shape = NeonTokens.ShapeSmall) {
+                            Text(movie.audioBadgesText(), fontSize = NeonTokens.TextCaption, fontWeight = FontWeight.SemiBold, color = fuchsia,
                                 modifier = Modifier.padding(horizontal = 9.dp, vertical = 4.dp))
                         }
                     }
 
                     if (movie.logline.isNotBlank()) {
                         Spacer(Modifier.height(14.dp))
-                        Text(text = movie.logline, fontSize = 14.sp, lineHeight = 20.sp, color = NeonBrand.Title)
+                        Text(text = movie.logline, fontSize = NeonTokens.TextBody, lineHeight = 20.sp, color = NeonBrand.Title)
                     }
                     if (movie.whyWatch.isNotBlank()) {
                         Spacer(Modifier.height(10.dp))
-                        Text(text = "“${movie.whyWatch}”", fontSize = 13.sp, lineHeight = 18.sp, color = NeonBrand.Secondary,
+                        Text(text = "“${movie.whyWatch}”", fontSize = NeonTokens.TextBody, lineHeight = 18.sp, color = NeonBrand.Secondary,
                             modifier = Modifier.heightIn(max = 120.dp))
                     }
 
@@ -245,19 +246,19 @@ fun MovieDetailSheet(
                                 android.widget.Toast.makeText(context, "Veto edildi: ${movie.genre} türü daha az gelecek", android.widget.Toast.LENGTH_SHORT).show()
                                 onDismiss()
                             },
-                            shape = RoundedCornerShape(14.dp),
-                            border = BorderStroke(1.3.dp, Color(0xFFE5484D)),
+                            shape = NeonTokens.ShapeMedium,
+                            border = BorderStroke(1.3.dp, NeonBrand.Danger),
                             colors = ButtonDefaults.outlinedButtonColors(containerColor = NeonBrand.Card),
                             contentPadding = PaddingValues(horizontal = 8.dp),
                             modifier = Modifier.weight(1f).height(52.dp).testTag("movie_detail_veto")
                         ) {
-                            Icon(Icons.Default.Block, contentDescription = null, tint = Color(0xFFE5484D), modifier = Modifier.size(18.dp))
+                            Icon(Icons.Default.Block, contentDescription = null, tint = NeonBrand.Danger, modifier = Modifier.size(18.dp))
                             Spacer(Modifier.width(6.dp))
-                            Text("Veto Et", color = NeonBrand.Title, fontWeight = FontWeight.Bold, fontSize = 14.sp, maxLines = 1)
+                            Text("Veto Et", color = NeonBrand.Title, fontWeight = FontWeight.Bold, fontSize = NeonTokens.TextBody, maxLines = 1)
                         }
                         if (onToggleWatchLater != null) Button(
                             onClick = onToggleWatchLater,
-                            shape = RoundedCornerShape(14.dp),
+                            shape = NeonTokens.ShapeMedium,
                             colors = ButtonDefaults.buttonColors(
                                 containerColor = if (isInWatchLater) NeonBrand.Card else NeonBrand.Fuchsia,
                                 contentColor = Color.White
@@ -279,7 +280,7 @@ fun MovieDetailSheet(
                             Text(
                                 if (isInWatchLater) "İzleneceklerde" else "İzleneceklerime Ekle",
                                 fontWeight = FontWeight.Bold,
-                                fontSize = 13.sp,
+                                fontSize = NeonTokens.TextBody,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis
                             )
@@ -292,30 +293,30 @@ fun MovieDetailSheet(
                                 if (isWatched) com.example.data.repository.WatchedMovieRepository.removeWatched(movie.id)
                                 else com.example.data.repository.WatchedMovieRepository.markAsWatched(movie)
                             },
-                            shape = RoundedCornerShape(14.dp),
+                            shape = NeonTokens.ShapeMedium,
                             border = BorderStroke(1.2.dp, if (isWatched) NeonBrand.Turquoise else CinemaBorder),
                             colors = ButtonDefaults.outlinedButtonColors(containerColor = if (isWatched) NeonBrand.Petrol.copy(alpha = 0.5f) else NeonBrand.Card),
                             modifier = Modifier.weight(1f).height(48.dp).testTag("movie_detail_watched")
                         ) {
                             Icon(Icons.Default.CheckCircle, contentDescription = null, tint = NeonBrand.Turquoise, modifier = Modifier.size(18.dp))
                             Spacer(Modifier.width(6.dp))
-                            Text(if (isWatched) "İzledim ✓" else "İzledim", color = NeonBrand.Title, fontWeight = FontWeight.Bold, fontSize = 14.sp, maxLines = 1)
+                            Text(if (isWatched) "İzledim ✓" else "İzledim", color = NeonBrand.Title, fontWeight = FontWeight.Bold, fontSize = NeonTokens.TextBody, maxLines = 1)
                         }
                         OutlinedButton(
                             onClick = { showShare = true },
-                            shape = RoundedCornerShape(14.dp),
+                            shape = NeonTokens.ShapeMedium,
                             border = BorderStroke(1.2.dp, NeonBrand.Turquoise.copy(alpha = 0.8f)),
                             modifier = Modifier.weight(1f).height(48.dp).testTag("movie_detail_share")
                         ) {
                             Icon(Icons.Default.Share, contentDescription = null, tint = NeonBrand.Turquoise, modifier = Modifier.size(18.dp))
                             Spacer(Modifier.width(6.dp))
-                            Text("Paylaş", color = NeonBrand.Title, fontWeight = FontWeight.Bold, fontSize = 14.sp)
+                            Text("Paylaş", color = NeonBrand.Title, fontWeight = FontWeight.Bold, fontSize = NeonTokens.TextBody)
                         }
                     }
                     if (isWatched && showVeto) {
                         Spacer(Modifier.height(6.dp))
                         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
-                            Text("Senin puanın", color = NeonBrand.Secondary, fontSize = 13.sp, modifier = Modifier.weight(1f))
+                            Text("Senin puanın", color = NeonBrand.Secondary, fontSize = NeonTokens.TextBody, modifier = Modifier.weight(1f))
                             UserRatingStars(
                                 rating = myRating,
                                 onRate = { com.example.data.repository.WatchedMovieRepository.setRating(movie.id, it) },
@@ -331,7 +332,7 @@ fun MovieDetailSheet(
                     }
                     if (onAddToWheel != null) Button(
                         onClick = onAddToWheel,
-                        shape = RoundedCornerShape(14.dp),
+                        shape = NeonTokens.ShapeMedium,
                         colors = ButtonDefaults.buttonColors(containerColor = NeonBrand.Petrol, contentColor = NeonBrand.Title),
                         border = BorderStroke(1.dp, NeonBrand.Turquoise.copy(alpha = 0.5f)),
                         modifier = Modifier
@@ -341,7 +342,7 @@ fun MovieDetailSheet(
                     ) {
                         Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.size(20.dp))
                         Spacer(Modifier.width(6.dp))
-                        Text("Çarka Ekle", fontWeight = FontWeight.Black, fontSize = 15.sp)
+                        Text("Çarka Ekle", fontWeight = FontWeight.Black, fontSize = NeonTokens.TextBodyLarge)
                     }
                     if (similar.isNotEmpty() && onOpenMovie != null) {
                         Spacer(Modifier.height(24.dp))
@@ -356,7 +357,7 @@ fun MovieDetailSheet(
                                 Box(
                                     modifier = Modifier
                                         .width(104.dp)
-                                        .clip(RoundedCornerShape(14.dp))
+                                        .clip(NeonTokens.ShapeMedium)
                                         .clickable { onOpenMovie(m) }
                                         .testTag("movie_detail_similar_${m.id}")
                                 ) {

@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.example.ui.theme.NeonTokens
 import com.example.ui.components.posterZoom
 import androidx.compose.runtime.remember
 import androidx.compose.foundation.LocalIndication
@@ -75,11 +76,11 @@ private fun TabHeader(title: String, subtitle: String) {
     Column(modifier = Modifier.fillMaxWidth().padding(top = 20.dp, bottom = 8.dp)) {
         Text(
             title,
-            style = MaterialTheme.typography.displaySmall.copy(fontSize = 34.sp, lineHeight = 38.sp, letterSpacing = (-1.1).sp),
+            style = MaterialTheme.typography.displaySmall.copy(fontSize = NeonTokens.TextHero, lineHeight = 38.sp, letterSpacing = (-1.1).sp),
             color = TextPrimary
         )
         Spacer(Modifier.height(4.dp))
-        Text(subtitle, fontSize = 14.sp, color = TextMuted, lineHeight = 20.sp)
+        Text(subtitle, fontSize = NeonTokens.TextBody, color = TextMuted, lineHeight = 20.sp)
     }
 }
 
@@ -112,7 +113,7 @@ private fun SquareTile(
         modifier = Modifier
             .fillMaxWidth()
             .posterZoom(zoom)
-            .clip(RoundedCornerShape(18.dp))
+            .clip(NeonTokens.ShapeLarge)
             .clickable(interactionSource = zoom, indication = LocalIndication.current, onClickLabel = "${movie.title} kartını aç", onClick = onClick)
             .testTag(testTag)
     ) {
@@ -123,11 +124,11 @@ private fun SquareTile(
                 {
                     Text(
                         it,
-                        fontSize = 10.sp,
+                        fontSize = NeonTokens.TextMicro,
                         fontWeight = FontWeight.Bold,
                         color = badgeColor,
                         modifier = Modifier
-                            .background(Color(0xD909090D), RoundedCornerShape(8.dp))
+                            .background(Color(0xD909090D), NeonTokens.ShapeSmall)
                             .padding(horizontal = 7.dp, vertical = 3.dp)
                     )
                 }
@@ -190,7 +191,7 @@ fun UpcomingScreen(
         fullWidth {
             Text(
                 "Vizyon tarihleri TMDB'den alınır ve değişebilir.",
-                fontSize = 11.sp,
+                fontSize = NeonTokens.TextLabel,
                 color = TextMuted,
                 modifier = Modifier.padding(top = 8.dp)
             )
@@ -208,7 +209,7 @@ private fun UpcomingRow(
     testTag: String,
     onClick: () -> Unit
 ) {
-    val shape = RoundedCornerShape(18.dp)
+    val shape = NeonTokens.ShapeLarge
     val movie = item.asMovie()
     val zoom = remember { MutableInteractionSource() }
     Row(
@@ -241,25 +242,25 @@ private fun UpcomingRow(
         Column(modifier = Modifier.weight(1f).height(177.dp)) {
             Text(
                 badge,
-                fontSize = 11.5.sp,
+                fontSize = NeonTokens.TextLabel,
                 fontWeight = FontWeight.Bold,
                 color = badgeColor,
                 modifier = Modifier
-                    .background(badgeColor.copy(alpha = 0.14f), RoundedCornerShape(8.dp))
+                    .background(badgeColor.copy(alpha = 0.14f), NeonTokens.ShapeSmall)
                     .padding(horizontal = 8.dp, vertical = 4.dp)
             )
             Spacer(Modifier.height(7.dp))
-            Text(item.title, fontSize = 16.sp, fontWeight = FontWeight.Bold, color = TextPrimary, maxLines = 2, overflow = TextOverflow.Ellipsis, lineHeight = 19.sp)
+            Text(item.title, fontSize = NeonTokens.TextBodyLarge, fontWeight = FontWeight.Bold, color = TextPrimary, maxLines = 2, overflow = TextOverflow.Ellipsis, lineHeight = 19.sp)
             Text(
                 listOfNotNull(item.genre.ifBlank { null }, item.durationMins.takeIf { it > 0 }?.let { "$it dk" }).joinToString(" • "),
-                fontSize = 12.sp,
+                fontSize = NeonTokens.TextCaption,
                 color = TextMuted,
                 maxLines = 1
             )
             Spacer(Modifier.height(5.dp))
             Text(
                 item.logline,
-                fontSize = 11.5.sp,
+                fontSize = NeonTokens.TextLabel,
                 color = TextSecondary,
                 lineHeight = 16.sp,
                 maxLines = 4,
@@ -269,12 +270,12 @@ private fun UpcomingRow(
             if (item.trailerKey != null) {
                 Text(
                     "▶  Fragmanı izle",
-                    fontSize = 12.sp,
+                    fontSize = NeonTokens.TextCaption,
                     fontWeight = FontWeight.SemiBold,
                     color = TextPrimary,
                     modifier = Modifier
-                        .background(com.example.ui.theme.CinemaSurfaceVariant, RoundedCornerShape(12.dp))
-                        .border(1.dp, CinemaBorder, RoundedCornerShape(12.dp))
+                        .background(com.example.ui.theme.CinemaSurfaceVariant, NeonTokens.ShapeMedium)
+                        .border(1.dp, CinemaBorder, NeonTokens.ShapeMedium)
                         .padding(horizontal = 12.dp, vertical = 7.dp)
                 )
             }
@@ -340,10 +341,10 @@ fun ForumScreen() {
         fullWidth {
             Surface(
                 color = CinemaSurface,
-                shape = RoundedCornerShape(18.dp),
+                shape = NeonTokens.ShapeLarge,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .border(1.dp, CinemaBorder, RoundedCornerShape(18.dp))
+                    .border(1.dp, CinemaBorder, NeonTokens.ShapeLarge)
                     .testTag("forum_coming_soon_banner")
             ) {
                 Row(modifier = Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -351,7 +352,7 @@ fun ForumScreen() {
                     Spacer(Modifier.width(10.dp))
                     Text(
                         "Topluluk çok yakında açılıyor. Şimdilik bölümlere göz atabilirsin; konu açma ve yorum yazma henüz kapalı.",
-                        fontSize = 13.sp,
+                        fontSize = NeonTokens.TextBody,
                         color = TextSecondary,
                         lineHeight = 18.sp
                     )
@@ -359,7 +360,7 @@ fun ForumScreen() {
             }
         }
         items(topics, key = { it.second }) { (icon, title, desc) ->
-            val shape = RoundedCornerShape(18.dp)
+            val shape = NeonTokens.ShapeLarge
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -373,17 +374,17 @@ fun ForumScreen() {
             ) {
                 Box(
                     contentAlignment = Alignment.Center,
-                    modifier = Modifier.size(42.dp).background(com.example.ui.theme.CinemaSurfaceVariant, RoundedCornerShape(13.dp))
+                    modifier = Modifier.size(42.dp).background(com.example.ui.theme.CinemaSurfaceVariant, NeonTokens.ShapeMedium)
                 ) { Icon(icon, contentDescription = null, tint = PopcornGold, modifier = Modifier.size(21.dp)) }
                 Column {
-                    Text(title, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = TextPrimary, maxLines = 2)
+                    Text(title, fontSize = NeonTokens.TextBodyLarge, fontWeight = FontWeight.SemiBold, color = TextPrimary, maxLines = 2)
                     Spacer(Modifier.height(4.dp))
-                    Text(desc, fontSize = 12.sp, color = TextMuted, maxLines = 3, lineHeight = 16.sp)
+                    Text(desc, fontSize = NeonTokens.TextCaption, color = TextMuted, maxLines = 3, lineHeight = 16.sp)
                     Spacer(Modifier.height(6.dp))
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Icon(Icons.AutoMirrored.Filled.Chat, contentDescription = null, tint = TextMuted, modifier = Modifier.size(12.dp))
                         Spacer(Modifier.width(4.dp))
-                        Text("Yakında", fontSize = 10.sp, color = TextMuted, fontWeight = FontWeight.Bold)
+                        Text("Yakında", fontSize = NeonTokens.TextMicro, color = TextMuted, fontWeight = FontWeight.Bold)
                     }
                 }
             }
