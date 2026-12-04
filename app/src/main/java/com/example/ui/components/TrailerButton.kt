@@ -33,12 +33,24 @@ import com.example.ui.theme.TextPrimary
 import com.example.ui.theme.TextSecondary
 
 /**
- * Resmi fragmanı YouTube'da açar (YouTube uygulaması yüklüyse orada, değilse tarayıcıda).
+ * Resmi fragman uygulama içinde bir pencerede, YouTube'un RESMİ gömülü oynatıcısıyla oynatılır
+ * ([TrailerPlayerActivity]); gömmeye kapalı videolar için pencerede "YouTube'da Aç" yedeği vardır.
  *
- * Video uygulama içine gömülmez: YouTube API anahtarı gerekmez, YouTube'un oynatıcı/reklam
- * kurallarıyla çakışmaz ve izlenme kanal sahibine (stüdyoya) gider. Fragmanı olmayan filmde gizlenir.
+ * YouTube API Hizmetleri koşulları: oynatıcı değiştirilmez (logo, reklam, kontroller gizlenmez),
+ * en az 200x200 boyutundadır, video indirilmez/arka planda oynatılmaz, yalnızca kullanıcı dokununca yüklenir.
+ * Gizlilik dostu youtube-nocookie.com alanı kullanılır. API anahtarı gerekmez.
  */
 object TrailerLauncher {
+    private val KEY = Regex("^[A-Za-z0-9_-]{6,20}$")
+
+    /** Gömülü oynatıcı adresi (anahtar doğrulanmazsa null). */
+    fun embedUrl(trailerKey: String): String? =
+        if (KEY.matches(trailerKey)) {
+            "https://www.youtube-nocookie.com/embed/$trailerKey?autoplay=1&playsinline=1&rel=0"
+        } else {
+            null
+        }
+
     fun youtubeUrl(trailerKey: String): String = "https://www.youtube.com/watch?v=$trailerKey"
 
     fun open(context: Context, trailerKey: String): Boolean = runCatching {
@@ -56,14 +68,17 @@ fun TrailerButton(
 ) {
     val key = movie.trailerKey ?: return
     val context = LocalContext.current
-    // Noir 2.0: fragman sonuç ekranının birincil eylemi — altın dolgu. Video yine dışarıda (YouTube) açılır.
     NoirPrimaryButton(
         text = "Fragmanı izle",
         icon = Icons.Default.PlayArrow,
-        onClick = { TrailerLauncher.open(context, key) },
+        onClick = {
+            // Uygulama içi pencere; açılamazsa YouTube'a düşer
+            runCatching { context.startActivity(TrailerPlayerActivity.intent(context, movie.title, key)) }
+                .onFailure { TrailerLauncher.open(context, key) }
+        },
         modifier = modifier
             .fillMaxWidth()
-            .semantics { contentDescription = "Fragmanı izle, YouTube'da açılır" }
+            .semantics { contentDescription = "Fragmanı izle, uygulama içinde açılır" }
             .testTag("trailer_button")
     )
 }

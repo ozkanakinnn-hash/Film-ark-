@@ -1,0 +1,250 @@
+package com.example.ui.components
+
+import android.annotation.SuppressLint
+import androidx.activity.ComponentActivity
+import androidx.activity.OnBackPressedCallback
+import android.content.Context
+import android.content.Intent
+import android.graphics.Color
+import android.graphics.Typeface
+import android.os.Bundle
+import android.util.TypedValue
+import android.view.Gravity
+import android.view.View
+import android.view.ViewGroup
+import android.view.WindowManager
+import android.webkit.WebChromeClient
+import android.webkit.WebResourceRequest
+import android.webkit.WebView
+import android.webkit.WebViewClient
+import android.widget.FrameLayout
+import android.widget.LinearLayout
+import android.widget.TextView
+import com.example.BuildConfig
+
+/**
+ * Fragman oynatıcı penceresi (klasik View, Compose yok): karartılmış arka planda ortada neon kenarlı kart.
+ *
+ * Neden ayrı ekran: YouTube'un gömülü oynatıcısı videoyu pencerenin arkasındaki ayrı bir yüzeye çizer.
+ * Compose Dialog içinde (yuvarlak köşe/kırpma ile) bu yüzey örtülüp yalnızca ses geliyordu.
+ * Opak, donanım hızlandırmalı tam bir Activity penceresinde video ve oynatıcı kontrolleri düzgün görünür.
+ *
+ * YouTube API Hizmetleri kuralları: resmi oynatıcı değiştirilmeden kullanılır (logo, reklam, kontroller),
+ * en az 200x200, arka planda oynatma yok (ekran kapanınca WebView yok edilir), indirme yok.
+ */
+class TrailerPlayerActivity : ComponentActivity() {
+
+    private var webView: WebView? = null
+    private var root: FrameLayout? = null
+    private var fullscreenView: View? = null
+    private var fullscreenCallback: WebChromeClient.CustomViewCallback? = null
+    private var chromeClient: WebChromeClient? = null
+
+    @SuppressLint("SetJavaScriptEnabled")
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        window.addFlags(WindowManager.LayoutParams.FLAG_HARDWARE_ACCELERATED)
+        val key = intent.getStringExtra(EXTRA_KEY).orEmpty()
+        val title = intent.getStringExtra(EXTRA_TITLE).orEmpty()
+        val embedUrl = TrailerLauncher.embedUrl(key)
+        if (embedUrl == null) {
+            TrailerLauncher.open(this, key)
+            finish()
+            return
+        }
+
+        val accent = Color.parseColor("#E92769") // NeonBrand.FuchsiaGlow
+        val frame = FrameLayout(this).apply {
+            setBackgroundColor(Color.parseColor("#F209090D")) // karartılmış noir arka plan
+            setOnClickListener { finish() } // pencere dışına dokununca kapanır
+        }
+        root = frame
+
+        // Pencere: ortada yuvarlak köşeli koyu kart, ince neon fuşya kenar. WebView kırpılmaz (video yüzeyi görünür kalsın).
+        val column = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            gravity = Gravity.CENTER_VERTICAL
+            isClickable = true
+            background = android.graphics.drawable.GradientDrawable().apply {
+                setColor(Color.parseColor("#171116"))
+                cornerRadius = dp(18).toFloat()
+                setStroke(dp(1), Color.argb(170, 233, 39, 105))
+            }
+            setPadding(dp(1), dp(4), dp(1), dp(4))
+            tag = "trailer_player_window"
+        }
+
+        // Üst çubuk: başlık + kapat
+        val top = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(dp(16), dp(10), dp(4), dp(10))
+        }
+        top.addView(TextView(this).apply {
+            text = "$title • Fragman"
+            setTextColor(Color.parseColor("#F4F0ED"))
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f)
+            typeface = Typeface.DEFAULT_BOLD
+            maxLines = 1
+            ellipsize = android.text.TextUtils.TruncateAt.END
+        }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+        top.addView(TextView(this).apply {
+            text = "✕"
+            contentDescription = "Fragmanı kapat"
+            setTextColor(Color.parseColor("#F4F0ED"))
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 22f)
+            setPadding(dp(14), dp(6), dp(14), dp(6))
+            setOnClickListener { finish() }
+            tag = "trailer_player_close"
+        })
+
+        val player = WebView(this).apply {
+            setBackgroundColor(Color.BLACK)
+            setLayerType(View.LAYER_TYPE_HARDWARE, null)
+            settings.javaScriptEnabled = true
+            settings.domStorageEnabled = true
+            settings.mediaPlaybackRequiresUserGesture = false
+            settings.allowFileAccess = false
+            settings.allowContentAccess = false
+            webViewClient = object : WebViewClient() {
+                override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
+                    val host = request.url.host.orEmpty()
+                    if (host.endsWith("youtube-nocookie.com") && request.url.path.orEmpty().startsWith("/embed")) return false
+                    runCatching { startActivity(Intent(Intent.ACTION_VIEW, request.url)) }
+                    return true
+                }
+            }
+            chromeClient = object : WebChromeClient() {
+                override fun onShowCustomView(view: View, callback: CustomViewCallback) {
+                    fullscreenView = view
+                    fullscreenCallback = callback
+                    frame.addView(view, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
+                    column.visibility = View.GONE
+                }
+
+                override fun onHideCustomView() {
+                    fullscreenView?.let { frame.removeView(it) }
+                    fullscreenView = null
+                    fullscreenCallback = null
+                    column.visibility = View.VISIBLE
+                }
+            }
+            webChromeClient = chromeClient
+            loadDataWithBaseURL("https://${BuildConfig.APPLICATION_ID}/", playerHtml(embedUrl), "text/html", "utf-8", null)
+        }
+        webView = player
+        column.addView(top)
+        column.addView(player, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, playerHeight()))
+
+        // Alt: YouTube'da aç yedeği
+        val bottom = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(dp(16), dp(12), dp(16), dp(12))
+        }
+        bottom.addView(TextView(this).apply {
+            text = "Oynatılmıyorsa YouTube'da açabilirsin"
+            setTextColor(Color.parseColor("#AAA2A8"))
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f)
+        }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+        bottom.addView(TextView(this).apply {
+            text = "YouTube'da Aç ↗"
+            setTextColor(accent)
+            typeface = Typeface.DEFAULT_BOLD
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f)
+            setPadding(dp(8), dp(8), dp(8), dp(8))
+            setOnClickListener {
+                TrailerLauncher.open(this@TrailerPlayerActivity, key)
+                finish()
+            }
+            tag = "trailer_open_youtube"
+        })
+        column.addView(bottom)
+
+        frame.addView(
+            column,
+            FrameLayout.LayoutParams(windowWidth(), ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.CENTER)
+        )
+        setContentView(frame)
+
+        // Geri: önce tam ekrandan çık, sonra oynatıcıyı kapat
+        onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() {
+                if (fullscreenView != null) {
+                    fullscreenCallback?.onCustomViewHidden()
+                    chromeClient?.onHideCustomView()
+                } else {
+                    finish()
+                }
+            }
+        })
+    }
+
+    override fun onConfigurationChanged(newConfig: android.content.res.Configuration) {
+        super.onConfigurationChanged(newConfig)
+        // Döndürünce oynatıcı 16:9 kalsın
+        webView?.let { wv ->
+            wv.layoutParams = wv.layoutParams.apply { height = playerHeight() }
+            (wv.parent as? View)?.let { card ->
+                card.layoutParams = card.layoutParams.apply { width = windowWidth() }
+            }
+        }
+    }
+
+    override fun onPause() {
+        super.onPause()
+        webView?.onPause()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        webView?.onResume()
+    }
+
+    override fun onDestroy() {
+        webView?.apply {
+            stopLoading()
+            loadUrl("about:blank")
+            (parent as? ViewGroup)?.removeView(this)
+            destroy()
+        }
+        webView = null
+        super.onDestroy()
+    }
+
+    private fun dp(v: Int) = (v * resources.displayMetrics.density).toInt()
+
+    /** Pencere genişliği: ekranın kenarlarından 12dp içeride, yatayda en fazla ekran yüksekliğinin 16:9 karşılığı. */
+    private fun windowWidth(): Int {
+        val m = resources.displayMetrics
+        val byWidth = m.widthPixels - dp(24)
+        val byHeight = (m.heightPixels - dp(140)) * 16 / 9
+        return minOf(byWidth, byHeight).coerceAtLeast(dp(220))
+    }
+
+    private fun playerHeight(): Int = (windowWidth() - dp(2)) * 9 / 16
+
+    companion object {
+        const val EXTRA_KEY = "trailer_key"
+        const val EXTRA_TITLE = "trailer_title"
+
+        fun intent(context: Context, title: String, key: String): Intent =
+            Intent(context, TrailerPlayerActivity::class.java)
+                .putExtra(EXTRA_KEY, key)
+                .putExtra(EXTRA_TITLE, title)
+    }
+}
+
+/** Yalnızca doğrulanmış embed adresi eklenir (anahtar regex ile denetlenir; HTML enjeksiyonu yok). */
+internal fun playerHtml(embedUrl: String): String = """
+<!DOCTYPE html>
+<html><head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>html,body{margin:0;padding:0;background:#000;height:100%;overflow:hidden}
+iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}</style>
+</head><body>
+<iframe src="$embedUrl" title="YouTube video player"
+ allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+ referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</body></html>
+""".trimIndent()
