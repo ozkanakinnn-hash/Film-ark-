@@ -17,6 +17,8 @@ import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.onChildren
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
@@ -260,6 +262,7 @@ class ExampleRobolectricTest {
     composeTestRule.onNodeWithTag("profile_icon_button").performClick()
     composeTestRule.waitForIdle()
 
+    openLibraryTab("istatistik")
     composeTestRule.onNodeWithTag("profile_stats_chart_card").performScrollTo().assertIsDisplayed()
     composeTestRule.onNodeWithTag("genre_pie_chart").assertIsDisplayed()
     composeTestRule.onNodeWithTag("film_zevkiniz_card").performScrollTo().assertIsDisplayed()
@@ -269,6 +272,7 @@ class ExampleRobolectricTest {
     composeTestRule.onNodeWithTag("stats_mode_duration").performScrollTo().performClick()
     composeTestRule.waitForIdle()
 
+    openLibraryTab("izlediklerim")
     composeTestRule.onNodeWithTag("profile_watched_count").assertTextContains("1 Film", substring = true)
     composeTestRule.onNodeWithTag("profile_screen_list")
       .performScrollToNode(hasTestTag("watched_movie_card_$watchedId"))
@@ -503,11 +507,13 @@ class ExampleRobolectricTest {
     composeTestRule.onNodeWithTag("profile_icon_button").performClick()
     composeTestRule.waitForIdle()
 
+    openLibraryTab("istatistik")
     composeTestRule.onNodeWithTag("profile_screen_list")
       .performScrollToNode(hasTestTag("profile_collection_wall"))
     composeTestRule.onNodeWithTag("profile_collection_wall").assertIsDisplayed()
     composeTestRule.onNodeWithTag("collection_wall_tile_${sampleMovie.id}").assertIsDisplayed()
 
+    openLibraryTab("favoriler")
     composeTestRule.onNodeWithTag("profile_screen_list")
       .performScrollToNode(hasTestTag("profile_favorites_section"))
     composeTestRule.onNodeWithTag("profile_favorites_section").assertIsDisplayed()
@@ -765,6 +771,7 @@ class ExampleRobolectricTest {
 
     composeTestRule.onNodeWithTag("profile_icon_button").performClick()
     composeTestRule.waitForIdle()
+    openLibraryTab("kararlar")
     composeTestRule.onNodeWithTag("profile_screen_list")
       .performScrollToNode(hasTestTag("home_stats_entry_card"))
     composeTestRule.onNodeWithTag("home_stats_entry_card").performClick()
@@ -802,6 +809,7 @@ class ExampleRobolectricTest {
     composeTestRule.onNodeWithTag("profile_icon_button").performClick()
     composeTestRule.waitForIdle()
 
+    openLibraryTab("istatistik")
     composeTestRule.onNodeWithTag("profile_screen_list")
       .performScrollToNode(hasTestTag("genre_statistics_panel"))
     composeTestRule.onNodeWithTag("genre_statistics_panel").assertIsDisplayed()
@@ -887,6 +895,7 @@ class ExampleRobolectricTest {
     composeTestRule.onNodeWithTag("profile_icon_button").performClick()
     composeTestRule.waitForIdle()
 
+    openLibraryTab("istatistik")
     composeTestRule.onNodeWithTag("profile_pin_widget_card").performScrollTo().assertIsDisplayed()
   }
 
@@ -957,6 +966,7 @@ class ExampleRobolectricTest {
     val firstDecision = RoomRepository.savedDecisions.value.first()
     composeTestRule.onNodeWithTag("profile_icon_button").performClick()
     composeTestRule.waitForIdle()
+    openLibraryTab("kararlar")
     composeTestRule.onNodeWithTag("profile_screen_list")
       .performScrollToNode(hasTestTag("home_decision_share_${firstDecision.id}"))
     composeTestRule.onNodeWithTag("home_decision_share_${firstDecision.id}").performClick()
@@ -969,6 +979,7 @@ class ExampleRobolectricTest {
 
     // 2. Favorites list collage share dialog from ProfileScreen (zaten profildeyiz)
 
+    openLibraryTab("favoriler")
     composeTestRule.onNodeWithTag("profile_screen_list")
       .performScrollToNode(hasTestTag("share_favorites_list_button"))
     composeTestRule.onNodeWithTag("share_favorites_list_button").performClick()
@@ -1194,6 +1205,7 @@ class ExampleRobolectricTest {
 
     composeTestRule.onNodeWithTag("profile_icon_button").performClick()
     composeTestRule.waitForIdle()
+    openLibraryTab("kararlar")
     composeTestRule.onNodeWithTag("profile_screen_list")
       .performScrollToNode(hasTestTag("home_open_history_button"))
     composeTestRule.onNodeWithTag("home_open_history_button").performClick()
@@ -1231,6 +1243,7 @@ class ExampleRobolectricTest {
     seedSampleDecisions()
     composeTestRule.onNodeWithTag("profile_icon_button").performClick()
     composeTestRule.waitForIdle()
+    openLibraryTab("kararlar")
     composeTestRule.onNodeWithTag("profile_screen_list")
       .performScrollToNode(hasTestTag("home_open_history_button"))
     composeTestRule.onNodeWithTag("home_open_history_button").performClick()
@@ -1450,6 +1463,7 @@ class ExampleRobolectricTest {
     // Open History -> jump straight to DB Dashboard via history_open_dashboard_button
     composeTestRule.onNodeWithTag("profile_icon_button").performClick()
     composeTestRule.waitForIdle()
+    openLibraryTab("kararlar")
     composeTestRule.onNodeWithTag("profile_screen_list")
       .performScrollToNode(hasTestTag("home_open_history_button"))
     composeTestRule.onNodeWithTag("home_open_history_button").performClick()
@@ -1510,6 +1524,38 @@ class ExampleRobolectricTest {
     composeTestRule.onNodeWithTag("crash_report_share_button").performClick()
     composeTestRule.waitForIdle()
     assertNull("Report is cleared after sharing", com.example.crash.CrashReporter.pendingReport(app))
+  }
+
+  @Test
+  fun `quick filter sheet spins the wheel directly with chosen genre`() {
+    composeTestRule.onNodeWithTag("home_screen_list").performScrollToNode(hasTestTag("home_spin_filters_button"))
+    composeTestRule.onNodeWithTag("home_spin_filters_button").performClick()
+    composeTestRule.waitForIdle()
+    composeTestRule.onNodeWithTag("quick_filter_genre_komedi").performScrollTo().performClick()
+    composeTestRule.onNodeWithTag("quick_filter_spin_button").performClick()
+    composeTestRule.waitForIdle()
+    assertEquals(com.example.ui.viewmodel.Screen.WHEEL, decisionViewModel().currentScreen.value)
+    assertTrue(decisionViewModel().selectedGenres.value.contains("Komedi"))
+    composeTestRule.onNodeWithTag("spin_wheel_button").assertExists()
+  }
+
+  @Test
+  fun `movie detail marks watched and opens a similar movie`() {
+    val movie = MovieRepository.dailyUpdatedMovies.value.first()
+    composeTestRule.onNodeWithTag("home_screen_list").performScrollToNode(hasTestTag("new_releases_strip_section"))
+    composeTestRule.onNodeWithTag("new_releases_carousel")
+      .performScrollToNode(hasTestTag("new_release_card_${movie.id}"))
+    composeTestRule.onNodeWithTag("new_release_card_${movie.id}").performClick()
+    composeTestRule.waitForIdle()
+    composeTestRule.onNodeWithTag("movie_detail_watched").performScrollTo().performClick()
+    composeTestRule.waitForIdle()
+    assertTrue(WatchedMovieRepository.isWatched(movie.id))
+    composeTestRule.onNodeWithTag("movie_detail_similar").performScrollTo().assertIsDisplayed()
+    val similarNode = composeTestRule.onNodeWithTag("movie_detail_similar").onChildren().onFirst()
+    similarNode.performClick()
+    composeTestRule.waitForIdle()
+    composeTestRule.onNodeWithTag("movie_detail_title").assertExists()
+    composeTestRule.onNodeWithTag("movie_detail_close").performClick()
   }
 
   @Test
@@ -1613,6 +1659,20 @@ class ExampleRobolectricTest {
     composeTestRule.onNodeWithTag("settings_redo_onboarding").performClick()
     composeTestRule.waitForIdle()
     composeTestRule.onNodeWithTag("onboarding_screen").assertIsDisplayed()
+    // 3 kısa adım: tür (dizi+film), 3 sevilen tür, platform → isteğe bağlı "izlediklerini seç"
+    composeTestRule.onNodeWithTag("onboarding_kind_both").performClick()
+    composeTestRule.onNodeWithTag("onboarding_next_button").performClick()
+    composeTestRule.onNodeWithTag("onboarding_genre_komedi").performClick()
+    composeTestRule.onNodeWithTag("onboarding_genre_dram").performClick()
+    composeTestRule.onNodeWithTag("onboarding_genre_aksiyon").performClick()
+    composeTestRule.onNodeWithTag("onboarding_genre_gerilim").performClick()
+    composeTestRule.onNodeWithTag("onboarding_next_button").performClick()
+    composeTestRule.onNodeWithTag("onboarding_platform_netflix").performClick()
+    composeTestRule.onNodeWithTag("onboarding_open_watched_step").performClick()
+    composeTestRule.waitForIdle()
+    assertEquals(setOf("Komedi", "Dram", "Aksiyon"), com.example.data.repository.TasteProfileRepository.preferredGenres())
+    assertEquals(com.example.data.model.ContentKindFilter.BOTH, decisionViewModel().contentKindFilter.value)
+    assertEquals(setOf("Netflix"), decisionViewModel().selectedPlatforms.value)
     val candidates = com.example.data.repository.HighlightsRepository.popularMovies()
     val watched = candidates[0]
     val liked = candidates[1]
@@ -1650,7 +1710,11 @@ class ExampleRobolectricTest {
   @Test
   fun `home spin card opens the filter screen and VS row opens compare mode`() {
     composeTestRule.onNodeWithText("Seçimi çarka bırak").assertExists()
+    composeTestRule.onNodeWithTag("home_screen_list").performScrollToNode(hasTestTag("home_spin_filters_button"))
     composeTestRule.onNodeWithTag("home_spin_filters_button").performClick()
+    composeTestRule.waitForIdle()
+    composeTestRule.onNodeWithTag("quick_filter_sheet").assertIsDisplayed()
+    composeTestRule.onNodeWithTag("quick_filter_more_button").performClick()
     composeTestRule.waitForIdle()
     composeTestRule.onNodeWithTag("filter_screen_list").assertIsDisplayed()
     composeTestRule.onNodeWithTag("filter_custom_lists_row")
@@ -1712,6 +1776,14 @@ class ExampleRobolectricTest {
     com.example.crash.CrashReporter.clear(app)
   }
 
+  /** Sinema Günlüğüm (profil) sekmesine geç: izlenecekler, izlediklerim, favoriler, kararlar, istatistik. */
+  private fun openLibraryTab(key: String) {
+    composeTestRule.onNodeWithTag("profile_screen_list").performScrollToNode(hasTestTag("library_tabs"))
+    composeTestRule.onNodeWithTag("library_tabs").performScrollToNode(hasTestTag("library_tab_$key"))
+    composeTestRule.onNodeWithTag("library_tab_$key").performClick()
+    composeTestRule.waitForIdle()
+  }
+
   private fun decisionViewModel() =
     androidx.lifecycle.ViewModelProvider(composeTestRule.activity)[com.example.ui.viewmodel.DecisionViewModel::class.java]
 
@@ -1729,7 +1801,11 @@ class ExampleRobolectricTest {
   @Test
   fun `wheel result watch later stamp moves the film to profile`() {
     com.example.data.repository.WatchLaterRepository.clearForTests()
+    composeTestRule.onNodeWithTag("home_screen_list").performScrollToNode(hasTestTag("home_spin_filters_button"))
     composeTestRule.onNodeWithTag("home_spin_filters_button").performClick()
+    composeTestRule.waitForIdle()
+    composeTestRule.onNodeWithTag("quick_filter_sheet").assertIsDisplayed()
+    composeTestRule.onNodeWithTag("quick_filter_more_button").performClick()
     composeTestRule.waitForIdle()
     composeTestRule.onNodeWithTag("filter_screen_list")
       .performScrollToNode(hasTestTag("launch_wheel_button"))

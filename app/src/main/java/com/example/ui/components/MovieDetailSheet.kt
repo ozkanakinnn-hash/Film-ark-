@@ -1,5 +1,9 @@
 package com.example.ui.components
 
+import androidx.compose.runtime.collectAsState
+import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.aspectRatio
@@ -94,7 +98,9 @@ fun MovieDetailSheet(
     isInWatchLater: Boolean = false,
     onToggleWatchLater: (() -> Unit)? = null,
     /** Veto: türü zevk profilinde geri plana atar (çarktaki veto ile aynı kayıt) ve kartı kapatır. */
-    showVeto: Boolean = true
+    showVeto: Boolean = true,
+    /** Benzer filmlerden birine dokunulunca (null ise benzer filmler bölümü gösterilmez). */
+    onOpenMovie: ((Movie) -> Unit)? = null
 ) {
     val context = LocalContext.current
     val enter = remember(movie.id) { Animatable(0f) }
@@ -107,6 +113,17 @@ fun MovieDetailSheet(
     )
     val detailScroll = rememberScrollState()
     var showShare by remember(movie.id) { mutableStateOf(false) }
+    val watchedIds by com.example.data.repository.WatchedMovieRepository.watchedMovieIds.collectAsState()
+    val isWatched = watchedIds.contains(movie.id)
+    // Benzer filmler: aynı türden (film/dizi), izlenmemiş, tür + puan benzerliği
+    val similar = remember(movie.id) {
+        if (onOpenMovie == null) emptyList()
+        else com.example.data.repository.MovieRepository
+            .findSimilarAlternatives(movie, com.example.data.repository.WatchedMovieRepository.watchedMovieIds.value, limit = 10)
+            .map { it.movie }
+            .filter { it.isSeries == movie.isSeries }
+            .take(8)
+    }
 
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         BoxWithConstraints(
@@ -267,15 +284,31 @@ fun MovieDetailSheet(
                         }
                     }
                     Spacer(Modifier.height(10.dp))
-                    OutlinedButton(
-                        onClick = { showShare = true },
-                        shape = RoundedCornerShape(14.dp),
-                        border = BorderStroke(1.2.dp, NeonBrand.Turquoise.copy(alpha = 0.8f)),
-                        modifier = Modifier.fillMaxWidth().height(48.dp).testTag("movie_detail_share")
-                    ) {
-                        Icon(Icons.Default.Share, contentDescription = null, tint = NeonBrand.Turquoise, modifier = Modifier.size(18.dp))
-                        Spacer(Modifier.width(6.dp))
-                        Text("Paylaş", color = NeonBrand.Title, fontWeight = FontWeight.Bold, fontSize = 14.sp)
+                    Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
+                        if (showVeto) OutlinedButton(
+                            onClick = {
+                                if (isWatched) com.example.data.repository.WatchedMovieRepository.removeWatched(movie.id)
+                                else com.example.data.repository.WatchedMovieRepository.markAsWatched(movie)
+                            },
+                            shape = RoundedCornerShape(14.dp),
+                            border = BorderStroke(1.2.dp, if (isWatched) NeonBrand.Turquoise else CinemaBorder),
+                            colors = ButtonDefaults.outlinedButtonColors(containerColor = if (isWatched) NeonBrand.Petrol.copy(alpha = 0.5f) else NeonBrand.Card),
+                            modifier = Modifier.weight(1f).height(48.dp).testTag("movie_detail_watched")
+                        ) {
+                            Icon(Icons.Default.CheckCircle, contentDescription = null, tint = NeonBrand.Turquoise, modifier = Modifier.size(18.dp))
+                            Spacer(Modifier.width(6.dp))
+                            Text(if (isWatched) "İzledim ✓" else "İzledim", color = NeonBrand.Title, fontWeight = FontWeight.Bold, fontSize = 14.sp, maxLines = 1)
+                        }
+                        OutlinedButton(
+                            onClick = { showShare = true },
+                            shape = RoundedCornerShape(14.dp),
+                            border = BorderStroke(1.2.dp, NeonBrand.Turquoise.copy(alpha = 0.8f)),
+                            modifier = Modifier.weight(1f).height(48.dp).testTag("movie_detail_share")
+                        ) {
+                            Icon(Icons.Default.Share, contentDescription = null, tint = NeonBrand.Turquoise, modifier = Modifier.size(18.dp))
+                            Spacer(Modifier.width(6.dp))
+                            Text("Paylaş", color = NeonBrand.Title, fontWeight = FontWeight.Bold, fontSize = 14.sp)
+                        }
                     }
 
                     Spacer(Modifier.height(10.dp))
@@ -296,6 +329,28 @@ fun MovieDetailSheet(
                         Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.size(20.dp))
                         Spacer(Modifier.width(6.dp))
                         Text("Çarka Ekle", fontWeight = FontWeight.Black, fontSize = 15.sp)
+                    }
+                    if (similar.isNotEmpty() && onOpenMovie != null) {
+                        Spacer(Modifier.height(24.dp))
+                        Text("Benzer ${if (movie.isSeries) "diziler" else "filmler"}", style = MaterialTheme.typography.titleMedium, color = NeonBrand.Title)
+                        Spacer(Modifier.height(10.dp))
+                        androidx.compose.foundation.lazy.LazyRow(
+                            horizontalArrangement = Arrangement.spacedBy(10.dp),
+                            modifier = Modifier.testTag("movie_detail_similar")
+                        ) {
+                            items(similar.size) { i ->
+                                val m = similar[i]
+                                Box(
+                                    modifier = Modifier
+                                        .width(104.dp)
+                                        .clip(RoundedCornerShape(14.dp))
+                                        .clickable { onOpenMovie(m) }
+                                        .testTag("movie_detail_similar_${m.id}")
+                                ) {
+                                    PremiumPosterCard(movie = m, cornerRadius = 14.dp, subtitle = "${m.year}", modifier = Modifier.fillMaxWidth())
+                                }
+                            }
+                        }
                     }
                     Spacer(Modifier.height(20.dp))
                 }

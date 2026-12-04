@@ -24,6 +24,18 @@ object OnboardingPreferences {
         _shouldShow.value = !sp.getBoolean(KEY_DONE, false) && Build.FINGERPRINT != "robolectric"
     }
 
+    private const val KEY_KIND = "taste_kind_v2"
+    private const val KEY_PLATFORMS = "taste_platforms_v2"
+
+    /** İlk kullanımın 1. ve 3. adımı: içerik türü (`movies|series|both`) ve kullanılan platformlar. */
+    fun saveBasics(kindId: String, platforms: Set<String>) {
+        prefs?.edit()?.putString(KEY_KIND, kindId)?.putStringSet(KEY_PLATFORMS, platforms)?.apply()
+    }
+
+    fun savedKindId(): String? = prefs?.getString(KEY_KIND, null)
+
+    fun savedPlatforms(): Set<String> = prefs?.getStringSet(KEY_PLATFORMS, null)?.toSet().orEmpty()
+
     fun markDone() {
         _shouldShow.value = false
         prefs?.edit()?.putBoolean(KEY_DONE, true)?.apply()

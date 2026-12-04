@@ -70,6 +70,8 @@ val LightCinemaPalette = DarkCinemaPalette
 object NeonBrand {
     val Noir = Color(0xFF09090D)
     val Bordo = Color(0xFF65152D)
+    /** Koyu bordo: derin arka plan ışıkları ve bölüm zeminleri. */
+    val DeepBordo = Color(0xFF401020)
     val Fuchsia = Color(0xFFB51F4B)
     /** Küçük metin/ince çizgi için fuşyanın parlak neon tonu. */
     val FuchsiaGlow = Color(0xFFE92769)

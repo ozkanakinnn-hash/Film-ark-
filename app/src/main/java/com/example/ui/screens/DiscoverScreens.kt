@@ -139,7 +139,7 @@ private fun SquareTile(
 
 @Composable
 private fun EmptyNote(text: String) {
-    Text(text, fontSize = 13.sp, color = TextMuted, modifier = Modifier.padding(vertical = 24.dp))
+    com.example.ui.components.NeonEmptyState(title = "Şimdilik boş", message = text)
 }
 
 private val gridPadding = PaddingValues(start = 20.dp, end = 20.dp, bottom = 24.dp)
@@ -336,7 +336,7 @@ fun ForumScreen() {
         contentPadding = gridPadding,
         modifier = Modifier.fillMaxSize().testTag("forum_screen_grid")
     ) {
-        fullWidth { TabHeader("Forum", "Film ve dizi severlerle sohbet alanı") }
+        fullWidth { TabHeader("Topluluk", "Film ve dizi severlerle sohbet alanı") }
         fullWidth {
             Surface(
                 color = CinemaSurface,
@@ -350,7 +350,7 @@ fun ForumScreen() {
                     Icon(Icons.Default.Lock, contentDescription = null, tint = PopcornGold, modifier = Modifier.size(20.dp))
                     Spacer(Modifier.width(10.dp))
                     Text(
-                        "Forum çok yakında açılıyor. Şimdilik bölümlere göz atabilirsin; konu açma ve yorum yazma henüz kapalı.",
+                        "Topluluk çok yakında açılıyor. Şimdilik bölümlere göz atabilirsin; konu açma ve yorum yazma henüz kapalı.",
                         fontSize = 13.sp,
                         color = TextSecondary,
                         lineHeight = 18.sp

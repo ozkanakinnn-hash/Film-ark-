@@ -28,7 +28,7 @@ private val tabs = listOf(
     BottomTab(Screen.UPCOMING, "Yakında", Icons.Outlined.Event, "bottom_nav_upcoming"),
     BottomTab(Screen.POPULAR, "Popüler", Icons.Outlined.LocalFireDepartment, "bottom_nav_popular"),
     BottomTab(Screen.SERIES, "Diziler", Icons.Outlined.Tv, "bottom_nav_series"),
-    BottomTab(Screen.FORUM, "Forum", Icons.AutoMirrored.Outlined.Chat, "bottom_nav_forum")
+    BottomTab(Screen.FORUM, "Topluluk", Icons.AutoMirrored.Outlined.Chat, "bottom_nav_forum")
 )
 
 /**

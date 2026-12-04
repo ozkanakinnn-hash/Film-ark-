@@ -339,13 +339,7 @@ fun HistoryScreen(
 
             Spacer(modifier = Modifier.height(18.dp))
 
-            GenreStatisticsPanel(
-                savedDecisions = savedDecisions,
-                favoriteMovieIds = favoriteMovieIds,
-                watchedMovies = watchedMovies
-            )
-
-            Spacer(modifier = Modifier.height(20.dp))
+            // Tür istatistikleri yalnızca Sinema Günlüğüm → İstatistik sekmesinde (tekrar yok)
 
             // Search input
             OutlinedTextField(

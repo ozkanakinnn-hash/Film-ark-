@@ -220,7 +220,8 @@ fun DecisionApp(
             }),
             isInWatchLater = watchLaterIds.contains(movie.id),
             onToggleWatchLater = if (tabDetailIsUpcoming) null else ({ viewModel.toggleWatchLater(movie) }),
-            showVeto = !tabDetailIsUpcoming
+            showVeto = !tabDetailIsUpcoming,
+            onOpenMovie = if (tabDetailIsUpcoming) null else ({ tabDetailMovie = it })
         )
     }
     CinematicBackdrop(sceneKey = currentScreen) {
@@ -274,6 +275,13 @@ fun DecisionApp(
                         onHistoryClick = { viewModel.navigateTo(Screen.HISTORY) },
                         onProfileClick = { viewModel.navigateTo(Screen.PROFILE) },
                         onStatsClick = { viewModel.navigateTo(Screen.STATS) },
+                        onOpenPopular = { viewModel.navigateTo(Screen.POPULAR) },
+                        selectedGenres = selectedGenres,
+                        selectedPlatforms = selectedPlatforms,
+                        quickPoolSize = { viewModel.quickPoolSize() },
+                        onToggleGenre = { viewModel.toggleGenre(it) },
+                        onTogglePlatform = { viewModel.togglePlatform(it) },
+                        onQuickSpin = { viewModel.quickSpin() },
                         onSavedDecisionClick = { movie -> viewModel.selectMovieForFlex(movie) }
                     )
                 }
@@ -485,6 +493,7 @@ fun DecisionApp(
                     val candidates = remember { viewModel.onboardingCandidates() }
                     com.example.ui.screens.OnboardingScreen(
                         candidates = candidates,
+                        onSaveBasics = { kind, genres, platforms -> viewModel.saveTasteBasics(kind, genres, platforms) },
                         onFinish = { watched, liked -> viewModel.completeTasteOnboarding(watched, liked) },
                         onSkip = { viewModel.skipTasteOnboarding() }
                     )
