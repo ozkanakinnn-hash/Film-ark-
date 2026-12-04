@@ -115,6 +115,8 @@ fun MovieDetailSheet(
     var showShare by remember(movie.id) { mutableStateOf(false) }
     val watchedIds by com.example.data.repository.WatchedMovieRepository.watchedMovieIds.collectAsState()
     val isWatched = watchedIds.contains(movie.id)
+    val watchedEntries by com.example.data.repository.WatchedMovieRepository.watchedMovies.collectAsState()
+    val myRating = watchedEntries.firstOrNull { it.movieId == movie.id }?.userRating ?: 0
     // Benzer filmler: aynı türden (film/dizi), izlenmemiş, tür + puan benzerliği
     val similar = remember(movie.id) {
         if (onOpenMovie == null) emptyList()
@@ -308,6 +310,17 @@ fun MovieDetailSheet(
                             Icon(Icons.Default.Share, contentDescription = null, tint = NeonBrand.Turquoise, modifier = Modifier.size(18.dp))
                             Spacer(Modifier.width(6.dp))
                             Text("Paylaş", color = NeonBrand.Title, fontWeight = FontWeight.Bold, fontSize = 14.sp)
+                        }
+                    }
+                    if (isWatched && showVeto) {
+                        Spacer(Modifier.height(6.dp))
+                        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
+                            Text("Senin puanın", color = NeonBrand.Secondary, fontSize = 13.sp, modifier = Modifier.weight(1f))
+                            UserRatingStars(
+                                rating = myRating,
+                                onRate = { com.example.data.repository.WatchedMovieRepository.setRating(movie.id, it) },
+                                tagPrefix = "movie_detail_rating"
+                            )
                         }
                     }
 

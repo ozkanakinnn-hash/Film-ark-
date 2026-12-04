@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -1029,6 +1030,13 @@ private fun WatchedMovieCard(
                         text = "${watched.year} • ${watched.durationMins} dk • ${watched.genre}",
                         fontSize = 12.sp,
                         color = TextSecondary
+                    )
+                    com.example.ui.components.UserRatingStars(
+                        rating = watched.userRating,
+                        onRate = { com.example.data.repository.WatchedMovieRepository.setRating(watched.movieId, it) },
+                        tagPrefix = "watched_rating_${watched.movieId}",
+                        starSize = 18.dp,
+                        modifier = Modifier.offset(x = (-8).dp)
                     )
                 }
 

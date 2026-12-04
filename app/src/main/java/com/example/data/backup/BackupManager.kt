@@ -107,7 +107,12 @@ object BackupManager {
 
         val db = AppDatabase.getInstance(context)
         if (decisions.isNotEmpty()) db.savedDecisionDao().upsertDecisions(decisions)
-        watched.forEach { db.watchedMovieDao().insertWatchedMovie(it) }
+        // Eski yedeklerde puan yok (0): cihazdaki puan korunur.
+        val existingRatings = db.watchedMovieDao().getAllWatchedMoviesOnce().associate { it.movieId to it.userRating }
+        watched.forEach { w ->
+            val keep = existingRatings[w.movieId] ?: 0
+            db.watchedMovieDao().insertWatchedMovie(if (w.userRating == 0 && keep > 0) w.copy(userRating = keep) else w)
+        }
         if (lists.isNotEmpty()) db.customWheelListDao().upsertLists(lists)
         favorites.forEach { id -> runCatching { db.watchedMovieDao().updateFavorite(id, true) } }
 
@@ -157,7 +162,7 @@ object BackupManager {
         .put("movieId", movieId).put("title", title).put("year", year).put("durationMins", durationMins)
         .put("genre", genre).put("imdb", imdb).put("watchedAtMillis", watchedAtMillis)
         .put("personalNote", personalNote).put("wantToRewatch", wantToRewatch).put("isFavorite", isFavorite)
-        .put("posterPath", posterPath ?: "")
+        .put("posterPath", posterPath ?: "").put("userRating", userRating)
 
     private fun JSONObject.toWatchedEntity(): WatchedMovieEntity? {
         val id = str("movieId")
@@ -169,7 +174,8 @@ object BackupManager {
             watchedAtMillis = optLong("watchedAtMillis", 0L).coerceAtLeast(0L),
             personalNote = str("personalNote"), wantToRewatch = optBoolean("wantToRewatch", false),
             isFavorite = optBoolean("isFavorite", false),
-            posterPath = str("posterPath").takeIf { it.isPosterPath() }
+            posterPath = str("posterPath").takeIf { it.isPosterPath() },
+            userRating = optInt("userRating", 0).coerceIn(0, 5)
         )
     }
 
