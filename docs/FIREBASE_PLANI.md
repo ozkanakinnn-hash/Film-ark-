@@ -15,8 +15,15 @@ Topluluk görüntüleme modunda, Film Gecesi kapalı kalır.
    içermez ama herkese açık depoya koymak istemezsen GitHub Actions secret'ı olarak da eklenebilir).
 4. Konsolda aç: **Authentication** (Anonim + Google), **Firestore** (bölge: `europe-west3` Frankfurt),
    **App Check** (Play Integrity).
-5. Ücretsiz Spark planı başlangıç için yeterli; Cloud Functions için **Blaze** (kullandıkça öde) gerekir —
-   aylık bütçe uyarısı (ör. 5 $) kurulmalı.
+5. **Plan: mevcut ücretsiz Spark planı kullanılır, Blaze'e geçilmez.** Bu yüzden Cloud Functions YOK;
+   sunucu işleri aşağıdaki gibi güvenlik kuralları + istemci + GitHub Actions ile yapılır (haber uygulamasındaki
+   RSS botuyla aynı yöntem). İleride Blaze'e geçilirse aynı mantık Functions'a taşınabilir.
+
+### Mevcut Firebase projesi (`haber-68a3c`) kullanılabilir mi?
+Evet, aynı projeye ikinci bir Android uygulaması eklenebilir. Ancak bir projede tek varsayılan Firestore veritabanı ve
+tek güvenlik kuralı dosyası olur; iki uygulamanın kuralları aynı dosyada birleşmek zorunda kalır, kotalar da paylaşılır.
+**Önerim: Spark planında yeni ve ücretsiz bir proje (`ne-izlesek`)**. Yine de mevcut projeyi istersen kurallar
+`rooms/`, `topics/`, `reports/`, `users/` yollarıyla haber koleksiyonlarından ayrılır ve tek dosyada yazılır.
 
 ---
 
@@ -27,7 +34,8 @@ Topluluk görüntüleme modunda, Film Gecesi kapalı kalır.
 | Firebase Auth | Film Gecesi: **anonim giriş** (hesap açmadan). Topluluk: **Google ile giriş** zorunlu (moderasyon için kimlik) |
 | Cloud Firestore | Odalar, oylar, konular, yorumlar, şikâyetler |
 | App Check (Play Integrity) | Yalnız gerçek uygulamadan istek |
-| Cloud Functions | Oda süresi dolunca silme, kazananı hesaplama, şikâyet sayısı eşiğinde gizleme |
+| Güvenlik kuralları | Kazananın geçerliliği, kişi başı oy/film sınırı, şikâyet sayacı (+1, kişi başı bir kez) |
+| GitHub Actions (zamanlanmış) | Süresi dolan odaları silme (servis hesabı anahtarı repo secret'ı olarak) |
 | Remote Config (isteğe bağlı) | Topluluğu uzaktan aç/kapat |
 
 Uygulama içinde: `data/remote/` altında `FilmNightRepository`, `CommunityRepository` arayüzleri;
@@ -49,9 +57,11 @@ rooms/{roomCode}
   votes/{uid}: movieIds[] (≤3)
 ```
 
-- Kazanan **sunucuda** (Cloud Function) hesaplanır; çark animasyonu bu sonuca göre çizilir (mevcut kural:
-  animasyon her zaman gerçek kazananla aynı).
-- Oda 24 saat sonra otomatik silinir. Kişisel veri: yalnız takma ad.
+- Kazanan Functions olmadan belirlenir: oylama bitince oda sahibi `winnerId`'yi yazar; kural, yazılan filmin
+  `pool` içinde olmasını ve durumun `voting → done` geçişini zorunlu kılar. Hesap herkeste aynıdır (en çok oy,
+  eşitlikte film id'sine göre sabit sıra), böylece her üye sonucu kendisi doğrulayabilir. Çark animasyonu bu sonuca
+  göre çizilir (mevcut kural: animasyon her zaman gerçek kazananla aynı).
+- Oda 24 saat sonra GitHub Actions işiyle silinir; o zamana kadar `expiresAt` geçmiş odalar uygulamada gösterilmez. Kişisel veri: yalnız takma ad.
 - Güvenlik kuralı özeti: yalnız üyeler okur; herkes yalnız kendi `votes/{uid}` belgesini yazar;
   `pool` ekleme oda `lobby` durumundayken ve kişi başı ≤3.
 
@@ -60,7 +70,8 @@ rooms/{roomCode}
 App Store kılavuzu 1.2 ve Play UGC politikası için yayına çıkmadan ÖNCE şunlar zorunlu:
 - Google ile giriş, kullanım koşulları onayı
 - Her gönderi/yorumda **Şikâyet et** ve **Kullanıcıyı engelle**
-- Küfür/spoiler filtresi (istemci + Cloud Function), şikâyet eşiğinde otomatik gizleme
+- Küfür/spoiler filtresi (istemcide), şikâyet eşiğinde otomatik gizleme: `posts/{id}/reports/{uid}` (kişi başı bir) +
+  kuralla yalnız +1 artabilen `reportCount`; 3 ve üstü gizlenir
 - Uygulama içi iletişim adresi, moderatör paneli (Firestore konsolu ya da basit yönetici ekranı)
 
 ```
@@ -81,6 +92,6 @@ users/{uid}: displayName, blockedUids[]
 ## 6. Uygulama sırası
 
 1. `google-services.json` + bağımlılıklar (BOM 34.x: auth, firestore, appcheck-playintegrity) — APK boyutu ölçülür.
-2. Film Gecesi: oda oluştur/katıl, havuz, oylama, kazanan (Functions), Robolectric + Firestore emülatör testleri.
+2. Film Gecesi: oda oluştur/katıl, havuz, oylama, kazanan (kurallarla doğrulanır), Robolectric + Firestore emülatör testleri.
 3. Topluluk: giriş, okuma, yazma + şikâyet/engelleme/filtre; moderasyon hazır olmadan yazma açılmaz.
 4. Gizlilik metinleri ve mağaza formları.
