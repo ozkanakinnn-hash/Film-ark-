@@ -15,5 +15,7 @@ data class WatchedMovieEntity(
     val personalNote: String = "",
     val wantToRewatch: Boolean = false,
     val isFavorite: Boolean = false,
-    val posterPath: String? = null
+    val posterPath: String? = null,
+    /** Kullanıcının kendi puanı: 0 = puanlanmadı, 1–5 yıldız. */
+    val userRating: Int = 0
 )
