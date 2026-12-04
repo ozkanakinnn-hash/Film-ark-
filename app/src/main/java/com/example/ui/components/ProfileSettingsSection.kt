@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import com.example.ui.theme.NeonTokens
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.border
@@ -88,22 +89,22 @@ fun ProfileSettingsSection(modifier: Modifier = Modifier) {
     Card(
         modifier = modifier
             .fillMaxWidth()
-            .border(1.dp, CinemaBorder, RoundedCornerShape(16.dp))
+            .border(1.dp, CinemaBorder, NeonTokens.ShapeLarge)
             .testTag("profile_settings_section"),
-        shape = RoundedCornerShape(16.dp),
+        shape = NeonTokens.ShapeLarge,
         colors = CardDefaults.cardColors(containerColor = CinemaSurface)
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
-            Text("AYARLAR", fontSize = 10.sp, fontWeight = FontWeight.Black, letterSpacing = 1.4.sp, color = TextMuted)
+            Text("AYARLAR", fontSize = NeonTokens.TextMicro, fontWeight = FontWeight.Black, letterSpacing = 1.4.sp, color = TextMuted)
             Spacer(modifier = Modifier.height(10.dp))
 
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(modifier = Modifier.weight(1f)) {
-                    Text("Animasyonları azalt", fontSize = 14.sp, fontWeight = FontWeight.Bold, color = TextPrimary)
+                    Text("Animasyonları azalt", fontSize = NeonTokens.TextBody, fontWeight = FontWeight.Bold, color = TextPrimary)
                     Text(
                         "Tür açılış sahnesi ve kayan şerit kapanır, çark daha kısa döner. " +
                             "Telefonda animasyonlar kapalıysa kendiliğinden açılır.",
-                        fontSize = 11.sp, color = TextSecondary, lineHeight = 15.sp
+                        fontSize = NeonTokens.TextLabel, color = TextSecondary, lineHeight = 15.sp
                     )
                 }
                 Spacer(modifier = Modifier.width(8.dp))
@@ -116,11 +117,11 @@ fun ProfileSettingsSection(modifier: Modifier = Modifier) {
             }
 
             Spacer(modifier = Modifier.height(16.dp))
-            Text("Yedekle ve geri yükle", fontSize = 14.sp, fontWeight = FontWeight.Bold, color = TextPrimary)
+            Text("Yedekle ve geri yükle", fontSize = NeonTokens.TextBody, fontWeight = FontWeight.Bold, color = TextPrimary)
             Text(
                 "Geçmiş, izlediklerin, notların, favorilerin, özel listelerin ve \"İzlenecekler\" " +
                     "senin seçtiğin bir dosyaya kaydedilir. Hiçbir sunucuya gönderilmez.",
-                fontSize = 11.sp, color = TextSecondary, lineHeight = 15.sp
+                fontSize = NeonTokens.TextLabel, color = TextSecondary, lineHeight = 15.sp
             )
             Spacer(modifier = Modifier.height(10.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
@@ -145,7 +146,7 @@ fun ProfileSettingsSection(modifier: Modifier = Modifier) {
             }
             status?.let {
                 Spacer(modifier = Modifier.height(8.dp))
-                Text(it, fontSize = 12.sp, color = TextSecondary, modifier = Modifier.testTag("profile_backup_status"))
+                Text(it, fontSize = NeonTokens.TextCaption, color = TextSecondary, modifier = Modifier.testTag("profile_backup_status"))
             }
         }
     }

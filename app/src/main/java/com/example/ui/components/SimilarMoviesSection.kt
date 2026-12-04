@@ -1,5 +1,7 @@
 package com.example.ui.components
 
+import com.example.ui.theme.NeonBrand
+import com.example.ui.theme.NeonTokens
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -72,10 +74,10 @@ fun SimilarMoviesSection(
             .border(
                 width = 1.2.dp,
                 brush = Brush.verticalGradient(listOf(CinemaBorder, CinemaBorder)),
-                shape = RoundedCornerShape(22.dp)
+                shape = NeonTokens.ShapeLarge
             )
             .testTag("similar_movies_module"),
-        shape = RoundedCornerShape(22.dp),
+        shape = NeonTokens.ShapeLarge,
         colors = CardDefaults.cardColors(containerColor = CinemaSurface)
     ) {
         Column(
@@ -106,7 +108,7 @@ fun SimilarMoviesSection(
                         } else {
                             "Beğenmedin mi veya İzledin mi?"
                         },
-                        fontSize = 15.sp,
+                        fontSize = NeonTokens.TextBodyLarge,
                         fontWeight = FontWeight.ExtraBold,
                         color = TextPrimary,
                         modifier = Modifier.testTag("similar_movies_header")
@@ -114,13 +116,13 @@ fun SimilarMoviesSection(
                 }
 
                 Surface(
-                    color = Color(0x3306B6D4),
-                    shape = RoundedCornerShape(8.dp),
+                    color = NeonBrand.Turquoise.copy(alpha = 0.2f),
+                    shape = NeonTokens.ShapeSmall,
                     border = BorderStroke(1.dp, CinemaBorder)
                 ) {
                     Text(
                         text = "${recommendations.size} Alternatif",
-                        fontSize = 11.sp,
+                        fontSize = NeonTokens.TextLabel,
                         fontWeight = FontWeight.Bold,
                         color = ElectricCyan,
                         modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
@@ -132,7 +134,7 @@ fun SimilarMoviesSection(
 
             Text(
                 text = "'${targetMovie.title}' ile tür (${targetMovie.genre}) ve puanı (★ ${targetMovie.imdb}) bakımından en yakın öneriler:",
-                fontSize = 11.sp,
+                fontSize = NeonTokens.TextLabel,
                 color = TextSecondary,
                 lineHeight = 15.sp
             )
@@ -163,7 +165,7 @@ private fun SimilarMovieItemCard(
     val movie = recommendation.movie
     Surface(
         color = CinemaSurfaceVariant,
-        shape = RoundedCornerShape(16.dp),
+        shape = NeonTokens.ShapeLarge,
         border = BorderStroke(1.dp, CinemaBorder),
         modifier = Modifier
             .fillMaxWidth()
@@ -199,12 +201,12 @@ private fun SimilarMovieItemCard(
                     horizontalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
                     Surface(
-                        color = Color(0x3310B981),
-                        shape = RoundedCornerShape(6.dp)
+                        color = NeonBrand.Turquoise.copy(alpha = 0.16f),
+                        shape = NeonTokens.ShapeSmall
                     ) {
                         Text(
                             text = "#$rankIndex • %${recommendation.matchPercent} Benzer",
-                            fontSize = 10.sp,
+                            fontSize = NeonTokens.TextMicro,
                             fontWeight = FontWeight.Bold,
                             color = EmeraldGreen,
                             modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
@@ -221,7 +223,7 @@ private fun SimilarMovieItemCard(
                         Spacer(modifier = Modifier.width(2.dp))
                         Text(
                             text = "${movie.imdb}",
-                            fontSize = 11.sp,
+                            fontSize = NeonTokens.TextLabel,
                             fontWeight = FontWeight.Bold,
                             color = PopcornGold
                         )
@@ -232,7 +234,7 @@ private fun SimilarMovieItemCard(
 
                 Text(
                     text = movie.title,
-                    fontSize = 14.sp,
+                    fontSize = NeonTokens.TextBody,
                     fontWeight = FontWeight.Bold,
                     color = TextPrimary,
                     maxLines = 2,
@@ -244,7 +246,7 @@ private fun SimilarMovieItemCard(
 
                 Text(
                     text = "${movie.year} • ${movie.durationLabel()} • ${movie.genre}",
-                    fontSize = 11.sp,
+                    fontSize = NeonTokens.TextLabel,
                     color = TextSecondary,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
@@ -254,7 +256,7 @@ private fun SimilarMovieItemCard(
 
                 Text(
                     text = recommendation.reasonLabel,
-                    fontSize = 11.sp,
+                    fontSize = NeonTokens.TextLabel,
                     fontWeight = FontWeight.SemiBold,
                     color = ElectricCyan,
                     maxLines = 1,
@@ -270,11 +272,11 @@ private fun SimilarMovieItemCard(
                         movie.platforms.take(2).forEach { platform ->
                             Surface(
                                 color = Color(0x33FFFFFF),
-                                shape = RoundedCornerShape(6.dp)
+                                shape = NeonTokens.ShapeSmall
                             ) {
                                 Text(
                                     text = platform,
-                                    fontSize = 10.sp,
+                                    fontSize = NeonTokens.TextMicro,
                                     color = TextPrimary,
                                     modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
                                 )
@@ -292,7 +294,7 @@ private fun SimilarMovieItemCard(
                     containerColor = NeonPurple,
                     contentColor = Color.White
                 ),
-                shape = RoundedCornerShape(12.dp),
+                shape = NeonTokens.ShapeMedium,
                 contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp),
                 modifier = Modifier
                     .defaultMinSize(minWidth = 48.dp, minHeight = 48.dp)
@@ -306,7 +308,7 @@ private fun SimilarMovieItemCard(
                     )
                     Text(
                         text = "Seç",
-                        fontSize = 11.sp,
+                        fontSize = NeonTokens.TextLabel,
                         fontWeight = FontWeight.Bold
                     )
                 }

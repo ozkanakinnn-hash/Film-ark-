@@ -240,7 +240,7 @@ fun HomeScreen(
                             ) {
                                 Text(
                                     text = if (watchedCount > 99) "99" else "$watchedCount",
-                                    fontSize = 9.5.sp,
+                                    fontSize = NeonTokens.TextMicro,
                                     fontWeight = FontWeight.Bold,
                                     color = colors.background
                                 )
@@ -255,7 +255,7 @@ fun HomeScreen(
         item {
             Column(modifier = Modifier.padding(horizontal = NeonTokens.ScreenPadding)) {
                 Spacer(Modifier.height(18.dp))
-                Text(text = greeting, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = colors.textMuted)
+                Text(text = greeting, fontSize = NeonTokens.TextBody, fontWeight = FontWeight.SemiBold, color = colors.textMuted)
                 Spacer(Modifier.height(4.dp))
                 Text(
                     text = androidx.compose.ui.text.buildAnnotatedString {
@@ -264,13 +264,13 @@ fun HomeScreen(
                         append("ne izlesek?")
                         pop()
                     },
-                    style = MaterialTheme.typography.displayMedium.copy(fontSize = 36.sp, lineHeight = 40.sp, letterSpacing = (-1.2).sp),
+                    style = MaterialTheme.typography.displayMedium.copy(fontSize = NeonTokens.TextHero, lineHeight = 40.sp, letterSpacing = (-1.2).sp),
                     color = colors.textPrimary
                 )
                 Spacer(Modifier.height(6.dp))
                 Text(
                     text = NeonTokens.SLOGAN,
-                    fontSize = 13.5.sp,
+                    fontSize = NeonTokens.TextBody,
                     color = colors.textSecondary,
                     modifier = Modifier.testTag("home_slogan")
                 )
@@ -315,17 +315,17 @@ fun HomeScreen(
                         .padding(22.dp)
                         .width(190.dp)
                 ) {
-                    Text(text = "KARAR ÇARKI", fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.2.sp, color = colors.marqueeGold)
+                    Text(text = "KARAR ÇARKI", fontSize = NeonTokens.TextLabel, fontWeight = FontWeight.Bold, letterSpacing = 1.2.sp, color = colors.marqueeGold)
                     Spacer(Modifier.height(8.dp))
                     Text(
                         text = "Seçimi çarka bırak",
-                        style = MaterialTheme.typography.headlineMedium.copy(fontSize = 24.sp, lineHeight = 28.sp),
+                        style = MaterialTheme.typography.headlineMedium.copy(fontSize = NeonTokens.TextTitleLarge, lineHeight = 28.sp),
                         color = colors.textPrimary
                     )
                     Spacer(Modifier.height(6.dp))
                     Text(
                         text = "$poolCount yapım hazır",
-                        fontSize = 13.5.sp,
+                        fontSize = NeonTokens.TextBody,
                         color = colors.textSecondary,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
@@ -429,7 +429,7 @@ fun HomeScreen(
             ) {
                 Text(
                     text = "Tümü",
-                    fontSize = 13.5.sp,
+                    fontSize = NeonTokens.TextBody,
                     fontWeight = FontWeight.SemiBold,
                     color = colors.marqueeGold,
                     modifier = Modifier
@@ -443,7 +443,7 @@ fun HomeScreen(
             if (savedDecisions.isEmpty()) {
                 Text(
                     text = "Henüz bir seçim yok. İlk çevirişinden sonra burada görünür.",
-                    fontSize = 13.5.sp,
+                    fontSize = NeonTokens.TextBody,
                     color = colors.textMuted,
                     modifier = Modifier.padding(horizontal = NeonTokens.ScreenPadding)
                 )
@@ -451,7 +451,7 @@ fun HomeScreen(
         }
 
         items(savedDecisions.take(3), key = { it.id }) { decision ->
-            val rowShape = RoundedCornerShape(18.dp)
+            val rowShape = NeonTokens.ShapeLarge
             Row(
                 modifier = Modifier
                     .padding(horizontal = 20.dp, vertical = 5.dp)
@@ -479,7 +479,7 @@ fun HomeScreen(
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
                         text = decision.movie.title,
-                        fontSize = 15.sp,
+                        fontSize = NeonTokens.TextBodyLarge,
                         fontWeight = FontWeight.SemiBold,
                         color = colors.textPrimary,
                         maxLines = 1,
@@ -488,7 +488,7 @@ fun HomeScreen(
                     Spacer(Modifier.height(3.dp))
                     Text(
                         text = "${decision.dateText.replace(" • ", " · ")} · ${decision.mode} · +${decision.minutesSaved} dk",
-                        fontSize = 12.5.sp,
+                        fontSize = NeonTokens.TextCaption,
                         color = colors.textMuted,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
@@ -543,14 +543,14 @@ private fun ExploreTileCard(tile: ExploreTile, modifier: Modifier) {
         Box(
             modifier = Modifier
                 .size(36.dp)
-                .background(NeonBrand.DeepBordo, RoundedCornerShape(10.dp)),
+                .background(NeonBrand.DeepBordo, NeonTokens.ShapeSmall),
             contentAlignment = Alignment.Center
         ) {
             Icon(tile.icon, contentDescription = null, tint = colors.marqueeGold, modifier = Modifier.size(19.dp))
         }
         Spacer(Modifier.weight(1f))
-        Text(text = tile.title, fontSize = 14.sp, fontWeight = FontWeight.Bold, color = colors.textPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis)
-        Text(text = tile.subtitle, fontSize = 11.5.sp, color = colors.textMuted, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(text = tile.title, fontSize = NeonTokens.TextBody, fontWeight = FontWeight.Bold, color = colors.textPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(text = tile.subtitle, fontSize = NeonTokens.TextLabel, color = colors.textMuted, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }
 
@@ -571,11 +571,11 @@ private fun DuelPromoCard(posters: List<Movie>, onClick: () -> Unit) {
             .testTag("compare_mode_button")
     ) {
         Column(modifier = Modifier.align(Alignment.CenterStart).padding(start = 20.dp).width(170.dp)) {
-            Text("FİLM KAYDIRMACA", fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.2.sp, color = NeonBrand.Turquoise)
+            Text("FİLM KAYDIRMACA", fontSize = NeonTokens.TextLabel, fontWeight = FontWeight.Bold, letterSpacing = 1.2.sp, color = NeonBrand.Turquoise)
             Spacer(Modifier.height(6.dp))
             Text("İki film, tek kazanan", style = MaterialTheme.typography.headlineSmall, color = colors.textPrimary)
             Spacer(Modifier.height(4.dp))
-            Text("Kaydır, seç, şampiyonu paylaş.", fontSize = 12.5.sp, color = colors.textSecondary)
+            Text("Kaydır, seç, şampiyonu paylaş.", fontSize = NeonTokens.TextCaption, color = colors.textSecondary)
         }
         if (posters.size == 2) {
             Box(modifier = Modifier.align(Alignment.CenterEnd).padding(end = 18.dp).width(150.dp).height(150.dp)) {
@@ -592,7 +592,7 @@ private fun DuelPromoCard(posters: List<Movie>, onClick: () -> Unit) {
                             .align(if (i == 0) Alignment.CenterStart else Alignment.CenterEnd)
                             .size(width = 80.dp, height = 120.dp)
                             .rotate(if (i == 0) -7f else 7f)
-                            .border(1.5.dp, if (i == 0) NeonBrand.Turquoise else NeonBrand.FuchsiaGlow, RoundedCornerShape(12.dp))
+                            .border(1.5.dp, if (i == 0) NeonBrand.Turquoise else NeonBrand.FuchsiaGlow, NeonTokens.ShapeMedium)
                     )
                 }
                 Box(
@@ -603,7 +603,7 @@ private fun DuelPromoCard(posters: List<Movie>, onClick: () -> Unit) {
                         .border(2.dp, NeonBrand.FuchsiaGlow, CircleShape),
                     contentAlignment = Alignment.Center
                 ) {
-                    Text("VS", fontSize = 13.sp, fontWeight = FontWeight.Black, color = colors.textPrimary)
+                    Text("VS", fontSize = NeonTokens.TextBody, fontWeight = FontWeight.Black, color = colors.textPrimary)
                 }
             }
         }

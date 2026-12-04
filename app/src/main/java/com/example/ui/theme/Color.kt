@@ -48,7 +48,8 @@ val DarkCinemaPalette = CinemaPalette(
     velvetCrimson = Color(0xFFB51F4B),
     rosePremiere = Color(0xFFFF5C8A),
     filmTeal = Color(0xFF32C5BE),
-    emeraldTicket = Color(0xFF22C55E),
+    // Onay rengi paletteki turkuaz (yeşil kullanılmaz)
+    emeraldTicket = Color(0xFF32C5BE),
     vetoRed = Color(0xFFEF4444),
     textPrimary = Color(0xFFF4F0ED),
     textSecondary = Color(0xFFAAA2A8),
@@ -85,6 +86,10 @@ object NeonBrand {
     val Card = Color(0xFF171116)
     /** Turkuaz vurgu (SOLDAKİ, onay). */
     val Turquoise = Color(0xFF32C5BE)
+    /** Silme / veto / hata. */
+    val Danger = Color(0xFFEF4444)
+    /** Kırmızı zemin üstündeki açık metin. */
+    val DangerSoft = Color(0xFFFCA5A5)
 }
 
 val LocalCinemaPalette = staticCompositionLocalOf { DarkCinemaPalette }

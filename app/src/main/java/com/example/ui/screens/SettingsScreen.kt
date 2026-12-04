@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.example.ui.theme.NeonTokens
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -84,14 +85,14 @@ fun SettingsScreen(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .background(CinemaSurface, RoundedCornerShape(16.dp))
-                    .border(1.dp, CinemaBorder, RoundedCornerShape(16.dp))
+                    .background(CinemaSurface, NeonTokens.ShapeLarge)
+                    .border(1.dp, CinemaBorder, NeonTokens.ShapeLarge)
                     .padding(16.dp)
             ) {
-                Text("Zevkini yeniden seç", fontSize = 14.sp, fontWeight = FontWeight.Bold, color = TextPrimary)
+                Text("Zevkini yeniden seç", fontSize = NeonTokens.TextBody, fontWeight = FontWeight.Bold, color = TextPrimary)
                 Text(
                     "İzlediğin ve beğendiğin film/dizileri seçerek \"Sana Özel\" önerileri güncelle.",
-                    fontSize = 11.sp,
+                    fontSize = NeonTokens.TextLabel,
                     color = TextSecondary,
                     lineHeight = 15.sp
                 )
@@ -110,7 +111,7 @@ fun SettingsScreen(
         item {
             Text(
                 "Ne İzlesek? ${BuildConfig.VERSION_NAME}",
-                fontSize = 11.sp,
+                fontSize = NeonTokens.TextLabel,
                 color = TextMuted,
                 modifier = Modifier.padding(bottom = 32.dp)
             )

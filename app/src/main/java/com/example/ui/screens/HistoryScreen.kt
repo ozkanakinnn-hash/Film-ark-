@@ -1,5 +1,7 @@
 package com.example.ui.screens
 
+import com.example.ui.theme.NeonBrand
+import com.example.ui.theme.NeonTokens
 import com.example.data.model.normalizeSelectionModeCategory
 
 import androidx.activity.compose.BackHandler
@@ -223,7 +225,7 @@ fun HistoryScreen(
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(20.dp))
+                    .clip(NeonTokens.ShapeLarge)
                     .background(
                         Brush.linearGradient(
                             listOf(
@@ -235,7 +237,7 @@ fun HistoryScreen(
                     .border(
                         1.dp,
                         Brush.horizontalGradient(listOf(NeonPurple, PopcornGold)),
-                        RoundedCornerShape(20.dp)
+                        NeonTokens.ShapeLarge
                     )
                     .padding(20.dp)
                     .testTag("history_summary_card")
@@ -249,7 +251,7 @@ fun HistoryScreen(
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
                                 text = "ÇARK ARŞİVİ • YEREL VERİTABANI",
-                                fontSize = 11.sp,
+                                fontSize = NeonTokens.TextLabel,
                                 fontWeight = FontWeight.Bold,
                                 color = ElectricCyan,
                                 letterSpacing = 1.sp
@@ -257,19 +259,19 @@ fun HistoryScreen(
                             Spacer(modifier = Modifier.height(4.dp))
                             Text(
                                 text = "${savedDecisions.size} Film Seçildi",
-                                fontSize = 26.sp,
+                                fontSize = NeonTokens.TextTitleLarge,
                                 fontWeight = FontWeight.Black,
                                 color = PopcornGold
                             )
                             Text(
                                 text = "$totalMinutes dakika karar verme süresi kurtarıldı",
-                                fontSize = 12.sp,
+                                fontSize = NeonTokens.TextCaption,
                                 color = TextSecondary
                             )
                         }
 
                         Surface(
-                            color = Color(0x3310B981),
+                            color = NeonBrand.Turquoise.copy(alpha = 0.16f),
                             shape = CircleShape,
                             modifier = Modifier.size(54.dp)
                         ) {
@@ -288,12 +290,12 @@ fun HistoryScreen(
                         Spacer(modifier = Modifier.height(12.dp))
                         Surface(
                             color = CinemaSurface.copy(alpha = 0.72f),
-                            shape = RoundedCornerShape(10.dp),
+                            shape = NeonTokens.ShapeSmall,
                             modifier = Modifier.semantics(mergeDescendants = true) {}
                         ) {
                             Text(
                                 text = "En Çok Çıkan Tür: $topGenre",
-                                fontSize = 12.sp,
+                                fontSize = NeonTokens.TextCaption,
                                 fontWeight = FontWeight.SemiBold,
                                 color = TextPrimary,
                                 modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
@@ -305,18 +307,18 @@ fun HistoryScreen(
 
                     Surface(
                         color = PopcornGold.copy(alpha = 0.16f),
-                        shape = RoundedCornerShape(12.dp),
+                        shape = NeonTokens.ShapeMedium,
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clip(RoundedCornerShape(12.dp))
-                            .border(1.dp, PopcornGold.copy(alpha = 0.45f), RoundedCornerShape(12.dp))
+                            .clip(NeonTokens.ShapeMedium)
+                            .border(1.dp, PopcornGold.copy(alpha = 0.45f), NeonTokens.ShapeMedium)
                             .clickable { onOpenDashboard() }
                             .testTag("history_open_dashboard_button")
                     ) {
                         Column(modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp)) {
                             Text(
                                 text = "📊 Veritabanı Dashboard: En Sık Seçilen Tür & Filmler →",
-                                fontSize = 12.sp,
+                                fontSize = NeonTokens.TextCaption,
                                 fontWeight = FontWeight.Bold,
                                 color = PopcornGold
                             )
@@ -326,7 +328,7 @@ fun HistoryScreen(
                                 Spacer(modifier = Modifier.height(2.dp))
                                 Text(
                                     text = "#1 Tür: $previewGenre • #1 Film: ${previewMovie.movie.title} (${previewMovie.selectionCount}x)",
-                                    fontSize = 11.sp,
+                                    fontSize = NeonTokens.TextLabel,
                                     color = TextPrimary,
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis
@@ -352,7 +354,7 @@ fun HistoryScreen(
                     Text(
                         text = "Film adı, tür veya mod ara...",
                         color = TextMuted,
-                        fontSize = 14.sp
+                        fontSize = NeonTokens.TextBody
                     )
                 },
                 leadingIcon = {
@@ -379,7 +381,7 @@ fun HistoryScreen(
                     }
                 },
                 singleLine = true,
-                shape = RoundedCornerShape(16.dp),
+                shape = NeonTokens.ShapeLarge,
                 colors = OutlinedTextFieldDefaults.colors(
                     focusedBorderColor = ElectricCyan,
                     unfocusedBorderColor = CinemaBorder,
@@ -406,7 +408,7 @@ fun HistoryScreen(
                         label = {
                             Text(
                                 text = filter.label,
-                                fontSize = 12.sp,
+                                fontSize = NeonTokens.TextCaption,
                                 fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium
                             )
                         },
@@ -430,7 +432,7 @@ fun HistoryScreen(
             ) {
                 Text(
                     text = "Seçim Kronolojisi (${filteredDecisions.size})",
-                    fontSize = 16.sp,
+                    fontSize = NeonTokens.TextBodyLarge,
                     fontWeight = FontWeight.Bold,
                     color = TextPrimary,
                     modifier = Modifier.testTag("history_chronology_header")
@@ -438,7 +440,7 @@ fun HistoryScreen(
                 if (selectedFilter != HistoryModeFilter.ALL || searchQuery.isNotBlank()) {
                     Text(
                         text = "Filtreli görünüm",
-                        fontSize = 12.sp,
+                        fontSize = NeonTokens.TextCaption,
                         color = ElectricCyan
                     )
                 }
@@ -454,7 +456,7 @@ fun HistoryScreen(
                         .fillMaxWidth()
                         .padding(vertical = 8.dp)
                         .testTag("history_empty_state"),
-                    shape = RoundedCornerShape(20.dp),
+                    shape = NeonTokens.ShapeLarge,
                     colors = CardDefaults.cardColors(containerColor = CinemaSurface)
                 ) {
                     Column(
@@ -463,7 +465,7 @@ fun HistoryScreen(
                             .padding(24.dp),
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
-                        Text(text = "🎞️", fontSize = 36.sp)
+                        Text(text = "🎞️", fontSize = NeonTokens.TextHero)
                         Spacer(modifier = Modifier.height(10.dp))
                         Text(
                             text = if (savedDecisions.isEmpty()) {
@@ -471,7 +473,7 @@ fun HistoryScreen(
                             } else {
                                 "Aramanla eşleşen film bulunamadı"
                             },
-                            fontSize = 16.sp,
+                            fontSize = NeonTokens.TextBodyLarge,
                             fontWeight = FontWeight.Bold,
                             color = TextPrimary
                         )
@@ -482,7 +484,7 @@ fun HistoryScreen(
                             } else {
                                 "Farklı bir film adı, tür veya mod filtresi deneyebilirsin."
                             },
-                            fontSize = 13.sp,
+                            fontSize = NeonTokens.TextBody,
                             color = TextSecondary
                         )
                         if (savedDecisions.isNotEmpty()) {
@@ -509,9 +511,9 @@ fun HistoryScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(vertical = 6.dp)
-                        .border(1.dp, CinemaBorder.copy(alpha = 0.6f), RoundedCornerShape(18.dp))
+                        .border(1.dp, CinemaBorder.copy(alpha = 0.6f), NeonTokens.ShapeLarge)
                         .testTag("history_decision_card_${decision.id}"),
-                    shape = RoundedCornerShape(18.dp),
+                    shape = NeonTokens.ShapeLarge,
                     colors = CardDefaults.cardColors(containerColor = CinemaSurface)
                 ) {
                     Column(
@@ -547,7 +549,7 @@ fun HistoryScreen(
                                 ) {
                                     Text(
                                         text = decision.movie.title,
-                                        fontSize = 16.sp,
+                                        fontSize = NeonTokens.TextBodyLarge,
                                         fontWeight = FontWeight.Bold,
                                         color = TextPrimary,
                                         maxLines = 2,
@@ -556,12 +558,12 @@ fun HistoryScreen(
                                     )
                                     Spacer(modifier = Modifier.width(6.dp))
                                     Surface(
-                                        color = Color(0x3310B981),
-                                        shape = RoundedCornerShape(8.dp)
+                                        color = NeonBrand.Turquoise.copy(alpha = 0.16f),
+                                        shape = NeonTokens.ShapeSmall
                                     ) {
                                         Text(
                                             text = "+${decision.minutesSaved} dk",
-                                            fontSize = 11.sp,
+                                            fontSize = NeonTokens.TextLabel,
                                             fontWeight = FontWeight.Bold,
                                             color = EmeraldGreen,
                                             modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
@@ -573,7 +575,7 @@ fun HistoryScreen(
 
                                 Text(
                                     text = "${decision.dateText} • ${decision.mode}",
-                                    fontSize = 12.sp,
+                                    fontSize = NeonTokens.TextCaption,
                                     color = ElectricCyan,
                                     fontWeight = FontWeight.Medium
                                 )
@@ -582,7 +584,7 @@ fun HistoryScreen(
 
                                 Text(
                                     text = "${decision.movie.year} • ${decision.movie.durationLabel()} • ${decision.movie.genre}",
-                                    fontSize = 12.sp,
+                                    fontSize = NeonTokens.TextCaption,
                                     color = TextMuted,
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis
@@ -604,7 +606,7 @@ fun HistoryScreen(
                                         Spacer(modifier = Modifier.width(3.dp))
                                         Text(
                                             text = "${decision.movie.imdb}",
-                                            fontSize = 12.sp,
+                                            fontSize = NeonTokens.TextCaption,
                                             fontWeight = FontWeight.Bold,
                                             color = PopcornGold
                                         )
@@ -612,8 +614,8 @@ fun HistoryScreen(
 
                                     if (isFavorite) {
                                         Surface(
-                                            color = Color(0x29EF4444),
-                                            shape = RoundedCornerShape(6.dp)
+                                            color = NeonBrand.Danger.copy(alpha = 0.16f),
+                                            shape = NeonTokens.ShapeSmall
                                         ) {
                                             Row(
                                                 modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
@@ -622,15 +624,15 @@ fun HistoryScreen(
                                                 Icon(
                                                     imageVector = Icons.Default.Favorite,
                                                     contentDescription = "Favori",
-                                                    tint = Color(0xFFF87171),
+                                                    tint = NeonBrand.Danger,
                                                     modifier = Modifier.size(11.dp)
                                                 )
                                                 Spacer(modifier = Modifier.width(3.dp))
                                                 Text(
                                                     text = "Favori",
-                                                    fontSize = 10.sp,
+                                                    fontSize = NeonTokens.TextMicro,
                                                     fontWeight = FontWeight.SemiBold,
-                                                    color = Color(0xFFFCA5A5)
+                                                    color = NeonBrand.DangerSoft
                                                 )
                                             }
                                         }
@@ -638,8 +640,8 @@ fun HistoryScreen(
 
                                     if (isWatched) {
                                         Surface(
-                                            color = Color(0x2910B981),
-                                            shape = RoundedCornerShape(6.dp)
+                                            color = NeonBrand.Turquoise.copy(alpha = 0.16f),
+                                            shape = NeonTokens.ShapeSmall
                                         ) {
                                             Row(
                                                 modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
@@ -654,7 +656,7 @@ fun HistoryScreen(
                                                 Spacer(modifier = Modifier.width(3.dp))
                                                 Text(
                                                     text = "İzlendi",
-                                                    fontSize = 10.sp,
+                                                    fontSize = NeonTokens.TextMicro,
                                                     fontWeight = FontWeight.SemiBold,
                                                     color = EmeraldGreen
                                                 )
@@ -674,9 +676,9 @@ fun HistoryScreen(
                         ) {
                             Surface(
                                 color = ElectricCyan.copy(alpha = 0.16f),
-                                shape = RoundedCornerShape(10.dp),
+                                shape = NeonTokens.ShapeSmall,
                                 modifier = Modifier
-                                    .clip(RoundedCornerShape(10.dp))
+                                    .clip(NeonTokens.ShapeSmall)
                                     .clickable { shareTargetMovie = decision.movie }
                                     .testTag("history_share_button_${decision.id}")
                             ) {
@@ -693,7 +695,7 @@ fun HistoryScreen(
                                     Spacer(modifier = Modifier.width(5.dp))
                                     Text(
                                         text = "Paylaş",
-                                        fontSize = 12.sp,
+                                        fontSize = NeonTokens.TextCaption,
                                         fontWeight = FontWeight.Bold,
                                         color = ElectricCyan
                                     )
@@ -704,9 +706,9 @@ fun HistoryScreen(
 
                             Surface(
                                 color = CinemaTheme.colors.selectedChipFill,
-                                shape = RoundedCornerShape(10.dp),
+                                shape = NeonTokens.ShapeSmall,
                                 modifier = Modifier
-                                    .clip(RoundedCornerShape(10.dp))
+                                    .clip(NeonTokens.ShapeSmall)
                                     .clickable { onMovieFlexClick(decision.movie) }
                                     .testTag("history_flex_button_${decision.id}")
                             ) {
@@ -716,7 +718,7 @@ fun HistoryScreen(
                                 ) {
                                     Text(
                                         text = "Flex Kartı",
-                                        fontSize = 12.sp,
+                                        fontSize = NeonTokens.TextCaption,
                                         fontWeight = FontWeight.Bold,
                                         color = PopcornGold
                                     )
@@ -775,7 +777,7 @@ fun HistoryScreen(
                         showClearConfirmDialog = false
                         onClearHistory()
                     },
-                    colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFDC2626)),
+                    colors = ButtonDefaults.buttonColors(containerColor = NeonBrand.Danger),
                     modifier = Modifier.testTag("history_confirm_clear_button")
                 ) {
                     Text("Evet, Temizle", color = Color.White, fontWeight = FontWeight.Bold)

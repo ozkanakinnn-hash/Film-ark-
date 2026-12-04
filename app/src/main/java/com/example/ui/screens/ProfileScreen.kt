@@ -1,5 +1,7 @@
 package com.example.ui.screens
 
+import com.example.ui.theme.NeonBrand
+import com.example.ui.theme.NeonTokens
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.AutoGraph
 import androidx.compose.foundation.lazy.LazyRow
@@ -244,7 +246,7 @@ fun ProfileScreen(
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(22.dp))
+                    .clip(NeonTokens.ShapeLarge)
                     .background(
                         Brush.linearGradient(
                             listOf(
@@ -256,7 +258,7 @@ fun ProfileScreen(
                     .border(
                         1.5.dp,
                         Brush.horizontalGradient(listOf(NeonPurple, PopcornGold)),
-                        RoundedCornerShape(22.dp)
+                        NeonTokens.ShapeLarge
                     )
                     .padding(20.dp)
             ) {
@@ -282,18 +284,18 @@ fun ProfileScreen(
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
                                 text = "Sinema Gurmesi 🍿",
-                                fontSize = 18.sp,
+                                fontSize = NeonTokens.TextTitleSmall,
                                 fontWeight = FontWeight.Black,
                                 color = TextPrimary
                             )
                             Spacer(modifier = Modifier.height(4.dp))
                             Surface(
-                                color = Color(0x3306B6D4),
-                                shape = RoundedCornerShape(6.dp)
+                                color = NeonBrand.Turquoise.copy(alpha = 0.2f),
+                                shape = NeonTokens.ShapeSmall
                             ) {
                                 Text(
                                     text = "Sıfır Kayıt • Cihaz İçi Profil",
-                                    fontSize = 10.sp,
+                                    fontSize = NeonTokens.TextMicro,
                                     fontWeight = FontWeight.Bold,
                                     color = ElectricCyan,
                                     modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
@@ -353,9 +355,9 @@ fun ProfileScreen(
                 verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(18.dp))
+                    .clip(NeonTokens.ShapeLarge)
                     .background(CinemaSurface)
-                    .border(1.5.dp, ElectricCyan.copy(alpha = 0.45f), RoundedCornerShape(18.dp))
+                    .border(1.5.dp, ElectricCyan.copy(alpha = 0.45f), NeonTokens.ShapeLarge)
                     .clickable { onStatsClick() }
                     .padding(horizontal = 16.dp, vertical = 14.dp)
                     .testTag("home_stats_entry_card")
@@ -370,10 +372,10 @@ fun ProfileScreen(
                 }
                 Spacer(modifier = Modifier.width(12.dp))
                 Column(modifier = Modifier.weight(1f)) {
-                    Text("Geçmiş Analiz Dashboard 📊", fontSize = 14.sp, fontWeight = FontWeight.Bold, color = TextPrimary)
+                    Text("Geçmiş Analiz Dashboard 📊", fontSize = NeonTokens.TextBody, fontWeight = FontWeight.Bold, color = TextPrimary)
                     Text(
                         "${savedDecisions.size} karar • En sık seçilen türler ve filmler",
-                        fontSize = 11.sp,
+                        fontSize = NeonTokens.TextLabel,
                         color = TextSecondary
                     )
                 }
@@ -388,16 +390,16 @@ fun ProfileScreen(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Column(modifier = Modifier.weight(1f)) {
-                    Text("Geçmişte Ne Seçtik?", fontSize = 16.sp, fontWeight = FontWeight.Bold, color = TextPrimary)
-                    Text("${savedDecisions.size} karar cihazında kayıtlı", fontSize = 11.sp, color = TextSecondary)
+                    Text("Geçmişte Ne Seçtik?", fontSize = NeonTokens.TextBodyLarge, fontWeight = FontWeight.Bold, color = TextPrimary)
+                    Text("${savedDecisions.size} karar cihazında kayıtlı", fontSize = NeonTokens.TextLabel, color = TextSecondary)
                 }
                 Text(
                     "Tümünü Gör →",
-                    fontSize = 12.sp,
+                    fontSize = NeonTokens.TextCaption,
                     fontWeight = FontWeight.Bold,
                     color = PopcornGold,
                     modifier = Modifier
-                        .clip(RoundedCornerShape(10.dp))
+                        .clip(NeonTokens.ShapeSmall)
                         .background(CinemaSurface)
                         .clickable { onHistoryClick() }
                         .padding(horizontal = 10.dp, vertical = 6.dp)
@@ -408,7 +410,7 @@ fun ProfileScreen(
             if (savedDecisions.isEmpty()) {
                 Text(
                     "Henüz bir karar yok. Çarkı çevirdiğinde seçimlerin burada görünür.",
-                    fontSize = 12.sp,
+                    fontSize = NeonTokens.TextCaption,
                     color = TextSecondary,
                     modifier = Modifier.padding(vertical = 6.dp)
                 )
@@ -419,15 +421,15 @@ fun ProfileScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(vertical = 4.dp)
-                        .clip(RoundedCornerShape(14.dp))
+                        .clip(NeonTokens.ShapeMedium)
                         .background(CinemaSurface)
                         .clickable { onMovieFlexClick(decision.movie) }
                         .padding(12.dp)
                         .testTag("home_saved_decision_${decision.id}")
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
-                        Text(decision.movie.title, fontSize = 14.sp, fontWeight = FontWeight.Bold, color = TextPrimary, maxLines = 1)
-                        Text("${decision.dateText} • ${decision.mode}", fontSize = 11.sp, color = TextSecondary, maxLines = 1)
+                        Text(decision.movie.title, fontSize = NeonTokens.TextBody, fontWeight = FontWeight.Bold, color = TextPrimary, maxLines = 1)
+                        Text("${decision.dateText} • ${decision.mode}", fontSize = NeonTokens.TextLabel, color = TextSecondary, maxLines = 1)
                     }
                     IconButton(
                         onClick = { shareTargetMovie = decision.movie },
@@ -447,7 +449,7 @@ fun ProfileScreen(
             Card(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(16.dp))
+                    .clip(NeonTokens.ShapeLarge)
                     .clickable {
                         val manager = AppWidgetManager.getInstance(profileContext)
                         val provider = ComponentName(profileContext, MovieWheelAppWidgetProvider::class.java)
@@ -461,9 +463,9 @@ fun ProfileScreen(
                             ).show()
                         }
                     }
-                    .border(1.dp, ElectricCyan.copy(alpha = 0.45f), RoundedCornerShape(16.dp))
+                    .border(1.dp, ElectricCyan.copy(alpha = 0.45f), NeonTokens.ShapeLarge)
                     .testTag("profile_pin_widget_card"),
-                shape = RoundedCornerShape(16.dp),
+                shape = NeonTokens.ShapeLarge,
                 colors = CardDefaults.cardColors(containerColor = CinemaSurface)
             ) {
                 Row(
@@ -487,24 +489,24 @@ fun ProfileScreen(
                         Column {
                             Text(
                                 text = "Ana Ekran Widget'ı Ekle",
-                                fontSize = 14.sp,
+                                fontSize = NeonTokens.TextBody,
                                 fontWeight = FontWeight.Bold,
                                 color = TextPrimary
                             )
                             Text(
                                 text = "Uygulamayı açmadan çark çevir & günün filmini gör",
-                                fontSize = 11.sp,
+                                fontSize = NeonTokens.TextLabel,
                                 color = TextSecondary
                             )
                         }
                     }
                     Surface(
                         color = ElectricCyan.copy(alpha = 0.16f),
-                        shape = RoundedCornerShape(10.dp)
+                        shape = NeonTokens.ShapeSmall
                     ) {
                         Text(
                             text = "Ekle",
-                            fontSize = 12.sp,
+                            fontSize = NeonTokens.TextCaption,
                             fontWeight = FontWeight.Bold,
                             color = ElectricCyan,
                             modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
@@ -550,13 +552,13 @@ fun ProfileScreen(
                 ) {
                     Text(
                         text = "🎟️ İzlenecekler (${watchLaterMovies.size})",
-                        fontSize = 16.sp,
+                        fontSize = NeonTokens.TextBodyLarge,
                         fontWeight = FontWeight.Black,
                         color = TextPrimary
                     )
                     Text(
                         text = "İzlediğinde \"İzlendi\"ye bas, izlenenlere taşınsın. Afişe dokun: fragman ya da çarka ekle",
-                        fontSize = 12.sp,
+                        fontSize = NeonTokens.TextCaption,
                         color = TextSecondary
                     )
                     Spacer(modifier = Modifier.height(10.dp))
@@ -565,7 +567,7 @@ fun ProfileScreen(
                             Column(
                                 modifier = Modifier
                                     .width(104.dp)
-                                    .clip(RoundedCornerShape(12.dp))
+                                    .clip(NeonTokens.ShapeMedium)
                                     .clickable { watchLaterDetail = movie }
                                     .testTag("watch_later_item_${movie.id}")
                             ) {
@@ -584,7 +586,7 @@ fun ProfileScreen(
                                 Spacer(modifier = Modifier.height(4.dp))
                                 Text(
                                     text = movie.title,
-                                    fontSize = 12.sp,
+                                    fontSize = NeonTokens.TextCaption,
                                     fontWeight = FontWeight.Bold,
                                     color = TextPrimary,
                                     maxLines = 2,
@@ -593,14 +595,14 @@ fun ProfileScreen(
                                 Spacer(modifier = Modifier.height(6.dp))
                                 Text(
                                     text = "✓ İzlendi",
-                                    fontSize = 11.sp,
+                                    fontSize = NeonTokens.TextLabel,
                                     fontWeight = FontWeight.Black,
                                     color = Color.White,
                                     textAlign = androidx.compose.ui.text.style.TextAlign.Center,
                                     modifier = Modifier
                                         .fillMaxWidth()
                                         .clip(RoundedCornerShape(999.dp))
-                                        .background(Color(0xFFE92769))
+                                        .background(NeonBrand.FuchsiaGlow)
                                         .clickable(onClickLabel = "${movie.title} izlendi olarak işaretle") { onMarkWatchLaterWatched(movie) }
                                         .padding(vertical = 6.dp)
                                         .testTag("watch_later_mark_watched_${movie.id}")
@@ -629,13 +631,13 @@ fun ProfileScreen(
                         Column(modifier = Modifier.weight(1f).padding(end = 8.dp)) {
                             Text(
                                 text = "❤️ Favorilerim",
-                                fontSize = 17.sp,
+                                fontSize = NeonTokens.TextTitleSmall,
                                 fontWeight = FontWeight.Bold,
                                 color = TextPrimary
                             )
                             Text(
                                 text = "En beğendiklerini doğrudan sosyal medyada paylaş",
-                                fontSize = 11.sp,
+                                fontSize = NeonTokens.TextLabel,
                                 color = TextSecondary
                             )
                         }
@@ -645,10 +647,10 @@ fun ProfileScreen(
                         ) {
                             Surface(
                                 color = PopcornGold,
-                                shape = RoundedCornerShape(10.dp),
+                                shape = NeonTokens.ShapeSmall,
                                 modifier = Modifier
                                     .height(36.dp)
-                                    .clip(RoundedCornerShape(10.dp))
+                                    .clip(NeonTokens.ShapeSmall)
                                     .clickable { showFavoritesListShareDialog = true }
                                     .testTag("share_favorites_list_button")
                             ) {
@@ -665,7 +667,7 @@ fun ProfileScreen(
                                     Spacer(modifier = Modifier.width(4.dp))
                                     Text(
                                         text = "Listeyi Paylaş",
-                                        fontSize = 11.sp,
+                                        fontSize = NeonTokens.TextLabel,
                                         fontWeight = FontWeight.Black,
                                         color = MaterialTheme.colorScheme.onPrimary
                                     )
@@ -674,11 +676,11 @@ fun ProfileScreen(
 
                             Surface(
                                 color = NeonPink.copy(alpha = 0.16f),
-                                shape = RoundedCornerShape(8.dp)
+                                shape = NeonTokens.ShapeSmall
                             ) {
                                 Text(
                                     text = "${favoriteMoviesList.size} Favori",
-                                    fontSize = 12.sp,
+                                    fontSize = NeonTokens.TextCaption,
                                     fontWeight = FontWeight.Bold,
                                     color = NeonPink,
                                     modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
@@ -694,9 +696,9 @@ fun ProfileScreen(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .padding(vertical = 4.dp)
-                                .border(1.dp, NeonPink.copy(alpha = 0.45f), RoundedCornerShape(16.dp))
+                                .border(1.dp, NeonPink.copy(alpha = 0.45f), NeonTokens.ShapeLarge)
                                 .testTag("favorite_movie_card_${favMovie.id}"),
-                            shape = RoundedCornerShape(16.dp),
+                            shape = NeonTokens.ShapeLarge,
                             colors = CardDefaults.cardColors(containerColor = CinemaSurface)
                         ) {
                             Row(
@@ -722,7 +724,7 @@ fun ProfileScreen(
                                 Column(modifier = Modifier.weight(1f)) {
                                     Text(
                                         text = favMovie.title,
-                                        fontSize = 14.sp,
+                                        fontSize = NeonTokens.TextBody,
                                         fontWeight = FontWeight.Bold,
                                         color = TextPrimary,
                                         maxLines = 1,
@@ -730,7 +732,7 @@ fun ProfileScreen(
                                     )
                                     Text(
                                         text = "★ ${favMovie.imdb} • ${favMovie.year} • ${favMovie.genre}",
-                                        fontSize = 11.sp,
+                                        fontSize = NeonTokens.TextLabel,
                                         color = TextSecondary,
                                         maxLines = 1,
                                         overflow = TextOverflow.Ellipsis
@@ -739,10 +741,10 @@ fun ProfileScreen(
                                 Spacer(modifier = Modifier.width(8.dp))
                                 Surface(
                                     color = PopcornGold,
-                                    shape = RoundedCornerShape(10.dp),
+                                    shape = NeonTokens.ShapeSmall,
                                     modifier = Modifier
                                         .height(40.dp)
-                                        .clip(RoundedCornerShape(10.dp))
+                                        .clip(NeonTokens.ShapeSmall)
                                         .clickable { shareTargetMovie = favMovie }
                                         .testTag("favorite_share_button_${favMovie.id}")
                                 ) {
@@ -759,7 +761,7 @@ fun ProfileScreen(
                                         Spacer(modifier = Modifier.width(4.dp))
                                         Text(
                                             text = "Paylaş",
-                                            fontSize = 12.sp,
+                                            fontSize = NeonTokens.TextCaption,
                                             fontWeight = FontWeight.Bold,
                                             color = MaterialTheme.colorScheme.onPrimary
                                         )
@@ -798,23 +800,23 @@ fun ProfileScreen(
                 Column(modifier = Modifier.weight(1f).padding(end = 8.dp)) {
                     Text(
                         text = "İzlediklerim",
-                        fontSize = 17.sp,
+                        fontSize = NeonTokens.TextTitleSmall,
                         fontWeight = FontWeight.Bold,
                         color = TextPrimary
                     )
                     Text(
                         text = "Varsayılan olarak çark dışıdır; 'Tekrar İzle' ile çarka açabilirsin",
-                        fontSize = 11.sp,
+                        fontSize = NeonTokens.TextLabel,
                         color = TextSecondary
                     )
                 }
                 Surface(
-                    color = Color(0x33F59E0B),
-                    shape = RoundedCornerShape(8.dp)
+                    color = NeonBrand.FuchsiaGlow.copy(alpha = 0.2f),
+                    shape = NeonTokens.ShapeSmall
                 ) {
                     Text(
                         text = "${watchedFilmCount} Film • ${watchedSeriesCount} Dizi",
-                        fontSize = 12.sp,
+                        fontSize = NeonTokens.TextCaption,
                         fontWeight = FontWeight.Bold,
                         color = PopcornGold,
                         modifier = Modifier
@@ -829,7 +831,7 @@ fun ProfileScreen(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .background(CinemaSurface, RoundedCornerShape(12.dp))
+                    .background(CinemaSurface, NeonTokens.ShapeMedium)
                     .padding(4.dp)
                     .testTag("profile_watched_kind_tabs")
             ) {
@@ -841,14 +843,14 @@ fun ProfileScreen(
                             modifier = Modifier
                                 .weight(1f)
                                 .height(36.dp)
-                                .clip(RoundedCornerShape(9.dp))
+                                .clip(NeonTokens.ShapeSmall)
                                 .background(if (selected) PopcornGold else Color.Transparent)
                                 .clickable { watchedKindTab = idx }
                                 .testTag("profile_watched_tab_$idx")
                         ) {
                             Text(
                                 label,
-                                fontSize = 12.sp,
+                                fontSize = NeonTokens.TextCaption,
                                 fontWeight = if (selected) FontWeight.Black else FontWeight.SemiBold,
                                 color = if (selected) MaterialTheme.colorScheme.onPrimary else TextSecondary,
                                 maxLines = 1
@@ -866,9 +868,9 @@ fun ProfileScreen(
                 Card(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .border(1.dp, CinemaBorder, RoundedCornerShape(18.dp))
+                        .border(1.dp, CinemaBorder, NeonTokens.ShapeLarge)
                         .testTag("profile_watched_empty"),
-                    shape = RoundedCornerShape(18.dp),
+                    shape = NeonTokens.ShapeLarge,
                     colors = CardDefaults.cardColors(containerColor = CinemaSurface)
                 ) {
                     Column(
@@ -877,7 +879,7 @@ fun ProfileScreen(
                             .padding(24.dp),
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
-                        Text(text = "🎞️", fontSize = 36.sp)
+                        Text(text = "🎞️", fontSize = NeonTokens.TextHero)
                         Spacer(modifier = Modifier.height(10.dp))
                         Text(
                             text = when (watchedKindTab) {
@@ -885,14 +887,14 @@ fun ProfileScreen(
                                 1 -> "Henüz izlediğin bir film yok"
                                 else -> "Henüz izlediğin bir film ya da dizi yok"
                             },
-                            fontSize = 15.sp,
+                            fontSize = NeonTokens.TextBodyLarge,
                             fontWeight = FontWeight.Bold,
                             color = TextPrimary
                         )
                         Spacer(modifier = Modifier.height(6.dp))
                         Text(
                             text = "Çarkta çıkan filmi izledikten sonra 'Bu Filmi İzledim' seçeneğine dokun; burada not alıp tekrar izleme işareti koyabilirsin!",
-                            fontSize = 12.sp,
+                            fontSize = NeonTokens.TextCaption,
                             color = TextSecondary,
                             textAlign = TextAlign.Center,
                             lineHeight = 17.sp
@@ -987,10 +989,10 @@ private fun WatchedMovieCard(
             .border(
                 width = if (watched.wantToRewatch) 1.5.dp else 1.dp,
                 color = if (watched.wantToRewatch) ElectricCyan else CinemaBorder,
-                shape = RoundedCornerShape(18.dp)
+                shape = NeonTokens.ShapeLarge
             )
             .testTag("watched_movie_card_${watched.movieId}"),
-        shape = RoundedCornerShape(18.dp),
+        shape = NeonTokens.ShapeLarge,
         colors = CardDefaults.cardColors(containerColor = CinemaSurface)
     ) {
         Column(
@@ -1021,14 +1023,14 @@ private fun WatchedMovieCard(
                 Column(modifier = Modifier.weight(1f).padding(end = 6.dp)) {
                     Text(
                         text = watched.title,
-                        fontSize = 16.sp,
+                        fontSize = NeonTokens.TextBodyLarge,
                         fontWeight = FontWeight.Bold,
                         color = TextPrimary
                     )
                     Spacer(modifier = Modifier.height(2.dp))
                     Text(
                         text = "${watched.year} • ${watched.durationMins} dk • ${watched.genre}",
-                        fontSize = 12.sp,
+                        fontSize = NeonTokens.TextCaption,
                         color = TextSecondary
                     )
                     com.example.ui.components.UserRatingStars(
@@ -1041,8 +1043,8 @@ private fun WatchedMovieCard(
                 }
 
                 Surface(
-                    color = if (watched.wantToRewatch) Color(0x3306B6D4) else Color(0x3310B981),
-                    shape = RoundedCornerShape(8.dp)
+                    color = if (watched.wantToRewatch) NeonBrand.Turquoise.copy(alpha = 0.2f) else NeonBrand.Turquoise.copy(alpha = 0.16f),
+                    shape = NeonTokens.ShapeSmall
                 ) {
                     Row(
                         modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
@@ -1057,7 +1059,7 @@ private fun WatchedMovieCard(
                         Spacer(modifier = Modifier.width(4.dp))
                         Text(
                             text = if (watched.wantToRewatch) "Tekrar İzlenecek" else "Çark Dışı",
-                            fontSize = 11.sp,
+                            fontSize = NeonTokens.TextLabel,
                             fontWeight = FontWeight.Bold,
                             color = if (watched.wantToRewatch) ElectricCyan else EmeraldGreen,
                             modifier = Modifier.testTag("watched_status_badge_${watched.movieId}")
@@ -1084,14 +1086,14 @@ private fun WatchedMovieCard(
                     Spacer(modifier = Modifier.width(4.dp))
                     Text(
                         text = "${watched.imdb}",
-                        fontSize = 12.sp,
+                        fontSize = NeonTokens.TextCaption,
                         fontWeight = FontWeight.Bold,
                         color = PopcornGold
                     )
                     Spacer(modifier = Modifier.width(10.dp))
                     Text(
                         text = "İzlenme: $formattedDate",
-                        fontSize = 11.sp,
+                        fontSize = NeonTokens.TextLabel,
                         color = TextMuted
                     )
                 }
@@ -1114,10 +1116,10 @@ private fun WatchedMovieCard(
 
                     Surface(
                         color = PopcornGold.copy(alpha = 0.2f),
-                        shape = RoundedCornerShape(8.dp),
+                        shape = NeonTokens.ShapeSmall,
                         border = BorderStroke(1.dp, PopcornGold.copy(alpha = 0.6f)),
                         modifier = Modifier
-                            .clip(RoundedCornerShape(8.dp))
+                            .clip(NeonTokens.ShapeSmall)
                             .clickable { onShareMovie(shareableMovie) }
                             .testTag("watched_share_button_${watched.movieId}")
                     ) {
@@ -1134,7 +1136,7 @@ private fun WatchedMovieCard(
                             Spacer(modifier = Modifier.width(4.dp))
                             Text(
                                 text = "Paylaş",
-                                fontSize = 11.sp,
+                                fontSize = NeonTokens.TextLabel,
                                 fontWeight = FontWeight.Bold,
                                 color = PopcornGold
                             )
@@ -1146,9 +1148,9 @@ private fun WatchedMovieCard(
                     if (fullMovie != null) {
                         Surface(
                             color = CinemaTheme.colors.selectedChipFill,
-                            shape = RoundedCornerShape(8.dp),
+                            shape = NeonTokens.ShapeSmall,
                             modifier = Modifier
-                                .clip(RoundedCornerShape(8.dp))
+                                .clip(NeonTokens.ShapeSmall)
                                 .clickable { onMovieFlexClick(fullMovie) }
                                 .testTag("watched_flex_button_${watched.movieId}")
                         ) {
@@ -1158,7 +1160,7 @@ private fun WatchedMovieCard(
                             ) {
                                 Text(
                                     text = "Flex",
-                                    fontSize = 11.sp,
+                                    fontSize = NeonTokens.TextLabel,
                                     fontWeight = FontWeight.Bold,
                                     color = PopcornGold
                                 )
@@ -1189,22 +1191,22 @@ private fun WatchedMovieCard(
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .background(CinemaTheme.colors.calloutSurface, RoundedCornerShape(12.dp))
-                        .border(1.dp, NeonPurple.copy(alpha = 0.45f), RoundedCornerShape(12.dp))
+                        .background(CinemaTheme.colors.calloutSurface, NeonTokens.ShapeMedium)
+                        .border(1.dp, NeonPurple.copy(alpha = 0.45f), NeonTokens.ShapeMedium)
                         .padding(12.dp)
                         .testTag("movie_note_box_${watched.movieId}")
                 ) {
                     Column {
                         Text(
                             text = "📝 Kişisel Notun",
-                            fontSize = 10.sp,
+                            fontSize = NeonTokens.TextMicro,
                             fontWeight = FontWeight.Bold,
                             color = PopcornGold
                         )
                         Spacer(modifier = Modifier.height(4.dp))
                         Text(
                             text = watched.personalNote,
-                            fontSize = 13.sp,
+                            fontSize = NeonTokens.TextBody,
                             color = TextPrimary,
                             lineHeight = 18.sp,
                             modifier = Modifier.testTag("movie_note_text_${watched.movieId}")
@@ -1221,8 +1223,8 @@ private fun WatchedMovieCard(
                 horizontalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 Surface(
-                    color = if (watched.wantToRewatch) Color(0x3306B6D4) else CinemaSurfaceVariant,
-                    shape = RoundedCornerShape(12.dp),
+                    color = if (watched.wantToRewatch) NeonBrand.Turquoise.copy(alpha = 0.2f) else CinemaSurfaceVariant,
+                    shape = NeonTokens.ShapeMedium,
                     border = androidx.compose.foundation.BorderStroke(
                         1.dp,
                         if (watched.wantToRewatch) ElectricCyan else CinemaBorder
@@ -1230,7 +1232,7 @@ private fun WatchedMovieCard(
                     modifier = Modifier
                         .weight(1f)
                         .height(48.dp)
-                        .clip(RoundedCornerShape(12.dp))
+                        .clip(NeonTokens.ShapeMedium)
                         .clickable { onToggleRewatch() }
                         .testTag("rewatch_toggle_${watched.movieId}")
                 ) {
@@ -1248,7 +1250,7 @@ private fun WatchedMovieCard(
                         Spacer(modifier = Modifier.width(6.dp))
                         Text(
                             text = if (watched.wantToRewatch) "Çarka Açık 🔁" else "Tekrar İzle",
-                            fontSize = 12.sp,
+                            fontSize = NeonTokens.TextCaption,
                             fontWeight = if (watched.wantToRewatch) FontWeight.Bold else FontWeight.SemiBold,
                             color = if (watched.wantToRewatch) ElectricCyan else TextPrimary,
                             maxLines = 1
@@ -1257,8 +1259,8 @@ private fun WatchedMovieCard(
                 }
 
                 Surface(
-                    color = if (isEditingNote || watched.personalNote.isNotBlank()) Color(0x33F59E0B) else CinemaSurfaceVariant,
-                    shape = RoundedCornerShape(12.dp),
+                    color = if (isEditingNote || watched.personalNote.isNotBlank()) NeonBrand.FuchsiaGlow.copy(alpha = 0.2f) else CinemaSurfaceVariant,
+                    shape = NeonTokens.ShapeMedium,
                     border = androidx.compose.foundation.BorderStroke(
                         1.dp,
                         if (isEditingNote || watched.personalNote.isNotBlank()) PopcornGold else CinemaBorder
@@ -1266,7 +1268,7 @@ private fun WatchedMovieCard(
                     modifier = Modifier
                         .weight(1f)
                         .height(48.dp)
-                        .clip(RoundedCornerShape(12.dp))
+                        .clip(NeonTokens.ShapeMedium)
                         .clickable {
                             draftNote = watched.personalNote
                             isEditingNote = !isEditingNote
@@ -1287,7 +1289,7 @@ private fun WatchedMovieCard(
                         Spacer(modifier = Modifier.width(6.dp))
                         Text(
                             text = if (watched.personalNote.isBlank()) "Not Al" else "Notu Düzenle",
-                            fontSize = 12.sp,
+                            fontSize = NeonTokens.TextCaption,
                             fontWeight = FontWeight.SemiBold,
                             color = if (isEditingNote || watched.personalNote.isNotBlank()) PopcornGold else TextPrimary,
                             maxLines = 1
@@ -1306,13 +1308,13 @@ private fun WatchedMovieCard(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(top = 12.dp)
-                        .background(CinemaTheme.colors.calloutSurface, RoundedCornerShape(14.dp))
-                        .border(1.dp, PopcornGold.copy(alpha = 0.5f), RoundedCornerShape(14.dp))
+                        .background(CinemaTheme.colors.calloutSurface, NeonTokens.ShapeMedium)
+                        .border(1.dp, PopcornGold.copy(alpha = 0.5f), NeonTokens.ShapeMedium)
                         .padding(12.dp)
                 ) {
                     Text(
                         text = "Film Deneyimini Kişiselleştir",
-                        fontSize = 12.sp,
+                        fontSize = NeonTokens.TextCaption,
                         fontWeight = FontWeight.Bold,
                         color = PopcornGold
                     )
@@ -1324,7 +1326,7 @@ private fun WatchedMovieCard(
                         placeholder = {
                             Text(
                                 text = "Nasıl buldun? Kiminle izledin, aklında ne kaldı?",
-                                fontSize = 12.sp,
+                                fontSize = NeonTokens.TextCaption,
                                 color = TextMuted
                             )
                         },
@@ -1336,7 +1338,7 @@ private fun WatchedMovieCard(
                             unfocusedTextColor = TextPrimary,
                             cursorColor = PopcornGold
                         ),
-                        shape = RoundedCornerShape(12.dp),
+                        shape = NeonTokens.ShapeMedium,
                         modifier = Modifier
                             .fillMaxWidth()
                             .testTag("note_input_${watched.movieId}")
@@ -1353,10 +1355,10 @@ private fun WatchedMovieCard(
                         QuickNoteChips.forEach { tag ->
                             Surface(
                                 color = CinemaSurfaceVariant,
-                                shape = RoundedCornerShape(8.dp),
+                                shape = NeonTokens.ShapeSmall,
                                 border = androidx.compose.foundation.BorderStroke(1.dp, CinemaBorder),
                                 modifier = Modifier
-                                    .clip(RoundedCornerShape(8.dp))
+                                    .clip(NeonTokens.ShapeSmall)
                                     .clickable {
                                         val updated = if (draftNote.isBlank()) tag else "$draftNote • $tag"
                                         if (updated.length <= 200) {
@@ -1366,7 +1368,7 @@ private fun WatchedMovieCard(
                             ) {
                                 Text(
                                     text = tag,
-                                    fontSize = 11.sp,
+                                    fontSize = NeonTokens.TextLabel,
                                     color = TextSecondary,
                                     modifier = Modifier.padding(horizontal = 8.dp, vertical = 6.dp)
                                 )
@@ -1385,14 +1387,14 @@ private fun WatchedMovieCard(
                                 draftNote = watched.personalNote
                                 isEditingNote = false
                             },
-                            shape = RoundedCornerShape(10.dp),
+                            shape = NeonTokens.ShapeSmall,
                             modifier = Modifier
                                 .weight(1f)
                                 .height(48.dp)
                         ) {
                             Text(
                                 text = "İptal",
-                                fontSize = 12.sp,
+                                fontSize = NeonTokens.TextCaption,
                                 color = TextSecondary
                             )
                         }
@@ -1403,7 +1405,7 @@ private fun WatchedMovieCard(
                                 isEditingNote = false
                             },
                             colors = ButtonDefaults.buttonColors(containerColor = PopcornGold),
-                            shape = RoundedCornerShape(10.dp),
+                            shape = NeonTokens.ShapeSmall,
                             modifier = Modifier
                                 .weight(1f)
                                 .height(48.dp)
@@ -1411,7 +1413,7 @@ private fun WatchedMovieCard(
                         ) {
                             Text(
                                 text = "Kaydet",
-                                fontSize = 12.sp,
+                                fontSize = NeonTokens.TextCaption,
                                 fontWeight = FontWeight.Bold,
                                 color = Color.Black
                             )
@@ -1432,7 +1434,7 @@ private fun ProfileStatTile(
 ) {
     Surface(
         color = CinemaSurfaceVariant.copy(alpha = 0.7f),
-        shape = RoundedCornerShape(14.dp),
+        shape = NeonTokens.ShapeMedium,
         modifier = modifier
     ) {
         Column(
@@ -1441,7 +1443,7 @@ private fun ProfileStatTile(
         ) {
             Text(
                 text = value,
-                fontSize = 15.sp,
+                fontSize = NeonTokens.TextBodyLarge,
                 fontWeight = FontWeight.Black,
                 color = accent,
                 maxLines = 1
@@ -1449,7 +1451,7 @@ private fun ProfileStatTile(
             Spacer(modifier = Modifier.height(2.dp))
             Text(
                 text = label,
-                fontSize = 11.sp,
+                fontSize = NeonTokens.TextLabel,
                 color = TextSecondary,
                 maxLines = 1
             )
