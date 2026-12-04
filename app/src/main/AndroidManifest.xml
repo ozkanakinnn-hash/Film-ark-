@@ -35,6 +35,14 @@
 
 
         <!-- Çökme raporu: ayrı süreçte, Compose kullanmayan basit ekran -->
+        <!-- Fragman penceresi: YouTube resmi gömülü oynatıcı, donanım hızlandırmalı -->
+        <activity
+            android:name=".ui.components.TrailerPlayerActivity"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|smallestScreenSize"
+            android:exported="false"
+            android:hardwareAccelerated="true"
+            android:theme="@android:style/Theme.Material.NoActionBar.Fullscreen" />
+
         <activity
             android:name=".crash.CrashReportActivity"
             android:excludeFromRecents="true"
