@@ -14,27 +14,6 @@ internal object GeneratedSeries {
 
     private fun part1(): List<Movie> = listOf(
         Movie(
-            id = "tv95350",
-            title = "Lanterns",
-            originalTitle = "Lanterns",
-            year = 2026,
-            durationMins = 57,
-            imdb = 8.2,
-            moodTag = "mind_bender",
-            platforms = listOf("HBO Max"),
-            genre = "Dram / Gizem",
-            logline = "Galaksiler arası iki polis olan çaylak John Stewart ve Fener efsanesi Hal Jordan, Amerika'nın kalbinde işlenen bir cinayeti soruştururken kendilerini Dünya'da geçen, karanlık bir gizemin ortasında bulurlar.",
-            whyWatch = "Yüzüğü sadece biri takabilir.",
-            posterPath = "/jawrZGhKVSfdUtoSh2rUXFF7b8G.jpg",
-            tmdbId = 95350,
-            trailerKey = "PR6ngBHdXiU",
-            colorHex = 0xFF9F1239,
-            audioOptions = listOf(AudioLanguageOption.SUBTITLED.id),
-            isCultOrMostWatched = false,
-            kind = ContentKind.SERIES,
-            seasonCount = 1
-        ),
-        Movie(
             id = "tv290856",
             title = "Marshals",
             originalTitle = "Marshals",
@@ -56,25 +35,46 @@ internal object GeneratedSeries {
             seasonCount = 2
         ),
         Movie(
-            id = "tv273240",
-            title = "Off Campus",
-            originalTitle = "Off Campus",
+            id = "tv291507",
+            title = "The Body",
+            originalTitle = "The Body",
             year = 2026,
-            durationMins = 55,
+            durationMins = 57,
+            imdb = 8.1,
+            moodTag = "thriller",
+            platforms = listOf("Netflix"),
+            genre = "Gizem / Dram",
+            logline = "Cadılar Bayramı gecesinde bir kabul töreni kâbusa dönünce, kızlardan oluşan bir dans grubu manevi suçluluk duygusunun, şeytani arzuların ve tekinsiz hayallerin içine sürüklenir.",
+            whyWatch = "Tek sezonluk, ★8.1 puanlı bir gizem dizisi: bir hafta sonunda bitir.",
+            posterPath = "/195kCuy2RqGaEAZDDpGTx7gBUBZ.jpg",
+            tmdbId = 291507,
+            trailerKey = "wl7uj7n7DoY",
+            colorHex = 0xFF4338CA,
+            audioOptions = listOf(AudioLanguageOption.SUBTITLED.id),
+            isCultOrMostWatched = false,
+            kind = ContentKind.SERIES,
+            seasonCount = 1
+        ),
+        Movie(
+            id = "tv279246",
+            title = "The Remarried Empress",
+            originalTitle = "재혼 황후",
+            year = 2026,
+            durationMins = 58,
             imdb = 8.8,
-            moodTag = "cult_award",
-            platforms = listOf("Prime Video"),
-            genre = "Dram",
-            logline = "Hannah Wells, hokey kaptanı Garrett Graham'a, hoşlandığı kızı kazanması için ders verir. Anlaşmaları, geçmişleriyle yüzleştikçe yakınlaşmaya dönüşür.",
-            whyWatch = "2 sezonluk, ★8.8 puanlı bir dram dizisi.",
-            posterPath = "/tcPc5ZMBO4y2BtCJMe3o2nwZb2B.jpg",
-            tmdbId = 273240,
-            trailerKey = "wAozjf2frxw",
+            moodTag = "mind_bender",
+            platforms = listOf("Disney+"),
+            genre = "Dram / Bilim Kurgu",
+            logline = "Bir fantastik aşk romanından uyarlanan \"The Remarried Empress\", Doğu İmparatorluğu'nun mükemmel imparatoriçesi olan ve kocasının metresini imparatoriçe yapma niyetini keşfettikten sonra imparatordan boşanan Navier adlı bir…",
+            whyWatch = "Tek sezonluk, ★8.8 puanlı bir dram dizisi: bir hafta sonunda bitir.",
+            posterPath = "/9mVhSAIZERTDw7dWbbGuJegCDjl.jpg",
+            tmdbId = 279246,
+            trailerKey = "aScUjuKvHSo",
             colorHex = 0xFF9F1239,
             audioOptions = listOf(AudioLanguageOption.SUBTITLED.id),
             isCultOrMostWatched = false,
             kind = ContentKind.SERIES,
-            seasonCount = 2
+            seasonCount = 1
         ),
         Movie(
             id = "tv213375",
@@ -98,32 +98,11 @@ internal object GeneratedSeries {
             seasonCount = 1
         ),
         Movie(
-            id = "tv202555",
-            title = "Daredevil: Born Again",
-            originalTitle = "Daredevil: Born Again",
-            year = 2025,
-            durationMins = 54,
-            imdb = 8.1,
-            moodTag = "thriller",
-            platforms = listOf("Disney+"),
-            genre = "Dram / Aksiyon",
-            logline = "Gelişmiş yeteneklere sahip kör bir avukat olan Matt Murdock, hareketli bir hukuk bürosunda adalet için mücadele ederken, eski mafya babası Wilson Fisk New York'ta kendi siyasi çabalarını sürdürmektedir.",
-            whyWatch = "Şeytanın işi asla bitmez.",
-            posterPath = "/xDUoAsU8lQHOOoRkFiBuarmACDN.jpg",
-            tmdbId = 202555,
-            trailerKey = "9jqRtAVpA3Y",
-            colorHex = 0xFF9F1239,
-            audioOptions = listOf(AudioLanguageOption.SUBTITLED.id),
-            isCultOrMostWatched = false,
-            kind = ContentKind.SERIES,
-            seasonCount = 2
-        ),
-        Movie(
             id = "tv259909",
             title = "Dexter: Resurrection",
             originalTitle = "Dexter: Resurrection",
             year = 2025,
-            durationMins = 60,
+            durationMins = 64,
             imdb = 8.5,
             moodTag = "mind_bender",
             platforms = listOf("TOD"),
@@ -144,10 +123,10 @@ internal object GeneratedSeries {
             title = "MobLand",
             originalTitle = "MobLand",
             year = 2025,
-            durationMins = 47,
+            durationMins = 46,
             imdb = 8.7,
             moodTag = "thriller",
-            platforms = listOf("Netflix", "TOD"),
+            platforms = listOf("Netflix"),
             genre = "Suç / Dram",
             logline = "İki düşman Londra suç ailesi olan Harrigan’lar ve Stevenson’lar arasında, imparatorlukları yıkma ve hayatları mahvetme tehdidi oluşturan öl ya da öldür savaşında güç ele geçirilmeyi bekliyor.",
             whyWatch = "3 sezonluk, ★8.7 puanlı bir suç dizisi.",
@@ -287,6 +266,27 @@ internal object GeneratedSeries {
             seasonCount = 1
         ),
         Movie(
+            id = "tv236235",
+            title = "The Gentlemen",
+            originalTitle = "The Gentlemen",
+            year = 2024,
+            durationMins = 52,
+            imdb = 7.9,
+            moodTag = "thriller",
+            platforms = listOf("Netflix"),
+            genre = "Komedi / Dram",
+            logline = "Aristokrat Eddie, kendine miras kalan aile mülkünün dev bir esrar imparatorluğuna yataklık ettiğini keşfeder. Üstelik bu imparatorluğun sahipleri bir yere gitmek istememektedir.",
+            whyWatch = "3 sezonluk, ★7.9 puanlı bir komedi dizisi.",
+            posterPath = "/2l0gBLpjcWo4ivmbHUhFIw3KGDn.jpg",
+            tmdbId = 236235,
+            trailerKey = "wyEOwHrpZH4",
+            colorHex = 0xFFD97706,
+            audioOptions = listOf(AudioLanguageOption.SUBTITLED.id),
+            isCultOrMostWatched = false,
+            kind = ContentKind.SERIES,
+            seasonCount = 3
+        ),
+        Movie(
             id = "tv211288",
             title = "Tracker",
             originalTitle = "Tracker",
@@ -329,6 +329,27 @@ internal object GeneratedSeries {
             seasonCount = 1
         ),
         Movie(
+            id = "tv205715",
+            title = "Gen V",
+            originalTitle = "Gen V",
+            year = 2023,
+            durationMins = 47,
+            imdb = 7.6,
+            moodTag = "mind_bender",
+            platforms = listOf("Prime Video"),
+            genre = "Aksiyon / Dram",
+            logline = "The Boys dünyasından, Amerika'nın tek süper kahraman üniversitesinde geçen heyecan verici yeni dizi Gen V geliyor.",
+            whyWatch = "Bu dünya The Boys dünyası.",
+            posterPath = "/pQIupCIWHfd0SPItLbKPUszXrca.jpg",
+            tmdbId = 205715,
+            trailerKey = "PnNU_UmuH7I",
+            colorHex = 0xFFC2410C,
+            audioOptions = listOf(AudioLanguageOption.SUBTITLED.id),
+            isCultOrMostWatched = false,
+            kind = ContentKind.SERIES,
+            seasonCount = 2
+        ),
+        Movie(
             id = "tv113962",
             title = "Lioness",
             originalTitle = "Lioness",
@@ -354,7 +375,7 @@ internal object GeneratedSeries {
             title = "Percy Jackson and the Olympians",
             originalTitle = "Percy Jackson and the Olympians",
             year = 2023,
-            durationMins = 46,
+            durationMins = 40,
             imdb = 7.3,
             moodTag = "mind_bender",
             platforms = listOf("Netflix", "Disney+"),
@@ -460,12 +481,12 @@ internal object GeneratedSeries {
             originalTitle = "Will Trent",
             year = 2023,
             durationMins = 43,
-            imdb = 7.2,
+            imdb = 7.3,
             moodTag = "thriller",
             platforms = listOf("Disney+"),
             genre = "Suç / Dram",
             logline = "Georgia Soruşturma Bürosu'ndan (GBI) Özel Ajan Will Trent doğduğunda terk edilmiş ve Atlanta'nın bunalmış koruyucu aile sisteminde zorlu bir ergenlik dönemi geçirmiştir.",
-            whyWatch = "5 sezonluk, ★7.2 puanlı bir suç dizisi.",
+            whyWatch = "5 sezonluk, ★7.3 puanlı bir suç dizisi.",
             posterPath = "/qG5O46gUxxYGImld03tl2zLhvrg.jpg",
             tmdbId = 208569,
             trailerKey = "Iy9PoT19ujk",
@@ -474,27 +495,6 @@ internal object GeneratedSeries {
             isCultOrMostWatched = false,
             kind = ContentKind.SERIES,
             seasonCount = 5
-        ),
-        Movie(
-            id = "tv105248",
-            title = "Cyberpunk: Edgerunners",
-            originalTitle = "Cyberpunk: Edgerunners",
-            year = 2022,
-            durationMins = 31,
-            imdb = 8.5,
-            moodTag = "animation",
-            platforms = listOf("Netflix"),
-            genre = "Animasyon / Aksiyon",
-            logline = "Yolsuzlukla ve sibernetik implantlarla dolu bir distopyada yetenekli ancak umursamaz bir sokak çocuğu, edgerunner denen kanun kaçağı paralı askerlerden olmak için uğraşır.",
-            whyWatch = "2 sezonluk, ★8.5 puanlı bir animasyon dizisi.",
-            posterPath = "/v3JuB15WybKmxDeT1hWdK3j6eSJ.jpg",
-            tmdbId = 105248,
-            trailerKey = "JtqIas3bYhg",
-            colorHex = 0xFF059669,
-            audioOptions = listOf(AudioLanguageOption.DUBBED.id, AudioLanguageOption.SUBTITLED.id),
-            isCultOrMostWatched = false,
-            kind = ContentKind.SERIES,
-            seasonCount = 2
         ),
         Movie(
             id = "tv124364",
@@ -582,6 +582,27 @@ internal object GeneratedSeries {
             isCultOrMostWatched = false,
             kind = ContentKind.SERIES,
             seasonCount = 3
+        ),
+        Movie(
+            id = "tv123249",
+            title = "My Dress-Up Darling",
+            originalTitle = "その着せ替え人形は恋をする",
+            year = 2022,
+            durationMins = 24,
+            imdb = 8.4,
+            moodTag = "animation",
+            platforms = listOf("Netflix"),
+            genre = "Animasyon / Komedi",
+            logline = "Wakana Gojo, geleneksel Japon Hina bebeklerini yapan usta bir zanaatkar olan kaşirashi olmak isteyen liseli bir çocuktur.",
+            whyWatch = "Tek sezonluk, ★8.4 puanlı bir animasyon dizisi: bir hafta sonunda bitir.",
+            posterPath = "/yDry50KhVrNJyS0Cjzv6auNJ0cx.jpg",
+            tmdbId = 123249,
+            trailerKey = "8oveGY6h6T8",
+            colorHex = 0xFF059669,
+            audioOptions = listOf(AudioLanguageOption.DUBBED.id, AudioLanguageOption.SUBTITLED.id),
+            isCultOrMostWatched = false,
+            kind = ContentKind.SERIES,
+            seasonCount = 1
         ),
         Movie(
             id = "tv110492",
@@ -694,7 +715,7 @@ internal object GeneratedSeries {
             originalTitle = "The Bear",
             year = 2022,
             durationMins = 62,
-            imdb = 8.2,
+            imdb = 8.1,
             moodTag = "comedy",
             platforms = listOf("Disney+"),
             genre = "Dram / Komedi",
@@ -735,7 +756,7 @@ internal object GeneratedSeries {
             title = "Tulsa King",
             originalTitle = "Tulsa King",
             year = 2022,
-            durationMins = 36,
+            durationMins = 35,
             imdb = 8.3,
             moodTag = "thriller",
             platforms = listOf("Diğer"),
@@ -888,7 +909,7 @@ internal object GeneratedSeries {
             platforms = listOf("Disney+"),
             genre = "Aksiyon / Bilim Kurgu",
             logline = "Marvel Studios'dan \"The Falcon and The Winter Soldier\"da, Anthony Mackie Sam Wilson/Falcon olarak ve Sebastian Stan Bucky Barnes/Kış Askeri olarak rol almaktadır.",
-            whyWatch = "Tek sezonluk, ★7.6 puanlı bir aksiyon dizisi: bir hafta sonunda bitir.",
+            whyWatch = "Kalkanı onurlandır.",
             posterPath = "/6utJhrtTyvbDPngyTYYunCjiqji.jpg",
             tmdbId = 88396,
             trailerKey = "ojGHE581lsM",
@@ -1044,7 +1065,10 @@ internal object GeneratedSeries {
             isCultOrMostWatched = false,
             kind = ContentKind.SERIES,
             seasonCount = 2
-        ),
+        )
+    )
+
+    private fun part3(): List<Movie> = listOf(
         Movie(
             id = "tv96348",
             title = "Atiye",
@@ -1065,16 +1089,13 @@ internal object GeneratedSeries {
             isCultOrMostWatched = false,
             kind = ContentKind.SERIES,
             seasonCount = 3
-        )
-    )
-
-    private fun part3(): List<Movie> = listOf(
+        ),
         Movie(
             id = "tv87108",
             title = "Chernobyl",
             originalTitle = "Chernobyl",
             year = 2019,
-            durationMins = 73,
+            durationMins = 72,
             imdb = 8.7,
             moodTag = "cult_award",
             platforms = listOf("HBO Max"),
@@ -1572,7 +1593,10 @@ internal object GeneratedSeries {
             isCultOrMostWatched = false,
             kind = ContentKind.SERIES,
             seasonCount = 7
-        ),
+        )
+    )
+
+    private fun part4(): List<Movie> = listOf(
         Movie(
             id = "tv70798",
             title = "İstanbullu Gelin",
@@ -1593,10 +1617,7 @@ internal object GeneratedSeries {
             isCultOrMostWatched = false,
             kind = ContentKind.SERIES,
             seasonCount = 3
-        )
-    )
-
-    private fun part4(): List<Movie> = listOf(
+        ),
         Movie(
             id = "tv63174",
             title = "Lucifer",
@@ -1666,12 +1687,12 @@ internal object GeneratedSeries {
             originalTitle = "Kara Sevda",
             year = 2015,
             durationMins = 120,
-            imdb = 7.9,
+            imdb = 7.8,
             moodTag = "easy_watch",
             platforms = listOf("Diğer"),
             genre = "Dram",
             logline = "Dar gelirli bir maden mühendisi olan Kemal ile ihtişamlı ve varlıklı bir hayata doğan Nihan’ın yolları tesadüf eseri kesişir ve birbirlerine büyük bir aşkla bağlanırlar.",
-            whyWatch = "2 sezonluk, ★7.9 puanlı bir dram dizisi.",
+            whyWatch = "2 sezonluk, ★7.8 puanlı bir dram dizisi.",
             posterPath = "/wCo8QUccl6hBkCzOrm4AaLgc87J.jpg",
             tmdbId = 65555,
             trailerKey = null,
@@ -1848,27 +1869,6 @@ internal object GeneratedSeries {
             isCultOrMostWatched = false,
             kind = ContentKind.SERIES,
             seasonCount = 8
-        ),
-        Movie(
-            id = "tv40417",
-            title = "Leyla ile Mecnun",
-            originalTitle = "Leyla ile Mecnun",
-            year = 2011,
-            durationMins = 80,
-            imdb = 8.1,
-            moodTag = "comedy",
-            platforms = listOf("Diğer"),
-            genre = "Aile / Komedi",
-            logline = "Aynı gün, aynı hastanede dünyaya gelen iki bebek, yatak sayısının azlığından dolayı yan yana yatırılırlar.",
-            whyWatch = "\"Kendi çölünde kaybolanların hikayesi.\"",
-            posterPath = "/3jPLJJXbFabb29mOxZOK0xctcy6.jpg",
-            tmdbId = 40417,
-            trailerKey = "YP3HyalUivc",
-            colorHex = 0xFF8B5CF6,
-            audioOptions = listOf(AudioLanguageOption.DUBBED.id, AudioLanguageOption.SUBTITLED.id),
-            isCultOrMostWatched = false,
-            kind = ContentKind.SERIES,
-            seasonCount = 7
         ),
         Movie(
             id = "tv34899",
