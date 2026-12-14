@@ -1,7 +1,7 @@
 {
  "format": "ne-izlesek-catalog",
  "version": 1,
- "generatedAt": "2026-12-07",
+ "generatedAt": "2026-12-14",
  "attribution": "Film/dizi bilgileri ve posterler: TMDB. Platform bilgileri: JustWatch. This product uses the TMDB API but is not endorsed or certified by TMDB.",
  "items": [
   {
@@ -41,7 +41,7 @@
     "Diğer"
    ],
    "genre": "Gerilim",
-   "logline": "Babasının kalıntılarını aramak için dalış yapan Jay Gardiner, dev bir ispermeçet balinası tarafından yutulur ve oksijeni tükenmeden balinadan kurtulmaya çalışır.",
+   "logline": "Mitt Gardiner dalış sporları için kaptanlık yapmaktadır. Kansere yakalandığını öğrenince hastalığa yenik düşmeden kendi istediği şekilde ölmeye karar verir ve arkasında ailesi için bir mektup bıraktıktan sonra gemisiyle okyanusa…",
    "whyWatch": "Nefesini tut.",
    "posterPath": "/uIkjsuUOMnliwh0l7OorEbzCvdz.jpg",
    "tmdbId": 1255833,
@@ -59,7 +59,7 @@
    "originalTitle": "Clayface",
    "year": 2026,
    "durationMins": 109,
-   "imdb": 7.6,
+   "imdb": 7.7,
    "moodTag": "horror",
    "platforms": [
     "Diğer"
@@ -70,30 +70,6 @@
    "posterPath": "/1Xkpx33q2wZ9DEfdJbz1l1id00A.jpg",
    "tmdbId": 1400940,
    "trailerKey": "5uF77d53qoA",
-   "colorHex": 4286520605,
-   "audio": [
-    "subtitled"
-   ],
-   "isCult": false
-  },
-  {
-   "id": "t1400837",
-   "kind": "movie",
-   "title": "Diğer Anne",
-   "originalTitle": "Other Mommy",
-   "year": 2026,
-   "durationMins": 93,
-   "imdb": 6.6,
-   "moodTag": "horror",
-   "platforms": [
-    "Diğer"
-   ],
-   "genre": "Korku",
-   "logline": "Bela adlı küçük bir kız, evinde annesine tekinsiz derecede benzeyen kötücül bir varlıkla bağ kurar.",
-   "whyWatch": "Annen seni kurtarmayacak.",
-   "posterPath": "/a0373Ae8HxzB7vVawkvJe9rn4vN.jpg",
-   "tmdbId": 1400837,
-   "trailerKey": "kxKe9K-scBo",
    "colorHex": 4286520605,
    "audio": [
     "subtitled"
@@ -119,6 +95,30 @@
    "tmdbId": 1381071,
    "trailerKey": "XbWoyfA44qA",
    "colorHex": 4286520605,
+   "audio": [
+    "subtitled"
+   ],
+   "isCult": false
+  },
+  {
+   "id": "t1058424",
+   "kind": "movie",
+   "title": "Hope",
+   "originalTitle": "호프",
+   "year": 2026,
+   "durationMins": 157,
+   "imdb": 7.1,
+   "moodTag": "mind_bender",
+   "platforms": [
+    "Mubi"
+   ],
+   "genre": "Bilim Kurgu / Gizem",
+   "logline": "Güney Kore’nin gözden ırak sahil kasabası Hope Harbor’da, polis şefi Bum-seok ve memur Sung-ae, kasabayı kaosa sürükleyen gizemli bir yaratığı bulmakla görevlendirilir.",
+   "whyWatch": "Peşimizden geliyor.",
+   "posterPath": "/bwJE5UPzgiANYmux3t1dccYU0yc.jpg",
+   "tmdbId": 1058424,
+   "trailerKey": "OFaJzL83y0Q",
+   "colorHex": 4280110808,
    "audio": [
     "subtitled"
    ],
@@ -197,6 +197,31 @@
    "isCult": false
   },
   {
+   "id": "t1137888",
+   "kind": "movie",
+   "title": "Sihirli Torba",
+   "originalTitle": "The Man with the Bag",
+   "year": 2026,
+   "durationMins": 114,
+   "imdb": 6.5,
+   "moodTag": "comedy",
+   "platforms": [
+    "Prime Video"
+   ],
+   "genre": "Komedi / Aile",
+   "logline": "Noel Baba'nın simgesi olan kırmızı torbası, kin güden asi bir elf tarafından çalınınca, Noel birdenbire tehlikeye girer. Yılın en önemli gecesi hızla yaklaşırken Noel Baba, \"Yaramazlar Listesi\"nden bir hırsız seçer.",
+   "whyWatch": "2026 yapımı, ★6.5 puanlı taze bir komedi seçeneği.",
+   "posterPath": "/3ts1m51RycnJSrDNK7kPYO7IGfy.jpg",
+   "tmdbId": 1137888,
+   "trailerKey": "PEVkJHLq4rQ",
+   "colorHex": 4292441862,
+   "audio": [
+    "dubbed",
+    "subtitled"
+   ],
+   "isCult": false
+  },
+  {
    "id": "t1153576",
    "kind": "movie",
    "title": "Street Fighter",
@@ -221,47 +246,23 @@
    "isCult": false
   },
   {
-   "id": "t1058424",
-   "kind": "movie",
-   "title": "Umut",
-   "originalTitle": "호프",
-   "year": 2026,
-   "durationMins": 157,
-   "imdb": 7.0,
-   "moodTag": "mind_bender",
-   "platforms": [
-    "Mubi"
-   ],
-   "genre": "Bilim Kurgu / Gizem",
-   "logline": "Güney Kore’nin gözden ırak sahil kasabası Hope Harbor’da, polis şefi Bum-seok ve memur Sung-ae, kasabayı kaosa sürükleyen gizemli bir yaratığı bulmakla görevlendirilir.",
-   "whyWatch": "Peşimizden geliyor.",
-   "posterPath": "/ptqlN6mDIAqJjVA86J5eOoG82zc.jpg",
-   "tmdbId": 1058424,
-   "trailerKey": "OFaJzL83y0Q",
-   "colorHex": 4280110808,
-   "audio": [
-    "subtitled"
-   ],
-   "isCult": false
-  },
-  {
    "id": "t791523",
    "kind": "movie",
    "title": "Vahşi Orman",
    "originalTitle": "Wildwood",
    "year": 2026,
    "durationMins": 132,
-   "imdb": 8.5,
+   "imdb": 8.3,
    "moodTag": "animation",
    "platforms": [
     "Diğer"
    ],
-   "genre": "Animasyon / Macera",
-   "logline": "Coraline'i yaratan ellerden... Prue McKeel, küçük erkek kardeşi bir karga sürüsü tarafından kaçırıldıktan sonra Oregon'un hemen ötesindeki gizli ve büyülü vahşi ormanda umutsuz bir arama çalışması başlatır.",
+   "genre": "Animasyon / Fantastik",
+   "logline": "Prue McKeel isimli bir çocuk, küçük erkek kardeşi bir karga sürüsü tarafından kaçırıldıktan sonra Oregon'un hemen ötesindeki gizli ve büyülü vahşi ormanda umutsuz bir arama çalışmasına girişir.",
    "whyWatch": "Sevginiz için ne kadar uzağa gidebilirsiniz?",
-   "posterPath": "/snFM00mpNAfUzUtkdEW0uDEvXA0.jpg",
+   "posterPath": "/lRzszeQzp1sLEsVMdvHFKsdorcI.jpg",
    "tmdbId": 791523,
-   "trailerKey": "bJQGtSeLPII",
+   "trailerKey": "U1kJGgzxejQ",
    "colorHex": 4278556265,
    "audio": [
     "dubbed",
@@ -616,31 +617,6 @@
    "isCult": false
   },
   {
-   "id": "t299534",
-   "kind": "movie",
-   "title": "Avengers: Endgame",
-   "originalTitle": "Avengers: Endgame",
-   "year": 2019,
-   "durationMins": 182,
-   "imdb": 8.2,
-   "moodTag": "easy_watch",
-   "platforms": [
-    "Disney+"
-   ],
-   "genre": "Macera / Bilim Kurgu",
-   "logline": "Marvel Sinematik Evreni'nin dördüncü aşamasının zirve noktası olarak kabul edilen bu epik filmde, \"Avengers: Sonsuzluk Savaşı\" (2018) olaylarının hemen ardından başlar ve Thanos'un sonsuz taşları kullanarak evrenin yarısını yok…",
-   "whyWatch": "Son savaş, son şans!",
-   "posterPath": "/zx1uMVXSJrzYCA8KTpmeEBqBx66.jpg",
-   "tmdbId": 299534,
-   "trailerKey": "L2NAh3CIdig",
-   "colorHex": 4279203438,
-   "audio": [
-    "dubbed",
-    "subtitled"
-   ],
-   "isCult": false
-  },
-  {
    "id": "t466272",
    "kind": "movie",
    "title": "Bir Zamanlar… Hollywood'da",
@@ -768,6 +744,31 @@
    "isCult": false
   },
   {
+   "id": "t299536",
+   "kind": "movie",
+   "title": "Avengers: Sonsuzluk Savaşı",
+   "originalTitle": "Avengers: Infinity War",
+   "year": 2018,
+   "durationMins": 154,
+   "imdb": 8.2,
+   "moodTag": "easy_watch",
+   "platforms": [
+    "Disney+"
+   ],
+   "genre": "Macera / Aksiyon",
+   "logline": "Kaptan Amerika ve Iron Man'in arasında yaşanan olayların ardından bölünen kahramanlarımız, birbirlerinden uzaklara savrulurlar. Hepsi kendi yandaşlarıyla dünyayı korumaya çalışmaktadır.",
+   "whyWatch": "Bütün bir evren. İlk ve son kez.",
+   "posterPath": "/7FQTJyrvhUp9oYDhHgujWRlxUES.jpg",
+   "tmdbId": 299536,
+   "trailerKey": "QwievZ1Tx-8",
+   "colorHex": 4279203438,
+   "audio": [
+    "dubbed",
+    "subtitled"
+   ],
+   "isCult": false
+  },
+  {
    "id": "t332562",
    "kind": "movie",
    "title": "Bir Yıldız Doğuyor",
@@ -781,7 +782,7 @@
    ],
    "genre": "Romantik / Müzik",
    "logline": "Jackson Maine, son zamanlarında kariyerinde düşüş gösteren yetenekli bir müzisyendir. Bir gün, henüz keşfedilmemiş genç bir yetenek olan Ally ile tanışır ve ikili arasında tutkulu bir aşk başlar.",
-   "whyWatch": "TMDB'de 12.549 oyla ★7.5: romantik sevenlerin ortak kararı.",
+   "whyWatch": "TMDB'de 12.568 oyla ★7.5: romantik sevenlerin ortak kararı.",
    "posterPath": "/6zfP2NnRpYHZYPxfMdNskyBclzx.jpg",
    "tmdbId": 332562,
    "trailerKey": "4tZ5Bbahcp4",
@@ -1123,7 +1124,7 @@
    "id": "t346364",
    "kind": "movie",
    "title": "O",
-   "originalTitle": "It",
+   "originalTitle": "IT",
    "year": 2017,
    "durationMins": 135,
    "imdb": 7.2,
@@ -1235,7 +1236,7 @@
    ],
    "genre": "Komedi / Aksiyon",
    "logline": "Marvel Stüdyoları'nın Thor: Ragnarok filminde, Thor evrenin diğer tarafında tutukludur ve güçlü çekici yanında değildir, çok güçlü yeni tehdit zalim Hela'nın elinde ana gezegeninin yok oluşu ve Asgard uygarlığının sonu olan…",
-   "whyWatch": "TMDB'de 22.886 oyla ★7.6: komedi sevenlerin ortak kararı.",
+   "whyWatch": "TMDB'de 22.932 oyla ★7.6: komedi sevenlerin ortak kararı.",
    "posterPath": "/vznEpyt2LNr3P14s7n70sR2iWgA.jpg",
    "tmdbId": 284053,
    "trailerKey": "ue80QwXMRHg",
@@ -1266,6 +1267,32 @@
    "tmdbId": 297762,
    "trailerKey": "D1KvkrSMY8o",
    "colorHex": 4290920716,
+   "audio": [
+    "dubbed",
+    "subtitled"
+   ],
+   "isCult": false
+  },
+  {
+   "id": "t121856",
+   "kind": "movie",
+   "title": "Assassin's Creed",
+   "originalTitle": "Assassin's Creed",
+   "year": 2016,
+   "durationMins": 115,
+   "imdb": 5.5,
+   "moodTag": "horror",
+   "platforms": [
+    "Disney+",
+    "HBO Max"
+   ],
+   "genre": "Korku / Aksiyon",
+   "logline": "Genetik kodunun kilidini kırması ile atalarının hatıralarına erişim sağlayabilen Callum Lynch, 15. yüzyıl İspanya'sında yaşayan atası Aguilar'ın maceralarını kendi hafızalarında yer alacak kadar canlı bir şekilde deneyimler.",
+   "whyWatch": "Kaderin kanında yatıyor.",
+   "posterPath": "/rMKkbGgicw8FMlmIY5IAcUSFfXV.jpg",
+   "tmdbId": 121856,
+   "trailerKey": "H-iJA6vZsp8",
+   "colorHex": 4286520605,
    "audio": [
     "dubbed",
     "subtitled"
@@ -1336,7 +1363,7 @@
    ],
    "genre": "Fantastik / Macera",
    "logline": "Marvel Studios'un yapımında, korkunç bir araba kazasında ellerini kaybettikten sonra hayatı sonsuza dek değişen dünyaca ünlü beyin cerrahi Dr. Stephen Strange in öyküsü anlatılıyor.",
-   "whyWatch": "TMDB'de 24.333 oyla ★7.4: fantastik sevenlerin ortak kararı.",
+   "whyWatch": "TMDB'de 24.379 oyla ★7.4: fantastik sevenlerin ortak kararı.",
    "posterPath": "/nifqM5VkblSttwwqGXoDXmXwrHA.jpg",
    "tmdbId": 284052,
    "trailerKey": "HSzx-zryEgM",
@@ -1412,7 +1439,7 @@
    ],
    "genre": "Macera / Aksiyon",
    "logline": "Steve Rogers insanlığı korumayı amaçlayan yeni bir Yenilmezler oluşumuna liderlik eder, sivil kayıpların olduğu bir olay yaşadıktan sonra, ekibi yönlendirecek bir yönetim kurulunca idare edilen bir denetim sistemi kurulmasına…",
-   "whyWatch": "TMDB'de 24.987 oyla ★7.5: macera sevenlerin ortak kararı.",
+   "whyWatch": "TMDB'de 25.039 oyla ★7.5: macera sevenlerin ortak kararı.",
    "posterPath": "/td9wjb1v4sBE0T5UsZx50QnsZ3j.jpg",
    "tmdbId": 271110,
    "trailerKey": "dKrVegVI0Us",
@@ -1487,7 +1514,7 @@
    ],
    "genre": "Romantik / Dram",
    "logline": "Will Traynor zengin, başarılı, yakışıklı, yaşamayı seven ve istediği her şeye sahip olan genç bir adamdır. Ancak talihsiz bir motosiklet kazası sonrası felç kalınca yaşama hevesini kaybetmiş, ölmeyi düşünmeye başlamıştır.",
-   "whyWatch": "TMDB'de 13.766 oyla ★7.9: romantik sevenlerin ortak kararı.",
+   "whyWatch": "TMDB'de 13.784 oyla ★7.9: romantik sevenlerin ortak kararı.",
    "posterPath": "/iQhtbMyfdiXIePGC5zGBWrzz9ce.jpg",
    "tmdbId": 296096,
    "trailerKey": "T0MmkG_nG1U",
@@ -1735,6 +1762,7 @@
    "imdb": 7.6,
    "moodTag": "easy_watch",
    "platforms": [
+    "Netflix",
     "HBO Max"
    ],
    "genre": "Aksiyon / Macera",
@@ -1891,7 +1919,7 @@
    ],
    "genre": "Komedi / Dram",
    "logline": "Riggan adlı bir tiyatro oyunun baş oyuncusu provalar esnasında beklenmedik bir biçimde yaralanır ve yerinin acil olarak doldurulması gerekir.",
-   "whyWatch": "TMDB'de 14.087 oyla ★7.4: komedi sevenlerin ortak kararı.",
+   "whyWatch": "TMDB'de 14.118 oyla ★7.4: komedi sevenlerin ortak kararı.",
    "posterPath": "/ueSmUbyr36raTlRKCLCT5WmvvwG.jpg",
    "tmdbId": 194662,
    "trailerKey": "ytZJxyZSp2w",
@@ -1966,7 +1994,7 @@
    ],
    "genre": "Romantik / Dram",
    "logline": "Film, modern bilim ve teknoloji tarihini değiştiren İngiliz fizikçi ve teorisyen Stephen Hawking'in hayatından bir kesiti ele alıyor.",
-   "whyWatch": "TMDB'de 11.419 oyla ★7.8: romantik sevenlerin ortak kararı.",
+   "whyWatch": "TMDB'de 11.433 oyla ★7.8: romantik sevenlerin ortak kararı.",
    "posterPath": "/1SN2W7YU6dAFogd2DIR7MxvcpPu.jpg",
    "tmdbId": 266856,
    "trailerKey": "RBbJsw_SCd8",
@@ -2098,31 +2126,6 @@
    "tmdbId": 158015,
    "trailerKey": "aDLGd42PXls",
    "colorHex": 4286520605,
-   "audio": [
-    "dubbed",
-    "subtitled"
-   ],
-   "isCult": false
-  },
-  {
-   "id": "t101299",
-   "kind": "movie",
-   "title": "Açlık Oyunları: Ateşi Yakalamak",
-   "originalTitle": "The Hunger Games: Catching Fire",
-   "year": 2013,
-   "durationMins": 146,
-   "imdb": 7.4,
-   "moodTag": "easy_watch",
-   "platforms": [
-    "Disney+"
-   ],
-   "genre": "Macera / Aksiyon",
-   "logline": "Katniss Everdeen, diğer haraç Peeta Mellark'la 74. Açlık Oyunları'nı kazandıktan sonra sağ salim bir şekilde evine geri döner.",
-   "whyWatch": "Her devrim bir kıvılcımla başlar.",
-   "posterPath": "/5BJDcOEX4WgSTWlxBb4K2t4lf41.jpg",
-   "tmdbId": 101299,
-   "trailerKey": "zoKj7TdJk98",
-   "colorHex": 4279203438,
    "audio": [
     "dubbed",
     "subtitled"
@@ -2407,6 +2410,31 @@
    "isCult": false
   },
   {
+   "id": "t70160",
+   "kind": "movie",
+   "title": "Açlık Oyunları",
+   "originalTitle": "The Hunger Games",
+   "year": 2012,
+   "durationMins": 142,
+   "imdb": 7.2,
+   "moodTag": "thriller",
+   "platforms": [
+    "Disney+"
+   ],
+   "genre": "Bilim Kurgu / Macera",
+   "logline": "Yakın bir gelecekte Kuzey Amerika kuraklık ve ardından gelen yangın ile kıtlık yüzünden zayıflayarak çökmüş; yerini bir başkent ve ona bağlı 12 eyaletten oluşan Panem adında bir ülkeye bırakmıştır.",
+   "whyWatch": "Tüm dünya izliyor olacak.",
+   "posterPath": "/tSYjmaqkmlhRm6CJuutxcetalto.jpg",
+   "tmdbId": 70160,
+   "trailerKey": "wLGOaKY5STw",
+   "colorHex": 4280110808,
+   "audio": [
+    "dubbed",
+    "subtitled"
+   ],
+   "isCult": false
+  },
+  {
    "id": "t62177",
    "kind": "movie",
    "title": "Cesur",
@@ -2572,7 +2600,7 @@
    ],
    "genre": "Aksiyon / Macera",
    "logline": "M'in geçmişi peşine takıldığında Bond'un ona olan bağlılığı sınanır. MI6 saldırıya uğradıktan sonra 007, bedeli ne kadar kişisel olursa olsun, tehdidi bulup yok etmek zorundadır.",
-   "whyWatch": "TMDB'de 16.680 oyla ★7.3: aksiyon sevenlerin ortak kararı.",
+   "whyWatch": "TMDB'de 16.717 oyla ★7.3: aksiyon sevenlerin ortak kararı.",
    "posterPath": "/821e8TvvueE72hqO4JCy4HJdmHv.jpg",
    "tmdbId": 37724,
    "trailerKey": "qDbNLjT8YQM",
@@ -2597,7 +2625,7 @@
    ],
    "genre": "Romantik / Dram",
    "logline": "Eski bir tarih öğretmeni olan Pat Solatano, yaşamında değer verdiği her şeyi bir günde yitirmiş bir adamdır. Yaşadığı ciddi bir travma sonrası \"patlar\" ve ardından mahkeme kararı ile 8 ay rehabilitasyon merkezinde tedavi görür.",
-   "whyWatch": "TMDB'de 13.050 oyla ★7.2: romantik sevenlerin ortak kararı.",
+   "whyWatch": "TMDB'de 13.071 oyla ★7.2: romantik sevenlerin ortak kararı.",
    "posterPath": "/pSx7So6JxahXUJr8BWsMMkbxL0q.jpg",
    "tmdbId": 82693,
    "trailerKey": "EI_3ywJLQio",
@@ -2698,37 +2726,13 @@
    ],
    "genre": "Gerilim / Gizem",
    "logline": "Ya bir hap sizi daha zengin ve daha güçlü kılabilseydi? Eddie, perişan halde yaşayan New York'lu bir yazardır. Ancak günün birinde beyninin tüm kapasitesini kullanabileceği bir ilaçla tanışır.",
-   "whyWatch": "TMDB'de 11.988 oyla ★7.2: gerilim sevenlerin ortak kararı.",
+   "whyWatch": "TMDB'de 12.008 oyla ★7.2: gerilim sevenlerin ortak kararı.",
    "posterPath": "/z0bwsepddFsp4QvGbV4tef662O5.jpg",
    "tmdbId": 51876,
    "trailerKey": "zLJxkSuRWD4",
    "colorHex": 4285343961,
    "audio": [
     "dubbed",
-    "subtitled"
-   ],
-   "isCult": false
-  },
-  {
-   "id": "t49018",
-   "kind": "movie",
-   "title": "Ruhlar Bölgesi",
-   "originalTitle": "Insidious",
-   "year": 2011,
-   "durationMins": 102,
-   "imdb": 7.0,
-   "moodTag": "horror",
-   "platforms": [
-    "Diğer"
-   ],
-   "genre": "Korku / Gerilim",
-   "logline": "Küçük oğullarının açıklanamayan bir şekilde komaya girmesiyle sarsılan aile, evlerinde tekinsiz olaylar yaşamaya başlar.",
-   "whyWatch": "Hayaletli olan ev değil...",
-   "posterPath": "/7LVDt7nxOGxTIb739yWEyUGfsZa.jpg",
-   "tmdbId": 49018,
-   "trailerKey": "62rpZcMYa0A",
-   "colorHex": 4286520605,
-   "audio": [
     "subtitled"
    ],
    "isCult": false
@@ -2848,7 +2852,7 @@
    ],
    "genre": "Animasyon / Aile",
    "logline": "Krallığın en çok aranan, en cazibeli haydutu Flynn Rider, Rapunzel tarafından rehin alınınca bu alışılmadık ikilinin komik macerası başlar.",
-   "whyWatch": "TMDB'de 12.948 oyla ★7.6: animasyon sevenlerin ortak kararı.",
+   "whyWatch": "TMDB'de 12.983 oyla ★7.6: animasyon sevenlerin ortak kararı.",
    "posterPath": "/64lvymVMSKcg2ZVB5WQyEzQkmrY.jpg",
    "tmdbId": 38757,
    "trailerKey": "gsYKF8ecC8g",
@@ -2873,7 +2877,7 @@
    ],
    "genre": "Korku / Dram",
    "logline": "Genç bir kadın olan Nina, yetenekli bir balerindir. Eski bir balerin olan ve dans konusundaki hırsını kendisine aşılayan annesi ile New York’ta yaşayan Nina’nın hayatı danstan ibarettir.",
-   "whyWatch": "TMDB'de 16.156 oyla ★7.7: korku sevenlerin ortak kararı.",
+   "whyWatch": "TMDB'de 16.192 oyla ★7.7: korku sevenlerin ortak kararı.",
    "posterPath": "/nJLkcR8tptrWZefPYRRkfWwKBoa.jpg",
    "tmdbId": 44214,
    "trailerKey": "2Pxc_5f27Kg",
@@ -2999,7 +3003,7 @@
    ],
    "genre": "Aksiyon / Gizem",
    "logline": "Holmes ve cesur ortağı Watson, birbirinden tehlikeli maceralara gözlerini karartıp dalıyorlar.",
-   "whyWatch": "TMDB'de 15.296 oyla ★7.2: aksiyon sevenlerin ortak kararı.",
+   "whyWatch": "TMDB'de 15.323 oyla ★7.2: aksiyon sevenlerin ortak kararı.",
    "posterPath": "/momkKuWburNTqKBF6ez7rvhYVhE.jpg",
    "tmdbId": 10528,
    "trailerKey": "zBQfbc1t_I8",
@@ -3049,7 +3053,7 @@
    ],
    "genre": "Gizem / Aksiyon",
    "logline": "Amerika ve Sovyetler Birliği’nin nükleer savaşın eşiğinde olduğu sıralarda New York’ta geçen hikayede, süper kahramanlar kostüm ve maskeleriyle günlük hayatın bir parçası olarak halkın arasında yaşamaktadırlar.",
-   "whyWatch": "TMDB'de 10.473 oyla ★7.4: gizem sevenlerin ortak kararı.",
+   "whyWatch": "TMDB'de 10.500 oyla ★7.4: gizem sevenlerin ortak kararı.",
    "posterPath": "/aVURelN3pM56lFM7Dgfs5TixcIf.jpg",
    "tmdbId": 13183,
    "trailerKey": "89xoXmHgG00",
@@ -3225,7 +3229,7 @@
    ],
    "genre": "Romantik / Dram",
    "logline": "Jamal Malik, Mumbai’nin gecekondu mahallelerinden birinde yaşayan 18 yaşında bir yetimdir. Hindistan’da katıldığı bir bilgi yarışmasında 20 milyon rupi kazanmasına sadece bir adım kalmıştır.",
-   "whyWatch": "TMDB'de 11.818 oyla ★7.7: romantik sevenlerin ortak kararı.",
+   "whyWatch": "TMDB'de 11.845 oyla ★7.7: romantik sevenlerin ortak kararı.",
    "posterPath": "/kUWM6uZXAf5oodgCOQcpnoLXFIc.jpg",
    "tmdbId": 12405,
    "trailerKey": "AIzbwV7on6Q",
@@ -3300,7 +3304,7 @@
    ],
    "genre": "Dram / Bilim Kurgu",
    "logline": "Bir virüs, insan ırkını kana susamış mutantlara çevirir. Uygarlığın son umudu, virüsten etkilenmeyen tek kişi olan bilim adamı Robert Neville'dir.",
-   "whyWatch": "TMDB'de 17.664 oyla ★7.2: dram sevenlerin ortak kararı.",
+   "whyWatch": "TMDB'de 17.700 oyla ★7.2: dram sevenlerin ortak kararı.",
    "posterPath": "/6aN0R1fmC4H5CeWWOm6WikyNgMP.jpg",
    "tmdbId": 6479,
    "trailerKey": "4uDU6SUpr8k",
@@ -3500,7 +3504,7 @@
    ],
    "genre": "Komedi / Dram",
    "logline": "New York moda dünyasının göz alıcı karmaşasında, sıfır bedenli muhteşem kadınlar içindeyken saçınızın kötü olduğu bir gün iş hayatınızın sonu olabilir. İşte Runway Dergisi bu inanılmaz cehennemin tam ortasıdır.",
-   "whyWatch": "TMDB'de 14.518 oyla ★7.4: komedi sevenlerin ortak kararı.",
+   "whyWatch": "TMDB'de 14.548 oyla ★7.4: komedi sevenlerin ortak kararı.",
    "posterPath": "/3hOdkmU8Y2C1vO1cyBcBVUmrj04.jpg",
    "tmdbId": 350,
    "trailerKey": "t4isatjZ0BM",
@@ -3625,7 +3629,7 @@
    ],
    "genre": "Animasyon / Romantik",
    "logline": "Victor Van Dort kısa süre sonra güzel Victoria ile evlenecektir. Ancak genç adam kendini henüz evlenmeye hazır biri gibi hissetmemektedir.",
-   "whyWatch": "TMDB'de 10.730 oyla ★7.6: animasyon sevenlerin ortak kararı.",
+   "whyWatch": "TMDB'de 10.748 oyla ★7.6: animasyon sevenlerin ortak kararı.",
    "posterPath": "/qE3dAUInYF2OXvuGbcIkKUaTdlE.jpg",
    "tmdbId": 3933,
    "trailerKey": "BgwJEpmPKk8",
@@ -3678,7 +3682,7 @@
    ],
    "genre": "Romantik / Dram",
    "logline": "Sararmış bir not defterinden anlatılan ve yıllar önceden kopup gelen bir aşk hikayesi. 40'lı yıllarda ABD, Kuzey Karolayna'daki sahil kasabası Seabrook'a genç bir kız gelir.",
-   "whyWatch": "TMDB'de 13.132 oyla ★7.9: romantik sevenlerin ortak kararı.",
+   "whyWatch": "TMDB'de 13.155 oyla ★7.9: romantik sevenlerin ortak kararı.",
    "posterPath": "/zOQxNgI8aTS5Wcv6qVu2fpVErZo.jpg",
    "tmdbId": 11036,
    "trailerKey": "FC6biTjEyZw",
@@ -3853,7 +3857,7 @@
    ],
    "genre": "Animasyon / Aile",
    "logline": "Dünyaya gelir gelmez annesini kaybeden Nemo babası tarafından büyütülmektedir. Artık İlkokul çağına geldiğinde babasının ilgisinden sıkılmaya başlar. Bir süzgeci küçük olduğu için babası Okyanusta yüzmeyi Nemo'ya yasaklamıştır.",
-   "whyWatch": "TMDB'de 21.328 oyla ★7.8: animasyon sevenlerin ortak kararı.",
+   "whyWatch": "TMDB'de 21.366 oyla ★7.8: animasyon sevenlerin ortak kararı.",
    "posterPath": "/vz6BmebarfIsK1ZSzSXonZsuY3c.jpg",
    "tmdbId": 12,
    "trailerKey": "SPHfeNgogVs",
@@ -4279,6 +4283,7 @@
    "imdb": 8.3,
    "moodTag": "easy_watch",
    "platforms": [
+    "Netflix",
     "Prime Video"
    ],
    "genre": "Aksiyon / Bilim Kurgu",
@@ -4308,7 +4313,7 @@
    ],
    "genre": "Fantastik / Dram",
    "logline": "Edgecomb, hikayesini anlatırken bir huzurevinde yaşamaktadır ve hapishanedeki görevinin üzerinden yıllar geçmiştir.",
-   "whyWatch": "TMDB'de 20.260 oyla ★8.5: fantastik sevenlerin ortak kararı.",
+   "whyWatch": "TMDB'de 20.300 oyla ★8.5: fantastik sevenlerin ortak kararı.",
    "posterPath": "/6ZNnKbdDRQm0ftkq3OKiDrwZkIN.jpg",
    "tmdbId": 497,
    "trailerKey": "Bg7epsq0OIQ",
@@ -4333,7 +4338,7 @@
    ],
    "genre": "Komedi / Dram",
    "logline": "Truman küçük kasabasının aslında, yenilikçi bir yapımcı/yönetmen/ yazar (Ed Harris) tarafından kurulan devasa bir stüdyo olduğunun farkında değildir.",
-   "whyWatch": "TMDB'de 21.369 oyla ★8.2: komedi sevenlerin ortak kararı.",
+   "whyWatch": "TMDB'de 21.418 oyla ★8.2: komedi sevenlerin ortak kararı.",
    "posterPath": "/vuza0WqY239yBXOadKlGwJsZJFE.jpg",
    "tmdbId": 37165,
    "trailerKey": "N1VlDVRiFrk",
@@ -4484,7 +4489,7 @@
    ],
    "genre": "Animasyon / Aile",
    "logline": "Buzz Lightyear adlı yeni çıkan oyuncak, Andy'e hediye edilir. Oyuncağı çok seven Andy, eski gözdesi Şerif Woody'e olan ilgisini yitirir. Bir gün Buzz yanlışlıkla pencereden aşağı uçunca, herkes Woody'nin onu öldürdüğüne inanır.",
-   "whyWatch": "TMDB'de 20.941 oyla ★8.0: animasyon sevenlerin ortak kararı.",
+   "whyWatch": "TMDB'de 20.984 oyla ★8.0: animasyon sevenlerin ortak kararı.",
    "posterPath": "/4KAtscEx3Pt9YPpNuK3BO6irQn1.jpg",
    "tmdbId": 862,
    "trailerKey": "CxwTLktovTU",
@@ -4634,7 +4639,7 @@
    ],
    "genre": "Animasyon / Aile",
    "logline": "Agrabah şehrinin kalbinde, köylü Alaaddin ve onun yaramaz maymunu Abu, özgür ruhlu güzel prenses Yasemin'i kurtarmak için savaş vermektedirler.",
-   "whyWatch": "TMDB'de 12.456 oyla ★7.7: animasyon sevenlerin ortak kararı.",
+   "whyWatch": "TMDB'de 12.478 oyla ★7.7: animasyon sevenlerin ortak kararı.",
    "posterPath": "/eLFfl7vS8dkeG1hKp5mwbm37V83.jpg",
    "tmdbId": 812,
    "trailerKey": "XBrfbWtmvWs",
@@ -4684,7 +4689,7 @@
    ],
    "genre": "Animasyon / Romantik",
    "logline": "Tüm zamanların en mükemmel animasyonlarından biri olan Film, ayaklarınızı yerden kesecek! Kendini esrarengiz bir yaratığa dönüşen prensin şatosunda bulan Belle’in maceralarına göz atın.",
-   "whyWatch": "TMDB'de 11.097 oyla ★7.7: animasyon sevenlerin ortak kararı.",
+   "whyWatch": "TMDB'de 11.121 oyla ★7.7: animasyon sevenlerin ortak kararı.",
    "posterPath": "/erfm2nSEU958S5HljJoopZzsePM.jpg",
    "tmdbId": 10020,
    "trailerKey": "UUVpyeS_fVw",
@@ -4935,7 +4940,7 @@
    ],
    "genre": "Korku / Gerilim",
    "logline": "Küçük bir sahil kasabasının tek geçim kaynağı yaz ayları boyunca kasabaya tatil yapmaya gelen turistlerin bıraktığı paradır.",
-   "whyWatch": "TMDB'de 12.105 oyla ★7.7: korku sevenlerin ortak kararı.",
+   "whyWatch": "TMDB'de 12.141 oyla ★7.7: korku sevenlerin ortak kararı.",
    "posterPath": "/tZB1crCkYi3DI90lwYgZlnmeRw6.jpg",
    "tmdbId": 578,
    "trailerKey": "N9hzLQUGr34",
@@ -5022,12 +5027,37 @@
    "isCult": true
   },
   {
+   "id": "tv277439",
+   "kind": "series",
+   "title": "Korku Burnu",
+   "originalTitle": "Cape Fear",
+   "year": 2026,
+   "durationMins": 49,
+   "imdb": 7.1,
+   "moodTag": "thriller",
+   "platforms": [
+    "Diğer"
+   ],
+   "genre": "Suç / Dram",
+   "logline": "Evli ve mutlu iki avukatın geçmişlerinden gelen azılı bir katil hapisten çıkınca hayatlarını altüst edecek bir fırtına yaklaşır.",
+   "whyWatch": "Tek sezonluk, ★7.1 puanlı bir suç dizisi: bir hafta sonunda bitir.",
+   "posterPath": "/pkhR1xBgHPgxYMlSBZE903XbmE4.jpg",
+   "tmdbId": 277439,
+   "trailerKey": "FZ3sN5E-mBU",
+   "colorHex": 4281549141,
+   "audio": [
+    "subtitled"
+   ],
+   "isCult": false,
+   "seasonCount": 1
+  },
+  {
    "id": "tv290856",
    "kind": "series",
    "title": "Marshals",
    "originalTitle": "Marshals",
    "year": 2026,
-   "durationMins": 45,
+   "durationMins": 43,
    "imdb": 8.0,
    "moodTag": "thriller",
    "platforms": [
@@ -5052,44 +5082,19 @@
    "title": "The Body",
    "originalTitle": "The Body",
    "year": 2026,
-   "durationMins": 57,
-   "imdb": 8.1,
+   "durationMins": 58,
+   "imdb": 8.0,
    "moodTag": "thriller",
    "platforms": [
     "Netflix"
    ],
    "genre": "Gizem / Dram",
    "logline": "Cadılar Bayramı gecesinde bir kabul töreni kâbusa dönünce, kızlardan oluşan bir dans grubu manevi suçluluk duygusunun, şeytani arzuların ve tekinsiz hayallerin içine sürüklenir.",
-   "whyWatch": "Tek sezonluk, ★8.1 puanlı bir gizem dizisi: bir hafta sonunda bitir.",
-   "posterPath": "/195kCuy2RqGaEAZDDpGTx7gBUBZ.jpg",
+   "whyWatch": "Tek sezonluk, ★8.0 puanlı bir gizem dizisi: bir hafta sonunda bitir.",
+   "posterPath": "/zleCYDRbW5mKwgZwVK4SNIrKXWx.jpg",
    "tmdbId": 291507,
    "trailerKey": "wl7uj7n7DoY",
    "colorHex": 4282595530,
-   "audio": [
-    "subtitled"
-   ],
-   "isCult": false,
-   "seasonCount": 1
-  },
-  {
-   "id": "tv279246",
-   "kind": "series",
-   "title": "The Remarried Empress",
-   "originalTitle": "재혼 황후",
-   "year": 2026,
-   "durationMins": 58,
-   "imdb": 8.8,
-   "moodTag": "mind_bender",
-   "platforms": [
-    "Disney+"
-   ],
-   "genre": "Dram / Bilim Kurgu",
-   "logline": "Bir fantastik aşk romanından uyarlanan \"The Remarried Empress\", Doğu İmparatorluğu'nun mükemmel imparatoriçesi olan ve kocasının metresini imparatoriçe yapma niyetini keşfettikten sonra imparatordan boşanan Navier adlı bir…",
-   "whyWatch": "Tek sezonluk, ★8.8 puanlı bir dram dizisi: bir hafta sonunda bitir.",
-   "posterPath": "/9mVhSAIZERTDw7dWbbGuJegCDjl.jpg",
-   "tmdbId": 279246,
-   "trailerKey": "aScUjuKvHSo",
-   "colorHex": 4288614969,
    "audio": [
     "subtitled"
    ],
@@ -5103,14 +5108,14 @@
    "originalTitle": "VisionQuest",
    "year": 2026,
    "durationMins": 72,
-   "imdb": 8.2,
+   "imdb": 8.1,
    "moodTag": "mind_bender",
    "platforms": [
     "Disney+"
    ],
    "genre": "Bilim Kurgu / Dram",
    "logline": "Başına konulan ödül yüzünden Vision, hayatta kalabilmek için kendi doğasıyla yüzleşmeli ve Ultron’un etkisine direnmelidir.",
-   "whyWatch": "Tek sezonluk, ★8.2 puanlı bir bilim kurgu dizisi: bir hafta sonunda bitir.",
+   "whyWatch": "Tek sezonluk, ★8.1 puanlı bir bilim kurgu dizisi: bir hafta sonunda bitir.",
    "posterPath": "/vNAE76jPwWeIOl9UrbtuL3SssaW.jpg",
    "tmdbId": 213375,
    "trailerKey": "AaRCHES7g7Q",
@@ -5127,7 +5132,7 @@
    "title": "Dexter: Resurrection",
    "originalTitle": "Dexter: Resurrection",
    "year": 2025,
-   "durationMins": 64,
+   "durationMins": 55,
    "imdb": 8.5,
    "moodTag": "mind_bender",
    "platforms": [
@@ -5156,7 +5161,8 @@
    "imdb": 8.7,
    "moodTag": "thriller",
    "platforms": [
-    "Netflix"
+    "Netflix",
+    "TOD"
    ],
    "genre": "Suç / Dram",
    "logline": "İki düşman Londra suç ailesi olan Harrigan’lar ve Stevenson’lar arasında, imparatorlukları yıkma ve hayatları mahvetme tehdidi oluşturan öl ya da öldür savaşında güç ele geçirilmeyi bekliyor.",
@@ -5197,55 +5203,30 @@
    "seasonCount": 3
   },
   {
-   "id": "tv240411",
+   "id": "tv94954",
    "kind": "series",
-   "title": "DAN DA DAN",
-   "originalTitle": "ダンダダン",
+   "title": "Hazbin Hotel",
+   "originalTitle": "Hazbin Hotel",
    "year": 2024,
-   "durationMins": 24,
+   "durationMins": 38,
    "imdb": 8.5,
    "moodTag": "animation",
    "platforms": [
-    "Netflix"
+    "Prime Video"
    ],
-   "genre": "Animasyon / Aksiyon",
-   "logline": "Hayaletlerin mi yoksa uzaylıların mı var olduğunu kanıtlamak için iddiaya giren iki lise öğrencisi, paranormal tehditlerle karşı karşıya kalır, süper güçler kazanır ve aşka düşer.",
-   "whyWatch": "Tek sezonluk, ★8.5 puanlı bir animasyon dizisi: bir hafta sonunda bitir.",
-   "posterPath": "/dse3OM0apuA6HZt4gznRMmUirM3.jpg",
-   "tmdbId": 240411,
-   "trailerKey": "pHLEyqsxZV8",
+   "genre": "Animasyon / Komedi",
+   "logline": "Charlie Morningstar, iblisleri rehabilite etmek gibi muazzam bir görevle görevlendirilen Cehennem prensesidir.",
+   "whyWatch": "5 sezonluk, ★8.5 puanlı bir animasyon dizisi.",
+   "posterPath": "/aVYHMW8pdzJ9qG1OGRMKyGy9xor.jpg",
+   "tmdbId": 94954,
+   "trailerKey": "Dl3oURdEOQY",
    "colorHex": 4278556265,
    "audio": [
     "dubbed",
     "subtitled"
    ],
    "isCult": false,
-   "seasonCount": 1
-  },
-  {
-   "id": "tv106379",
-   "kind": "series",
-   "title": "Fallout",
-   "originalTitle": "Fallout",
-   "year": 2024,
-   "durationMins": 57,
-   "imdb": 8.1,
-   "moodTag": "mind_bender",
-   "platforms": [
-    "Prime Video"
-   ],
-   "genre": "Aksiyon / Bilim Kurgu",
-   "logline": "Kıyametten 200 yıl sonra, lüks nükleer sığınakların edepli sakinleri, kendilerini yüzeyde bekleyen inanılmaz karmaşık, oldukça tuhaf ve çok vahşi dünyaya adım atmak zorunda kalıyor.",
-   "whyWatch": "Dünya daha iyi bir sonu hak ediyor.",
-   "posterPath": "/c15BtJxCXMrISLVmysdsnZUPQft.jpg",
-   "tmdbId": 106379,
-   "trailerKey": "yyWOZcwOUKE",
-   "colorHex": 4290920716,
-   "audio": [
-    "subtitled"
-   ],
-   "isCult": false,
-   "seasonCount": 2
+   "seasonCount": 5
   },
   {
    "id": "tv226637",
@@ -5271,6 +5252,56 @@
    ],
    "isCult": false,
    "seasonCount": 3
+  },
+  {
+   "id": "tv250670",
+   "kind": "series",
+   "title": "Maxton Hall - Aramızdaki Dünya",
+   "originalTitle": "Maxton Hall – Die Welt zwischen uns",
+   "year": 2024,
+   "durationMins": 47,
+   "imdb": 8.3,
+   "moodTag": "cult_award",
+   "platforms": [
+    "Prime Video"
+   ],
+   "genre": "Dram",
+   "logline": "Ruby istemeden de olsa Maxton Hall özel okulunda sansasyonel bir sırra şahit olur. Kibirli milyoner vâris James Beaufort bu talihsizlik sonucunda, burslu okuyan zeki öğrenciyle yüz yüze gelmek zorunda kalır.",
+   "whyWatch": "3 sezonluk, ★8.3 puanlı bir dram dizisi.",
+   "posterPath": "/p1nIxYi8xweNEiOLnl78iQgDct2.jpg",
+   "tmdbId": 250670,
+   "trailerKey": null,
+   "colorHex": 4288614969,
+   "audio": [
+    "subtitled"
+   ],
+   "isCult": false,
+   "seasonCount": 3
+  },
+  {
+   "id": "tv130853",
+   "kind": "series",
+   "title": "Pis Maymun",
+   "originalTitle": "Bad Monkey",
+   "year": 2024,
+   "durationMins": 48,
+   "imdb": 7.2,
+   "moodTag": "thriller",
+   "platforms": [
+    "Diğer"
+   ],
+   "genre": "Komedi / Suç",
+   "logline": "Güney Florida'da eskiden dedektif olan bir restoran denetmeni, bir turistin balığa çıkıp kopmuş bir kol bulmasından sonra açgözlülük ve yolsuzluk dolu bir dünyaya çekilir. Ve evet, olayın içinde bir maymun da var.",
+   "whyWatch": "Herkesin favori gıda müfettişi geri döndü.",
+   "posterPath": "/AbW1OTlKYD2Mlzxt0YlY0eGrdfp.jpg",
+   "tmdbId": 130853,
+   "trailerKey": "RokJ4M2UjNc",
+   "colorHex": 4292441862,
+   "audio": [
+    "subtitled"
+   ],
+   "isCult": false,
+   "seasonCount": 2
   },
   {
    "id": "tv259140",
@@ -5325,37 +5356,12 @@
    "seasonCount": 1
   },
   {
-   "id": "tv236235",
-   "kind": "series",
-   "title": "The Gentlemen",
-   "originalTitle": "The Gentlemen",
-   "year": 2024,
-   "durationMins": 52,
-   "imdb": 7.9,
-   "moodTag": "thriller",
-   "platforms": [
-    "Netflix"
-   ],
-   "genre": "Komedi / Dram",
-   "logline": "Aristokrat Eddie, kendine miras kalan aile mülkünün dev bir esrar imparatorluğuna yataklık ettiğini keşfeder. Üstelik bu imparatorluğun sahipleri bir yere gitmek istememektedir.",
-   "whyWatch": "3 sezonluk, ★7.9 puanlı bir komedi dizisi.",
-   "posterPath": "/2l0gBLpjcWo4ivmbHUhFIw3KGDn.jpg",
-   "tmdbId": 236235,
-   "trailerKey": "wyEOwHrpZH4",
-   "colorHex": 4292441862,
-   "audio": [
-    "subtitled"
-   ],
-   "isCult": false,
-   "seasonCount": 3
-  },
-  {
    "id": "tv211288",
    "kind": "series",
    "title": "Tracker",
    "originalTitle": "Tracker",
    "year": 2024,
-   "durationMins": 45,
+   "durationMins": 42,
    "imdb": 7.6,
    "moodTag": "thriller",
    "platforms": [
@@ -5373,6 +5379,32 @@
    ],
    "isCult": false,
    "seasonCount": 4
+  },
+  {
+   "id": "tv225180",
+   "kind": "series",
+   "title": "BLUE EYE SAMURAI",
+   "originalTitle": "BLUE EYE SAMURAI",
+   "year": 2023,
+   "durationMins": 49,
+   "imdb": 8.5,
+   "moodTag": "animation",
+   "platforms": [
+    "Netflix"
+   ],
+   "genre": "Aksiyon / Animasyon",
+   "logline": "Edo dönemi Japonyası'nda dışlanmasına yol açanlardan intikam almaya yeminli genç bir savaşçı kendine kanlı bir yol çizer.",
+   "whyWatch": "2 sezonluk, ★8.5 puanlı bir aksiyon dizisi.",
+   "posterPath": "/fXm3JT4WLQVnwukdvghtAblc1wc.jpg",
+   "tmdbId": 225180,
+   "trailerKey": "3ciOn_4XFfE",
+   "colorHex": 4290920716,
+   "audio": [
+    "dubbed",
+    "subtitled"
+   ],
+   "isCult": false,
+   "seasonCount": 2
   },
   {
    "id": "tv209867",
@@ -5426,6 +5458,32 @@
    "seasonCount": 2
   },
   {
+   "id": "tv117465",
+   "kind": "series",
+   "title": "Jigokuraku",
+   "originalTitle": "地獄楽",
+   "year": 2023,
+   "durationMins": 25,
+   "imdb": 8.2,
+   "moodTag": "animation",
+   "platforms": [
+    "Diğer"
+   ],
+   "genre": "Animasyon / Aksiyon",
+   "logline": "Iwagakure Köyü'nden kalpsiz ninja İçi Boş Gabimaru, tuzağa düşürülüp idam hücresine atılır. Öldürmekten ve ihanetten bıkan Gabimaru her ne kadar ölmeyi dilese de yaşamak için sebebi olduğundan hiçbir idam yöntemi işe yaramaz.",
+   "whyWatch": "Tek sezonluk, ★8.2 puanlı bir animasyon dizisi: bir hafta sonunda bitir.",
+   "posterPath": "/fusvI9NECr7T97JpRwV50BKTk9p.jpg",
+   "tmdbId": 117465,
+   "trailerKey": "PkCcADlua1w",
+   "colorHex": 4278556265,
+   "audio": [
+    "dubbed",
+    "subtitled"
+   ],
+   "isCult": false,
+   "seasonCount": 1
+  },
+  {
    "id": "tv113962",
    "kind": "series",
    "title": "Lioness",
@@ -5435,7 +5493,7 @@
    "imdb": 8.3,
    "moodTag": "cult_award",
    "platforms": [
-    "Diğer"
+    "Netflix"
    ],
    "genre": "Dram / Savaş",
    "logline": "Sert mizaçlı fakat tutkulu bir genç deniz piyadesi olan Cruz Manuelos, bir terör örgütünü içeriden çökertmeye yardımcı olmak amacıyla CIA'in Lioness Operasyon Ekibi'ne sızma ajanı olarak seçilir.",
@@ -5456,7 +5514,7 @@
    "title": "Percy Jackson and the Olympians",
    "originalTitle": "Percy Jackson and the Olympians",
    "year": 2023,
-   "durationMins": 40,
+   "durationMins": 48,
    "imdb": 7.3,
    "moodTag": "mind_bender",
    "platforms": [
@@ -5475,6 +5533,31 @@
    ],
    "isCult": false,
    "seasonCount": 3
+  },
+  {
+   "id": "tv125988",
+   "kind": "series",
+   "title": "Silo",
+   "originalTitle": "Silo",
+   "year": 2023,
+   "durationMins": 61,
+   "imdb": 8.2,
+   "moodTag": "mind_bender",
+   "platforms": [
+    "Diğer"
+   ],
+   "genre": "Bilim Kurgu / Dram",
+   "logline": "Mahvolmuş ve zehirli bir gelecekte, binlerce kişi yeraltının derinliklerindeki dev bir siloda yaşamaktadır.",
+   "whyWatch": "Gerçek ortaya çıkacaktır.",
+   "posterPath": "/r2QXomqKjkKHVtYGGtkf2l2Y7go.jpg",
+   "tmdbId": 125988,
+   "trailerKey": "8ZYhuvIv1pA",
+   "colorHex": 4280110808,
+   "audio": [
+    "subtitled"
+   ],
+   "isCult": false,
+   "seasonCount": 4
   },
   {
    "id": "tv220542",
@@ -5629,31 +5712,6 @@
    "seasonCount": 4
   },
   {
-   "id": "tv116799",
-   "kind": "series",
-   "title": "Güneşin Karanlığında",
-   "originalTitle": "The Lincoln Lawyer",
-   "year": 2022,
-   "durationMins": 44,
-   "imdb": 7.7,
-   "moodTag": "thriller",
-   "platforms": [
-    "Netflix"
-   ],
-   "genre": "Dram / Suç",
-   "logline": "Los Angeles'lı başarılı savunma avukatı Mickey Haller, meşhur Lincoln arabasından ceza hukuku sistemiyle boğuşurken, kazanmak için ne gerekiyorsa yapar.",
-   "whyWatch": "Ofisine hoş geldiniz.",
-   "posterPath": "/los3u8RGDdylr0NUQMHfHAT8lsf.jpg",
-   "tmdbId": 116799,
-   "trailerKey": "xXOo31HX0qw",
-   "colorHex": 4288614969,
-   "audio": [
-    "subtitled"
-   ],
-   "isCult": false,
-   "seasonCount": 4
-  },
-  {
    "id": "tv194766",
    "kind": "series",
    "title": "Güzelleştiğim O Yaz",
@@ -5702,57 +5760,6 @@
    ],
    "isCult": false,
    "seasonCount": 3
-  },
-  {
-   "id": "tv123249",
-   "kind": "series",
-   "title": "My Dress-Up Darling",
-   "originalTitle": "その着せ替え人形は恋をする",
-   "year": 2022,
-   "durationMins": 24,
-   "imdb": 8.4,
-   "moodTag": "animation",
-   "platforms": [
-    "Netflix"
-   ],
-   "genre": "Animasyon / Komedi",
-   "logline": "Wakana Gojo, geleneksel Japon Hina bebeklerini yapan usta bir zanaatkar olan kaşirashi olmak isteyen liseli bir çocuktur.",
-   "whyWatch": "Tek sezonluk, ★8.4 puanlı bir animasyon dizisi: bir hafta sonunda bitir.",
-   "posterPath": "/yDry50KhVrNJyS0Cjzv6auNJ0cx.jpg",
-   "tmdbId": 123249,
-   "trailerKey": "8oveGY6h6T8",
-   "colorHex": 4278556265,
-   "audio": [
-    "dubbed",
-    "subtitled"
-   ],
-   "isCult": false,
-   "seasonCount": 1
-  },
-  {
-   "id": "tv110492",
-   "kind": "series",
-   "title": "Peacemaker",
-   "originalTitle": "Peacemaker",
-   "year": 2022,
-   "durationMins": 58,
-   "imdb": 8.2,
-   "moodTag": "comedy",
-   "platforms": [
-    "HBO Max"
-   ],
-   "genre": "Aksiyon / Bilim Kurgu",
-   "logline": "Peacemaker, Bloodsport ile yaşadığı karşılaşmanın ardından evine döner ancak özgürlüğünün bir bedeli olduğunu keşfeder.",
-   "whyWatch": "Barışın adını lekeliyorlar.",
-   "posterPath": "/yb4F1Oocq8GfQt6iIuAgYEBokhG.jpg",
-   "tmdbId": 110492,
-   "trailerKey": "O9DAiLI7Cn8",
-   "colorHex": 4290920716,
-   "audio": [
-    "subtitled"
-   ],
-   "isCult": false,
-   "seasonCount": 2
   },
   {
    "id": "tv108978",
@@ -5831,6 +5838,31 @@
    "seasonCount": 3
   },
   {
+   "id": "tv95480",
+   "kind": "series",
+   "title": "Slow Horses",
+   "originalTitle": "Slow Horses",
+   "year": 2022,
+   "durationMins": 62,
+   "imdb": 8.1,
+   "moodTag": "mind_bender",
+   "platforms": [
+    "Diğer"
+   ],
+   "genre": "Suç / Dram",
+   "logline": "Bu zekice yazılmış casus hikâyesinde, İngiltere'yi uğursuz güçlerden korumak için casusluk dünyasının kandırmacaları arasında gezinen işlevsiz bir MI5 ajanları ekibini ve iğrenç patronları, kötü şöhretli Jackson Lamb'ı izliyoruz.",
+   "whyWatch": "Aykırı. Derbeder. Rakipsiz. Onlar, MI5'ın istediği değil, ihtiyaç duyduğu casuslar.",
+   "posterPath": "/AdYr4DjOgXvDUMwu6vEhZy1Rnxk.jpg",
+   "tmdbId": 95480,
+   "trailerKey": "O9ZJChzPn0U",
+   "colorHex": 4281549141,
+   "audio": [
+    "subtitled"
+   ],
+   "isCult": false,
+   "seasonCount": 6
+  },
+  {
    "id": "tv103516",
    "kind": "series",
    "title": "Star Trek: Strange New Worlds",
@@ -5886,7 +5918,7 @@
    "title": "The Gilded Age",
    "originalTitle": "The Gilded Age",
    "year": 2022,
-   "durationMins": 45,
+   "durationMins": 51,
    "imdb": 7.7,
    "moodTag": "easy_watch",
    "platforms": [
@@ -5911,7 +5943,7 @@
    "title": "Tulsa King",
    "originalTitle": "Tulsa King",
    "year": 2022,
-   "durationMins": 35,
+   "durationMins": 43,
    "imdb": 8.3,
    "moodTag": "thriller",
    "platforms": [
@@ -5925,32 +5957,6 @@
    "trailerKey": "aaQSScwZPbA",
    "colorHex": 4281549141,
    "audio": [
-    "subtitled"
-   ],
-   "isCult": false,
-   "seasonCount": 4
-  },
-  {
-   "id": "tv135934",
-   "kind": "series",
-   "title": "Vox Machina Efsanesi",
-   "originalTitle": "The Legend of Vox Machina",
-   "year": 2022,
-   "durationMins": 29,
-   "imdb": 8.2,
-   "moodTag": "animation",
-   "platforms": [
-    "Prime Video"
-   ],
-   "genre": "Animasyon / Bilim Kurgu",
-   "logline": "Vox Machina Efsanesi, evreni korkunç canavarlardan kurtarmaya çalışan bir grup genç maceracının yaşadıklarını konu ediyor.",
-   "whyWatch": "4 sezonluk, ★8.2 puanlı bir animasyon dizisi.",
-   "posterPath": "/tVBhWTTkouT8uzEl9AmXwbkmVL2.jpg",
-   "tmdbId": 135934,
-   "trailerKey": "JvwxQSc-3os",
-   "colorHex": 4278556265,
-   "audio": [
-    "dubbed",
     "subtitled"
    ],
    "isCult": false,
@@ -6028,32 +6034,6 @@
    "trailerKey": "5zgjTnXtpmg",
    "colorHex": 4290920716,
    "audio": [
-    "subtitled"
-   ],
-   "isCult": false,
-   "seasonCount": 3
-  },
-  {
-   "id": "tv206180",
-   "kind": "series",
-   "title": "Zeytin Ağacı",
-   "originalTitle": "Zeytin Ağacı",
-   "year": 2022,
-   "durationMins": 54,
-   "imdb": 8.2,
-   "moodTag": "easy_watch",
-   "platforms": [
-    "Netflix"
-   ],
-   "genre": "Dram",
-   "logline": "Ada, Sevgi ve Leyla'nın “rakı, balık, Ayvalık” olarak başlayan macerası, onları geçmişleriyle barıştırırken kendi yaşamları için yepyeni kararlar almalarını sağlar.",
-   "whyWatch": "3 sezonluk, ★8.2 puanlı bir dram dizisi.",
-   "posterPath": "/p2UqCeIEdDqq0MTR8HwGEfZfu6J.jpg",
-   "tmdbId": 206180,
-   "trailerKey": "tNiyX6Y8Bf8",
-   "colorHex": 4288614969,
-   "audio": [
-    "dubbed",
     "subtitled"
    ],
    "isCult": false,
@@ -6195,14 +6175,14 @@
    "originalTitle": "Aşk 101",
    "year": 2020,
    "durationMins": 45,
-   "imdb": 7.7,
+   "imdb": 7.8,
    "moodTag": "comedy",
    "platforms": [
     "Netflix"
    ],
    "genre": "Komedi / Dram",
    "logline": "Öğretmenlerinin bir basketbol koçuna âşık olmasını sağlamaya çalışan dört isyankâr ve bir örnek öğrenci, birlikte arkadaşlığı, aşkı ve kendileri olma cesaretini öğrenir.",
-   "whyWatch": "2 sezonluk, ★7.7 puanlı bir komedi dizisi.",
+   "whyWatch": "2 sezonluk, ★7.8 puanlı bir komedi dizisi.",
    "posterPath": "/l6pLzAgUU2QpJ6KlsReqSqwWnfa.jpg",
    "tmdbId": 100897,
    "trailerKey": "oeQAypwwimE",
@@ -6900,6 +6880,7 @@
    "imdb": 7.9,
    "moodTag": "easy_watch",
    "platforms": [
+    "Netflix",
     "Prime Video"
    ],
    "genre": "Dram / Aksiyon",
@@ -7281,6 +7262,32 @@
    "seasonCount": 8
   },
   {
+   "id": "tv40417",
+   "kind": "series",
+   "title": "Leyla ile Mecnun",
+   "originalTitle": "Leyla ile Mecnun",
+   "year": 2011,
+   "durationMins": 80,
+   "imdb": 8.1,
+   "moodTag": "comedy",
+   "platforms": [
+    "Diğer"
+   ],
+   "genre": "Aile / Komedi",
+   "logline": "Aynı gün, aynı hastanede dünyaya gelen iki bebek, yatak sayısının azlığından dolayı yan yana yatırılırlar.",
+   "whyWatch": "\"Kendi çölünde kaybolanların hikayesi.\"",
+   "posterPath": "/3jPLJJXbFabb29mOxZOK0xctcy6.jpg",
+   "tmdbId": 40417,
+   "trailerKey": "YP3HyalUivc",
+   "colorHex": 4287323382,
+   "audio": [
+    "dubbed",
+    "subtitled"
+   ],
+   "isCult": false,
+   "seasonCount": 7
+  },
+  {
    "id": "tv34899",
    "kind": "series",
    "title": "Muhteşem Yüzyıl",
@@ -7597,7 +7604,7 @@
     "subtitled"
    ],
    "isCult": false,
-   "seasonCount": 38
+   "seasonCount": 46
   }
  ]
 }

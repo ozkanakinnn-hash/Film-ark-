@@ -670,7 +670,7 @@ object MovieRepository {
         ),
         Movie(
             id = "m34",
-            title = "Dune: Çöl Gezegeni - Bölüm İki",
+            title = "Dune: Çöl Gezegeni – Bölüm İki",
             originalTitle = "Dune: Part Two",
             year = 2024,
             durationMins = 166,
