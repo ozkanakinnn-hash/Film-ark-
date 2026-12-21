@@ -308,7 +308,7 @@ object MovieRepository {
             whyWatch = "Gözünüzü ekrandan bir saniye bile ayıramayacağınız, kusursuz ters köşelerle dolu bir akıl düellosu.",
             posterPath = "/wiSuje8hdVuwM0pvhtSFirCHmJF.jpg",
             tmdbId = 1124,
-            trailerKey = "ijXruSzfGEc",
+            trailerKey = "evIumJkQ8c4",
             colorHex = 0xFF6D28D9,
             isCultOrMostWatched = true,
             isNewRelease = false

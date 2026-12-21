@@ -32,25 +32,6 @@ internal object GeneratedMovies {
             isCultOrMostWatched = false
         ),
         Movie(
-            id = "t1255833",
-            title = "Balina Düşüşü",
-            originalTitle = "Whalefall",
-            year = 2026,
-            durationMins = 106,
-            imdb = 7.2,
-            moodTag = "thriller",
-            platforms = listOf("Diğer"),
-            genre = "Gerilim",
-            logline = "Mitt Gardiner dalış sporları için kaptanlık yapmaktadır. Kansere yakalandığını öğrenince hastalığa yenik düşmeden kendi istediği şekilde ölmeye karar verir ve arkasında ailesi için bir mektup bıraktıktan sonra gemisiyle okyanusa…",
-            whyWatch = "Nefesini tut.",
-            posterPath = "/uIkjsuUOMnliwh0l7OorEbzCvdz.jpg",
-            tmdbId = 1255833,
-            trailerKey = "MN2Bono0fXo",
-            colorHex = 0xFF6D28D9,
-            audioOptions = listOf(AudioLanguageOption.SUBTITLED.id),
-            isCultOrMostWatched = false
-        ),
-        Movie(
             id = "t1400940",
             title = "Clayface",
             originalTitle = "Clayface",
@@ -70,40 +51,21 @@ internal object GeneratedMovies {
             isCultOrMostWatched = false
         ),
         Movie(
-            id = "t1381071",
-            title = "Godzilla Minus Zero",
-            originalTitle = "ゴジラ-0.0",
+            id = "t1567605",
+            title = "Ebenezer: Bir Noel Şarkısı",
+            originalTitle = "Ebenezer",
             year = 2026,
-            durationMins = 135,
-            imdb = 7.6,
-            moodTag = "horror",
+            durationMins = 115,
+            imdb = 7.5,
+            moodTag = "comedy",
             platforms = listOf("Diğer"),
-            genre = "Korku / Bilim Kurgu",
-            logline = "1949 yılı... Godzilla Minus One’ın kaotik olaylarından iki yıl sonra, Shikishima ailesi için yepyeni bir yıkım kapıda.",
-            whyWatch = "Yeni bir tehdit yaklaşıyor.",
-            posterPath = "/itc9L5YQ8bECwMDRvgVcaZ6SbiK.jpg",
-            tmdbId = 1381071,
-            trailerKey = "XbWoyfA44qA",
-            colorHex = 0xFF7F1D1D,
-            audioOptions = listOf(AudioLanguageOption.SUBTITLED.id),
-            isCultOrMostWatched = false
-        ),
-        Movie(
-            id = "t1058424",
-            title = "Hope",
-            originalTitle = "호프",
-            year = 2026,
-            durationMins = 157,
-            imdb = 7.1,
-            moodTag = "mind_bender",
-            platforms = listOf("Mubi"),
-            genre = "Bilim Kurgu / Gizem",
-            logline = "Güney Kore’nin gözden ırak sahil kasabası Hope Harbor’da, polis şefi Bum-seok ve memur Sung-ae, kasabayı kaosa sürükleyen gizemli bir yaratığı bulmakla görevlendirilir.",
-            whyWatch = "Peşimizden geliyor.",
-            posterPath = "/bwJE5UPzgiANYmux3t1dccYU0yc.jpg",
-            tmdbId = 1058424,
-            trailerKey = "OFaJzL83y0Q",
-            colorHex = 0xFF1D4ED8,
+            genre = "Komedi / Fantastik",
+            logline = "Noel’den ve çevresindeki insanlardan uzak duran cimri Ebenezer Scrooge, Noel arifesinde hayatını değiştirecek doğaüstü ziyaretçilerle karşılaşır.",
+            whyWatch = "2026 yapımı, ★7.5 puanlı taze bir komedi seçeneği.",
+            posterPath = "/vUEIcdHPXJ0JTkKqaxpoHKmx4mI.jpg",
+            tmdbId = 1567605,
+            trailerKey = "F8yK9kKB9bk",
+            colorHex = 0xFFD97706,
             audioOptions = listOf(AudioLanguageOption.SUBTITLED.id),
             isCultOrMostWatched = false
         ),
@@ -123,25 +85,6 @@ internal object GeneratedMovies {
             tmdbId = 1368337,
             trailerKey = "H6W_1XF4HEI",
             colorHex = 0xFF0F766E,
-            audioOptions = listOf(AudioLanguageOption.SUBTITLED.id),
-            isCultOrMostWatched = false
-        ),
-        Movie(
-            id = "t1423191",
-            title = "Resident Evil",
-            originalTitle = "Resident Evil",
-            year = 2026,
-            durationMins = 94,
-            imdb = 7.5,
-            moodTag = "horror",
-            platforms = listOf("Diğer"),
-            genre = "Korku / Bilim Kurgu",
-            logline = "Uzak bir hastaneye paket götürmekle görevlendirilen talihsiz bir kurye, vardığında kendini aniden bir salgının tam ortasında bulur.",
-            whyWatch = "Kötülüğün yeni bir çağı başlıyor.",
-            posterPath = "/yXs3qdcTxteZnZZH78xvm7Q6iK2.jpg",
-            tmdbId = 1423191,
-            trailerKey = "FrjdaJJS3J4",
-            colorHex = 0xFF7F1D1D,
             audioOptions = listOf(AudioLanguageOption.SUBTITLED.id),
             isCultOrMostWatched = false
         ),
@@ -189,7 +132,7 @@ internal object GeneratedMovies {
             originalTitle = "Street Fighter",
             year = 2026,
             durationMins = 120,
-            imdb = 6.5,
+            imdb = 6.6,
             moodTag = "easy_watch",
             platforms = listOf("Diğer"),
             genre = "Aksiyon / Fantastik",
@@ -241,6 +184,25 @@ internal object GeneratedMovies {
             isCultOrMostWatched = false
         ),
         Movie(
+            id = "t1423191",
+            title = "Ölümcül Deney",
+            originalTitle = "Resident Evil",
+            year = 2026,
+            durationMins = 94,
+            imdb = 7.5,
+            moodTag = "horror",
+            platforms = listOf("Diğer"),
+            genre = "Korku / Bilim Kurgu",
+            logline = "Uzak bir hastaneye paket götürmekle görevlendirilen talihsiz bir kurye, vardığında kendini aniden bir salgının tam ortasında bulur.",
+            whyWatch = "Kötülüğün yeni bir çağı başlıyor.",
+            posterPath = "/dbaadKTbxXpiEePMjNia386OBNu.jpg",
+            tmdbId = 1423191,
+            trailerKey = "FrjdaJJS3J4",
+            colorHex = 0xFF7F1D1D,
+            audioOptions = listOf(AudioLanguageOption.SUBTITLED.id),
+            isCultOrMostWatched = false
+        ),
+        Movie(
             id = "t969681",
             title = "Örümcek-Adam: Yepyeni Bir Gün",
             originalTitle = "Spider-Man: Brand New Day",
@@ -280,7 +242,7 @@ internal object GeneratedMovies {
         ),
         Movie(
             id = "t617126",
-            title = "Fanstastik Dörtlü: İlk Adımlar",
+            title = "Fantastik Dörtlü: İlk Adımlar",
             originalTitle = "The Fantastic 4: First Steps",
             year = 2025,
             durationMins = 115,
@@ -294,6 +256,25 @@ internal object GeneratedMovies {
             tmdbId = 617126,
             trailerKey = "j0fopIiZvuA",
             colorHex = 0xFF1D4ED8,
+            audioOptions = listOf(AudioLanguageOption.SUBTITLED.id),
+            isCultOrMostWatched = false
+        ),
+        Movie(
+            id = "t986056",
+            title = "Thunderbolts*",
+            originalTitle = "Thunderbolts*",
+            year = 2025,
+            durationMins = 127,
+            imdb = 7.3,
+            moodTag = "easy_watch",
+            platforms = listOf("Disney+"),
+            genre = "Aksiyon / Bilim Kurgu",
+            logline = "Yelena Belova önderliğinde MCU'nun en beklenmedik kahramanlarından oluşan aykırı bir takım bir araya geliyor.",
+            whyWatch = "Süper değiller. Kahraman değiller. Vazgeçecek değiller.",
+            posterPath = "/rjubchd3QdoDOZ6zrghHjNB1Rqh.jpg",
+            tmdbId = 986056,
+            trailerKey = "uHthayqnMeg",
+            colorHex = 0xFFC2410C,
             audioOptions = listOf(AudioLanguageOption.SUBTITLED.id),
             isCultOrMostWatched = false
         ),
@@ -486,10 +467,7 @@ internal object GeneratedMovies {
             colorHex = 0xFFBE185D,
             audioOptions = listOf(AudioLanguageOption.DUBBED.id, AudioLanguageOption.SUBTITLED.id),
             isCultOrMostWatched = false
-        )
-    )
-
-    private fun part2(): List<Movie> = listOf(
+        ),
         Movie(
             id = "t466272",
             title = "Bir Zamanlar… Hollywood'da",
@@ -508,7 +486,10 @@ internal object GeneratedMovies {
             colorHex = 0xFFD97706,
             audioOptions = listOf(AudioLanguageOption.DUBBED.id, AudioLanguageOption.SUBTITLED.id),
             isCultOrMostWatched = false
-        ),
+        )
+    )
+
+    private fun part2(): List<Movie> = listOf(
         Movie(
             id = "t458723",
             title = "Biz",
@@ -615,7 +596,7 @@ internal object GeneratedMovies {
             platforms = listOf("Diğer"),
             genre = "Romantik / Müzik",
             logline = "Jackson Maine, son zamanlarında kariyerinde düşüş gösteren yetenekli bir müzisyendir. Bir gün, henüz keşfedilmemiş genç bir yetenek olan Ally ile tanışır ve ikili arasında tutkulu bir aşk başlar.",
-            whyWatch = "TMDB'de 12.568 oyla ★7.5: romantik sevenlerin ortak kararı.",
+            whyWatch = "TMDB'de 12.579 oyla ★7.5: romantik sevenlerin ortak kararı.",
             posterPath = "/6zfP2NnRpYHZYPxfMdNskyBclzx.jpg",
             tmdbId = 332562,
             trailerKey = "4tZ5Bbahcp4",
@@ -821,7 +802,7 @@ internal object GeneratedMovies {
             durationMins = 104,
             imdb = 7.6,
             moodTag = "horror",
-            platforms = listOf("Prime Video", "Disney+"),
+            platforms = listOf("Prime Video"),
             genre = "Korku / Gizem",
             logline = "Chris Washington, kız arkadaşı Rose Armitage ile uzak mesafe ilişkisi yaşayan bir gençtir. Bir gün Rose, Chris’i hafta sonu kaçamağı için ailesinin evine çağırır. Rose’un annesi Missy ve babası Dean de onlara katılır.",
             whyWatch = "Davet edilmen, hoş karşılanacağın anlamına gelmez.",
@@ -957,17 +938,14 @@ internal object GeneratedMovies {
             platforms = listOf("Disney+"),
             genre = "Komedi / Aksiyon",
             logline = "Marvel Stüdyoları'nın Thor: Ragnarok filminde, Thor evrenin diğer tarafında tutukludur ve güçlü çekici yanında değildir, çok güçlü yeni tehdit zalim Hela'nın elinde ana gezegeninin yok oluşu ve Asgard uygarlığının sonu olan…",
-            whyWatch = "TMDB'de 22.932 oyla ★7.6: komedi sevenlerin ortak kararı.",
+            whyWatch = "TMDB'de 22.966 oyla ★7.6: komedi sevenlerin ortak kararı.",
             posterPath = "/vznEpyt2LNr3P14s7n70sR2iWgA.jpg",
             tmdbId = 284053,
             trailerKey = "ue80QwXMRHg",
             colorHex = 0xFFD97706,
             audioOptions = listOf(AudioLanguageOption.DUBBED.id, AudioLanguageOption.SUBTITLED.id),
             isCultOrMostWatched = false
-        )
-    )
-
-    private fun part3(): List<Movie> = listOf(
+        ),
         Movie(
             id = "t297762",
             title = "Wonder Woman",
@@ -986,26 +964,10 @@ internal object GeneratedMovies {
             colorHex = 0xFFC2410C,
             audioOptions = listOf(AudioLanguageOption.DUBBED.id, AudioLanguageOption.SUBTITLED.id),
             isCultOrMostWatched = false
-        ),
-        Movie(
-            id = "t121856",
-            title = "Assassin's Creed",
-            originalTitle = "Assassin's Creed",
-            year = 2016,
-            durationMins = 115,
-            imdb = 5.5,
-            moodTag = "horror",
-            platforms = listOf("Disney+", "HBO Max"),
-            genre = "Korku / Aksiyon",
-            logline = "Genetik kodunun kilidini kırması ile atalarının hatıralarına erişim sağlayabilen Callum Lynch, 15. yüzyıl İspanya'sında yaşayan atası Aguilar'ın maceralarını kendi hafızalarında yer alacak kadar canlı bir şekilde deneyimler.",
-            whyWatch = "Kaderin kanında yatıyor.",
-            posterPath = "/rMKkbGgicw8FMlmIY5IAcUSFfXV.jpg",
-            tmdbId = 121856,
-            trailerKey = "H-iJA6vZsp8",
-            colorHex = 0xFF7F1D1D,
-            audioOptions = listOf(AudioLanguageOption.DUBBED.id, AudioLanguageOption.SUBTITLED.id),
-            isCultOrMostWatched = false
-        ),
+        )
+    )
+
+    private fun part3(): List<Movie> = listOf(
         Movie(
             id = "t310131",
             title = "Cadı",
@@ -1014,7 +976,7 @@ internal object GeneratedMovies {
             durationMins = 92,
             imdb = 7.0,
             moodTag = "horror",
-            platforms = listOf("Diğer"),
+            platforms = listOf("Mubi"),
             genre = "Korku / Fantastik",
             logline = "17. yüzyılda İngiltere'de yaşayan William ve Katherine çifti, beş çocuğuyla birlikte ıssız bir ormanın içerisinde hristiyan kurallarına sıkı sıkıya bağlı bir şekilde yaşamaktadır.",
             whyWatch = "Kötülük birçok biçime bürünür.",
@@ -1055,7 +1017,7 @@ internal object GeneratedMovies {
             platforms = listOf("Disney+"),
             genre = "Fantastik / Macera",
             logline = "Marvel Studios'un yapımında, korkunç bir araba kazasında ellerini kaybettikten sonra hayatı sonsuza dek değişen dünyaca ünlü beyin cerrahi Dr. Stephen Strange in öyküsü anlatılıyor.",
-            whyWatch = "TMDB'de 24.379 oyla ★7.4: fantastik sevenlerin ortak kararı.",
+            whyWatch = "TMDB'de 24.410 oyla ★7.4: fantastik sevenlerin ortak kararı.",
             posterPath = "/nifqM5VkblSttwwqGXoDXmXwrHA.jpg",
             tmdbId = 284052,
             trailerKey = "HSzx-zryEgM",
@@ -1112,7 +1074,7 @@ internal object GeneratedMovies {
             platforms = listOf("Disney+"),
             genre = "Macera / Aksiyon",
             logline = "Steve Rogers insanlığı korumayı amaçlayan yeni bir Yenilmezler oluşumuna liderlik eder, sivil kayıpların olduğu bir olay yaşadıktan sonra, ekibi yönlendirecek bir yönetim kurulunca idare edilen bir denetim sistemi kurulmasına…",
-            whyWatch = "TMDB'de 25.039 oyla ★7.5: macera sevenlerin ortak kararı.",
+            whyWatch = "TMDB'de 25.066 oyla ★7.5: macera sevenlerin ortak kararı.",
             posterPath = "/td9wjb1v4sBE0T5UsZx50QnsZ3j.jpg",
             tmdbId = 271110,
             trailerKey = "dKrVegVI0Us",
@@ -1169,7 +1131,7 @@ internal object GeneratedMovies {
             platforms = listOf("Netflix"),
             genre = "Romantik / Dram",
             logline = "Will Traynor zengin, başarılı, yakışıklı, yaşamayı seven ve istediği her şeye sahip olan genç bir adamdır. Ancak talihsiz bir motosiklet kazası sonrası felç kalınca yaşama hevesini kaybetmiş, ölmeyi düşünmeye başlamıştır.",
-            whyWatch = "TMDB'de 13.784 oyla ★7.9: romantik sevenlerin ortak kararı.",
+            whyWatch = "TMDB'de 13.793 oyla ★7.9: romantik sevenlerin ortak kararı.",
             posterPath = "/iQhtbMyfdiXIePGC5zGBWrzz9ce.jpg",
             tmdbId = 296096,
             trailerKey = "T0MmkG_nG1U",
@@ -1318,7 +1280,7 @@ internal object GeneratedMovies {
             durationMins = 124,
             imdb = 6.7,
             moodTag = "thriller",
-            platforms = listOf("Prime Video", "Disney+"),
+            platforms = listOf("Prime Video"),
             genre = "Macera / Bilim Kurgu",
             logline = "John Hammond'ın başarısızlıkla sonuçlanan Jurassic Park denemesinin üzerinden tam 22 yıl geçmiştir.",
             whyWatch = "Tüm canlıları ezmek için uyandılar",
@@ -1442,10 +1404,7 @@ internal object GeneratedMovies {
             colorHex = 0xFF059669,
             audioOptions = listOf(AudioLanguageOption.DUBBED.id, AudioLanguageOption.SUBTITLED.id),
             isCultOrMostWatched = false
-        )
-    )
-
-    private fun part4(): List<Movie> = listOf(
+        ),
         Movie(
             id = "t222935",
             title = "Aynı Yıldızın Altında",
@@ -1473,17 +1432,20 @@ internal object GeneratedMovies {
             durationMins = 120,
             imdb = 7.4,
             moodTag = "comedy",
-            platforms = listOf("Disney+", "HBO Max"),
+            platforms = listOf("HBO Max"),
             genre = "Komedi / Dram",
             logline = "Riggan adlı bir tiyatro oyunun baş oyuncusu provalar esnasında beklenmedik bir biçimde yaralanır ve yerinin acil olarak doldurulması gerekir.",
-            whyWatch = "TMDB'de 14.118 oyla ★7.4: komedi sevenlerin ortak kararı.",
+            whyWatch = "TMDB'de 14.142 oyla ★7.4: komedi sevenlerin ortak kararı.",
             posterPath = "/ueSmUbyr36raTlRKCLCT5WmvvwG.jpg",
             tmdbId = 194662,
             trailerKey = "ytZJxyZSp2w",
             colorHex = 0xFFD97706,
             audioOptions = listOf(AudioLanguageOption.DUBBED.id, AudioLanguageOption.SUBTITLED.id),
             isCultOrMostWatched = false
-        ),
+        )
+    )
+
+    private fun part4(): List<Movie> = listOf(
         Movie(
             id = "t205596",
             title = "Enigma",
@@ -1533,7 +1495,7 @@ internal object GeneratedMovies {
             platforms = listOf("Prime Video"),
             genre = "Romantik / Dram",
             logline = "Film, modern bilim ve teknoloji tarihini değiştiren İngiliz fizikçi ve teorisyen Stephen Hawking'in hayatından bir kesiti ele alıyor.",
-            whyWatch = "TMDB'de 11.433 oyla ★7.8: romantik sevenlerin ortak kararı.",
+            whyWatch = "TMDB'de 11.445 oyla ★7.8: romantik sevenlerin ortak kararı.",
             posterPath = "/1SN2W7YU6dAFogd2DIR7MxvcpPu.jpg",
             tmdbId = 266856,
             trailerKey = "RBbJsw_SCd8",
@@ -1758,7 +1720,7 @@ internal object GeneratedMovies {
             durationMins = 115,
             imdb = 7.3,
             moodTag = "thriller",
-            platforms = listOf("Disney+"),
+            platforms = listOf("Diğer"),
             genre = "Gerilim / Suç",
             logline = "Bir FBI ajanı ve bir Interpol dedektifi, yaptıkları gösteriler sırasında büyük soygunlar gerçekleştiren ve izleyicilerini parayla ödüllendiren bir illüzyonist ekibinin izini sürer.",
             whyWatch = "Ne kadar yakından bakarsan, o kadar az görürsün.",
@@ -1853,7 +1815,7 @@ internal object GeneratedMovies {
             durationMins = 142,
             imdb = 7.2,
             moodTag = "thriller",
-            platforms = listOf("Disney+"),
+            platforms = listOf("Diğer"),
             genre = "Bilim Kurgu / Macera",
             logline = "Yakın bir gelecekte Kuzey Amerika kuraklık ve ardından gelen yangın ile kıtlık yüzünden zayıflayarak çökmüş; yerini bir başkent ve ona bağlı 12 eyaletten oluşan Panem adında bir ülkeye bırakmıştır.",
             whyWatch = "Tüm dünya izliyor olacak.",
@@ -1920,10 +1882,7 @@ internal object GeneratedMovies {
             colorHex = 0xFF0F766E,
             audioOptions = listOf(AudioLanguageOption.DUBBED.id, AudioLanguageOption.SUBTITLED.id),
             isCultOrMostWatched = false
-        )
-    )
-
-    private fun part5(): List<Movie> = listOf(
+        ),
         Movie(
             id = "t49051",
             title = "Hobbit: Beklenmedik Yolculuk",
@@ -1932,7 +1891,7 @@ internal object GeneratedMovies {
             durationMins = 169,
             imdb = 7.4,
             moodTag = "easy_watch",
-            platforms = listOf("Netflix", "Prime Video", "HBO Max"),
+            platforms = listOf("Netflix", "Prime Video"),
             genre = "Macera / Fantastik",
             logline = "Macera, Erebor’u Gandalf ve efsanevi savaşçı Thorin Oakenshield’in önderliğindeki 13 Cüce’nin yardımıyla geri almak için destansı bir arayışa sürüklenen Bilbo Baggins’in peşini bırakmaz.",
             whyWatch = "Bazen küçük bir başlangıçla büyük maceralar başlar.",
@@ -1961,7 +1920,10 @@ internal object GeneratedMovies {
             colorHex = 0xFF059669,
             audioOptions = listOf(AudioLanguageOption.DUBBED.id, AudioLanguageOption.SUBTITLED.id),
             isCultOrMostWatched = false
-        ),
+        )
+    )
+
+    private fun part5(): List<Movie> = listOf(
         Movie(
             id = "t70981",
             title = "Prometheus",
@@ -1992,7 +1954,7 @@ internal object GeneratedMovies {
             platforms = listOf("Prime Video"),
             genre = "Aksiyon / Macera",
             logline = "M'in geçmişi peşine takıldığında Bond'un ona olan bağlılığı sınanır. MI6 saldırıya uğradıktan sonra 007, bedeli ne kadar kişisel olursa olsun, tehdidi bulup yok etmek zorundadır.",
-            whyWatch = "TMDB'de 16.717 oyla ★7.3: aksiyon sevenlerin ortak kararı.",
+            whyWatch = "TMDB'de 16.735 oyla ★7.3: aksiyon sevenlerin ortak kararı.",
             posterPath = "/821e8TvvueE72hqO4JCy4HJdmHv.jpg",
             tmdbId = 37724,
             trailerKey = "qDbNLjT8YQM",
@@ -2011,7 +1973,7 @@ internal object GeneratedMovies {
             platforms = listOf("Diğer"),
             genre = "Romantik / Dram",
             logline = "Eski bir tarih öğretmeni olan Pat Solatano, yaşamında değer verdiği her şeyi bir günde yitirmiş bir adamdır. Yaşadığı ciddi bir travma sonrası \"patlar\" ve ardından mahkeme kararı ile 8 ay rehabilitasyon merkezinde tedavi görür.",
-            whyWatch = "TMDB'de 13.071 oyla ★7.2: romantik sevenlerin ortak kararı.",
+            whyWatch = "TMDB'de 13.088 oyla ★7.2: romantik sevenlerin ortak kararı.",
             posterPath = "/pSx7So6JxahXUJr8BWsMMkbxL0q.jpg",
             tmdbId = 82693,
             trailerKey = "EI_3ywJLQio",
@@ -2087,12 +2049,31 @@ internal object GeneratedMovies {
             platforms = listOf("Diğer"),
             genre = "Gerilim / Gizem",
             logline = "Ya bir hap sizi daha zengin ve daha güçlü kılabilseydi? Eddie, perişan halde yaşayan New York'lu bir yazardır. Ancak günün birinde beyninin tüm kapasitesini kullanabileceği bir ilaçla tanışır.",
-            whyWatch = "TMDB'de 12.008 oyla ★7.2: gerilim sevenlerin ortak kararı.",
+            whyWatch = "TMDB'de 12.030 oyla ★7.2: gerilim sevenlerin ortak kararı.",
             posterPath = "/z0bwsepddFsp4QvGbV4tef662O5.jpg",
             tmdbId = 51876,
             trailerKey = "zLJxkSuRWD4",
             colorHex = 0xFF6D28D9,
             audioOptions = listOf(AudioLanguageOption.DUBBED.id, AudioLanguageOption.SUBTITLED.id),
+            isCultOrMostWatched = false
+        ),
+        Movie(
+            id = "t49018",
+            title = "Ruhlar Bölgesi",
+            originalTitle = "Insidious",
+            year = 2011,
+            durationMins = 102,
+            imdb = 7.0,
+            moodTag = "horror",
+            platforms = listOf("Diğer"),
+            genre = "Korku / Gerilim",
+            logline = "Küçük oğullarının açıklanamayan bir şekilde komaya girmesiyle sarsılan aile, evlerinde tekinsiz olaylar yaşamaya başlar.",
+            whyWatch = "Hayaletli olan ev değil...",
+            posterPath = "/7LVDt7nxOGxTIb739yWEyUGfsZa.jpg",
+            tmdbId = 49018,
+            trailerKey = "62rpZcMYa0A",
+            colorHex = 0xFF7F1D1D,
+            audioOptions = listOf(AudioLanguageOption.SUBTITLED.id),
             isCultOrMostWatched = false
         ),
         Movie(
@@ -2182,7 +2163,7 @@ internal object GeneratedMovies {
             platforms = listOf("Disney+"),
             genre = "Animasyon / Aile",
             logline = "Krallığın en çok aranan, en cazibeli haydutu Flynn Rider, Rapunzel tarafından rehin alınınca bu alışılmadık ikilinin komik macerası başlar.",
-            whyWatch = "TMDB'de 12.983 oyla ★7.6: animasyon sevenlerin ortak kararı.",
+            whyWatch = "TMDB'de 12.999 oyla ★7.6: animasyon sevenlerin ortak kararı.",
             posterPath = "/64lvymVMSKcg2ZVB5WQyEzQkmrY.jpg",
             tmdbId = 38757,
             trailerKey = "gsYKF8ecC8g",
@@ -2201,7 +2182,7 @@ internal object GeneratedMovies {
             platforms = listOf("Disney+"),
             genre = "Korku / Dram",
             logline = "Genç bir kadın olan Nina, yetenekli bir balerindir. Eski bir balerin olan ve dans konusundaki hırsını kendisine aşılayan annesi ile New York’ta yaşayan Nina’nın hayatı danstan ibarettir.",
-            whyWatch = "TMDB'de 16.192 oyla ★7.7: korku sevenlerin ortak kararı.",
+            whyWatch = "TMDB'de 16.218 oyla ★7.7: korku sevenlerin ortak kararı.",
             posterPath = "/nJLkcR8tptrWZefPYRRkfWwKBoa.jpg",
             tmdbId = 44214,
             trailerKey = "2Pxc_5f27Kg",
@@ -2296,7 +2277,7 @@ internal object GeneratedMovies {
             platforms = listOf("Netflix"),
             genre = "Aksiyon / Gizem",
             logline = "Holmes ve cesur ortağı Watson, birbirinden tehlikeli maceralara gözlerini karartıp dalıyorlar.",
-            whyWatch = "TMDB'de 15.323 oyla ★7.2: aksiyon sevenlerin ortak kararı.",
+            whyWatch = "TMDB'de 15.340 oyla ★7.2: aksiyon sevenlerin ortak kararı.",
             posterPath = "/momkKuWburNTqKBF6ez7rvhYVhE.jpg",
             tmdbId = 10528,
             trailerKey = "zBQfbc1t_I8",
@@ -2334,7 +2315,7 @@ internal object GeneratedMovies {
             platforms = listOf("Diğer"),
             genre = "Gizem / Aksiyon",
             logline = "Amerika ve Sovyetler Birliği’nin nükleer savaşın eşiğinde olduğu sıralarda New York’ta geçen hikayede, süper kahramanlar kostüm ve maskeleriyle günlük hayatın bir parçası olarak halkın arasında yaşamaktadırlar.",
-            whyWatch = "TMDB'de 10.500 oyla ★7.4: gizem sevenlerin ortak kararı.",
+            whyWatch = "TMDB'de 10.518 oyla ★7.4: gizem sevenlerin ortak kararı.",
             posterPath = "/aVURelN3pM56lFM7Dgfs5TixcIf.jpg",
             tmdbId = 13183,
             trailerKey = "89xoXmHgG00",
@@ -2398,10 +2379,7 @@ internal object GeneratedMovies {
             colorHex = 0xFF7F1D1D,
             audioOptions = listOf(AudioLanguageOption.DUBBED.id, AudioLanguageOption.SUBTITLED.id),
             isCultOrMostWatched = false
-        )
-    )
-
-    private fun part6(): List<Movie> = listOf(
+        ),
         Movie(
             id = "t4922",
             title = "Benjamin Button'ın Tuhaf Hikayesi",
@@ -2420,7 +2398,10 @@ internal object GeneratedMovies {
             colorHex = 0xFFBE185D,
             audioOptions = listOf(AudioLanguageOption.DUBBED.id, AudioLanguageOption.SUBTITLED.id),
             isCultOrMostWatched = false
-        ),
+        )
+    )
+
+    private fun part6(): List<Movie> = listOf(
         Movie(
             id = "t1726",
             title = "Demir Adam",
@@ -2448,7 +2429,7 @@ internal object GeneratedMovies {
             durationMins = 92,
             imdb = 7.3,
             moodTag = "animation",
-            platforms = listOf("Prime Video"),
+            platforms = listOf("Netflix", "Prime Video"),
             genre = "Animasyon / Aksiyon",
             logline = "Kehanetteki seçilmiş kişi olmasına rağmen kimsenin inanmadığı sakar panda Po, vadisini tehdit eden ölümcül bir düşmana karşı Ejder Savaşçısı unvanını üstlenip dövüşmek zorunda kalır.",
             whyWatch = "Panda-Mania Başlıyor",
@@ -2470,7 +2451,7 @@ internal object GeneratedMovies {
             platforms = listOf("TOD"),
             genre = "Romantik / Dram",
             logline = "Jamal Malik, Mumbai’nin gecekondu mahallelerinden birinde yaşayan 18 yaşında bir yetimdir. Hindistan’da katıldığı bir bilgi yarışmasında 20 milyon rupi kazanmasına sadece bir adım kalmıştır.",
-            whyWatch = "TMDB'de 11.845 oyla ★7.7: romantik sevenlerin ortak kararı.",
+            whyWatch = "TMDB'de 11.862 oyla ★7.7: romantik sevenlerin ortak kararı.",
             posterPath = "/kUWM6uZXAf5oodgCOQcpnoLXFIc.jpg",
             tmdbId = 12405,
             trailerKey = "AIzbwV7on6Q",
@@ -2527,7 +2508,7 @@ internal object GeneratedMovies {
             platforms = listOf("Prime Video"),
             genre = "Dram / Bilim Kurgu",
             logline = "Bir virüs, insan ırkını kana susamış mutantlara çevirir. Uygarlığın son umudu, virüsten etkilenmeyen tek kişi olan bilim adamı Robert Neville'dir.",
-            whyWatch = "TMDB'de 17.700 oyla ★7.2: dram sevenlerin ortak kararı.",
+            whyWatch = "TMDB'de 17.725 oyla ★7.2: dram sevenlerin ortak kararı.",
             posterPath = "/6aN0R1fmC4H5CeWWOm6WikyNgMP.jpg",
             tmdbId = 6479,
             trailerKey = "4uDU6SUpr8k",
@@ -2679,7 +2660,7 @@ internal object GeneratedMovies {
             platforms = listOf("Disney+"),
             genre = "Komedi / Dram",
             logline = "New York moda dünyasının göz alıcı karmaşasında, sıfır bedenli muhteşem kadınlar içindeyken saçınızın kötü olduğu bir gün iş hayatınızın sonu olabilir. İşte Runway Dergisi bu inanılmaz cehennemin tam ortasıdır.",
-            whyWatch = "TMDB'de 14.548 oyla ★7.4: komedi sevenlerin ortak kararı.",
+            whyWatch = "TMDB'de 14.565 oyla ★7.4: komedi sevenlerin ortak kararı.",
             posterPath = "/3hOdkmU8Y2C1vO1cyBcBVUmrj04.jpg",
             tmdbId = 350,
             trailerKey = "t4isatjZ0BM",
@@ -2714,7 +2695,7 @@ internal object GeneratedMovies {
             durationMins = 115,
             imdb = 7.0,
             moodTag = "comedy",
-            platforms = listOf("Prime Video"),
+            platforms = listOf("Netflix", "Prime Video"),
             genre = "Komedi / Macera",
             logline = "Charlie Bucket; annesi, babası, iki ninesi ve iki dedesiyle büyük bir kentin bitiminde küçük bir tahta barakada yaşamaktadır. Charlie, çikolatayı çok sever ama alacak parası yoktur.",
             whyWatch = "Hayat hiç bu kadar tatlı olmamıştı",
@@ -2774,7 +2755,7 @@ internal object GeneratedMovies {
             platforms = listOf("Netflix"),
             genre = "Animasyon / Romantik",
             logline = "Victor Van Dort kısa süre sonra güzel Victoria ile evlenecektir. Ancak genç adam kendini henüz evlenmeye hazır biri gibi hissetmemektedir.",
-            whyWatch = "TMDB'de 10.748 oyla ★7.6: animasyon sevenlerin ortak kararı.",
+            whyWatch = "TMDB'de 10.766 oyla ★7.6: animasyon sevenlerin ortak kararı.",
             posterPath = "/qE3dAUInYF2OXvuGbcIkKUaTdlE.jpg",
             tmdbId = 3933,
             trailerKey = "BgwJEpmPKk8",
@@ -2809,10 +2790,10 @@ internal object GeneratedMovies {
             durationMins = 123,
             imdb = 7.9,
             moodTag = "romance",
-            platforms = listOf("Prime Video"),
+            platforms = listOf("Netflix", "Prime Video"),
             genre = "Romantik / Dram",
             logline = "Sararmış bir not defterinden anlatılan ve yıllar önceden kopup gelen bir aşk hikayesi. 40'lı yıllarda ABD, Kuzey Karolayna'daki sahil kasabası Seabrook'a genç bir kız gelir.",
-            whyWatch = "TMDB'de 13.155 oyla ★7.9: romantik sevenlerin ortak kararı.",
+            whyWatch = "TMDB'de 13.176 oyla ★7.9: romantik sevenlerin ortak kararı.",
             posterPath = "/zOQxNgI8aTS5Wcv6qVu2fpVErZo.jpg",
             tmdbId = 11036,
             trailerKey = "FC6biTjEyZw",
@@ -2876,10 +2857,7 @@ internal object GeneratedMovies {
             colorHex = 0xFF059669,
             audioOptions = listOf(AudioLanguageOption.DUBBED.id, AudioLanguageOption.SUBTITLED.id),
             isCultOrMostWatched = true
-        )
-    )
-
-    private fun part7(): List<Movie> = listOf(
+        ),
         Movie(
             id = "t747",
             title = "Zombilerin Şafağı",
@@ -2898,7 +2876,10 @@ internal object GeneratedMovies {
             colorHex = 0xFF7F1D1D,
             audioOptions = listOf(AudioLanguageOption.DUBBED.id, AudioLanguageOption.SUBTITLED.id),
             isCultOrMostWatched = false
-        ),
+        )
+    )
+
+    private fun part7(): List<Movie> = listOf(
         Movie(
             id = "t9806",
             title = "İnanılmaz Aile",
@@ -2948,7 +2929,7 @@ internal object GeneratedMovies {
             platforms = listOf("Disney+"),
             genre = "Animasyon / Aile",
             logline = "Dünyaya gelir gelmez annesini kaybeden Nemo babası tarafından büyütülmektedir. Artık İlkokul çağına geldiğinde babasının ilgisinden sıkılmaya başlar. Bir süzgeci küçük olduğu için babası Okyanusta yüzmeyi Nemo'ya yasaklamıştır.",
-            whyWatch = "TMDB'de 21.366 oyla ★7.8: animasyon sevenlerin ortak kararı.",
+            whyWatch = "TMDB'de 21.392 oyla ★7.8: animasyon sevenlerin ortak kararı.",
             posterPath = "/vz6BmebarfIsK1ZSzSXonZsuY3c.jpg",
             tmdbId = 12,
             trailerKey = "SPHfeNgogVs",
@@ -3290,7 +3271,7 @@ internal object GeneratedMovies {
             platforms = listOf("Diğer"),
             genre = "Fantastik / Dram",
             logline = "Edgecomb, hikayesini anlatırken bir huzurevinde yaşamaktadır ve hapishanedeki görevinin üzerinden yıllar geçmiştir.",
-            whyWatch = "TMDB'de 20.300 oyla ★8.5: fantastik sevenlerin ortak kararı.",
+            whyWatch = "TMDB'de 20.336 oyla ★8.5: fantastik sevenlerin ortak kararı.",
             posterPath = "/6ZNnKbdDRQm0ftkq3OKiDrwZkIN.jpg",
             tmdbId = 497,
             trailerKey = "Bg7epsq0OIQ",
@@ -3309,7 +3290,7 @@ internal object GeneratedMovies {
             platforms = listOf("TOD"),
             genre = "Komedi / Dram",
             logline = "Truman küçük kasabasının aslında, yenilikçi bir yapımcı/yönetmen/ yazar (Ed Harris) tarafından kurulan devasa bir stüdyo olduğunun farkında değildir.",
-            whyWatch = "TMDB'de 21.418 oyla ★8.2: komedi sevenlerin ortak kararı.",
+            whyWatch = "TMDB'de 21.466 oyla ★8.2: komedi sevenlerin ortak kararı.",
             posterPath = "/vuza0WqY239yBXOadKlGwJsZJFE.jpg",
             tmdbId = 37165,
             trailerKey = "N1VlDVRiFrk",
@@ -3344,7 +3325,7 @@ internal object GeneratedMovies {
             durationMins = 98,
             imdb = 7.2,
             moodTag = "comedy",
-            platforms = listOf("Disney+"),
+            platforms = listOf("Diğer"),
             genre = "Komedi / Aksiyon",
             logline = "Onlar evrendeki en iyi gizlenen sırdır. Yüksek bütçeler ayrılmış olmasına rağmen, gayriresmi hükümet bürosu için çalışan 'K' ve 'J' Siyah Giyen Adamlar'dır, göç servisinden sorumludurlar ve yerküremize yabancı her şeyin…",
             whyWatch = "Dünyayı evrenin pisliklerinden koruyorlar.",
@@ -3354,10 +3335,7 @@ internal object GeneratedMovies {
             colorHex = 0xFFD97706,
             audioOptions = listOf(AudioLanguageOption.DUBBED.id, AudioLanguageOption.SUBTITLED.id),
             isCultOrMostWatched = false
-        )
-    )
-
-    private fun part8(): List<Movie> = listOf(
+        ),
         Movie(
             id = "t597",
             title = "Titanik",
@@ -3376,7 +3354,10 @@ internal object GeneratedMovies {
             colorHex = 0xFFBE185D,
             audioOptions = listOf(AudioLanguageOption.DUBBED.id, AudioLanguageOption.SUBTITLED.id),
             isCultOrMostWatched = false
-        ),
+        )
+    )
+
+    private fun part8(): List<Movie> = listOf(
         Movie(
             id = "t26900",
             title = "Eşkıya",
@@ -3416,6 +3397,25 @@ internal object GeneratedMovies {
             isCultOrMostWatched = false
         ),
         Movie(
+            id = "t63",
+            title = "12 Maymun",
+            originalTitle = "Twelve Monkeys",
+            year = 1995,
+            durationMins = 129,
+            imdb = 7.6,
+            moodTag = "mind_bender",
+            platforms = listOf("Diğer"),
+            genre = "Bilim Kurgu / Gerilim",
+            logline = "Ölümcül bir virüs tüm dünyayı tehdit etmektedir. 1996'da 5 milyar kişinin ölümüne neden olan bu virüs, 2035'te dünya nüfusunun yalnızca %1'ini hayatta bırakmıştır.",
+            whyWatch = "Gelecek zaten tarihtir.",
+            posterPath = "/vsvy9VTrkvzUReSBp06EzhliGYt.jpg",
+            tmdbId = 63,
+            trailerKey = "Xwh1xBzsc1Q",
+            colorHex = 0xFF1D4ED8,
+            audioOptions = listOf(AudioLanguageOption.DUBBED.id, AudioLanguageOption.SUBTITLED.id),
+            isCultOrMostWatched = false
+        ),
+        Movie(
             id = "t862",
             title = "Oyuncak Hikayesi",
             originalTitle = "Toy Story",
@@ -3426,7 +3426,7 @@ internal object GeneratedMovies {
             platforms = listOf("Disney+"),
             genre = "Animasyon / Aile",
             logline = "Buzz Lightyear adlı yeni çıkan oyuncak, Andy'e hediye edilir. Oyuncağı çok seven Andy, eski gözdesi Şerif Woody'e olan ilgisini yitirir. Bir gün Buzz yanlışlıkla pencereden aşağı uçunca, herkes Woody'nin onu öldürdüğüne inanır.",
-            whyWatch = "TMDB'de 20.984 oyla ★8.0: animasyon sevenlerin ortak kararı.",
+            whyWatch = "TMDB'de 21.017 oyla ★8.0: animasyon sevenlerin ortak kararı.",
             posterPath = "/4KAtscEx3Pt9YPpNuK3BO6irQn1.jpg",
             tmdbId = 862,
             trailerKey = "CxwTLktovTU",
@@ -3540,7 +3540,7 @@ internal object GeneratedMovies {
             platforms = listOf("Disney+"),
             genre = "Animasyon / Aile",
             logline = "Agrabah şehrinin kalbinde, köylü Alaaddin ve onun yaramaz maymunu Abu, özgür ruhlu güzel prenses Yasemin'i kurtarmak için savaş vermektedirler.",
-            whyWatch = "TMDB'de 12.478 oyla ★7.7: animasyon sevenlerin ortak kararı.",
+            whyWatch = "TMDB'de 12.493 oyla ★7.7: animasyon sevenlerin ortak kararı.",
             posterPath = "/eLFfl7vS8dkeG1hKp5mwbm37V83.jpg",
             tmdbId = 812,
             trailerKey = "XBrfbWtmvWs",
@@ -3578,7 +3578,7 @@ internal object GeneratedMovies {
             platforms = listOf("Disney+"),
             genre = "Animasyon / Romantik",
             logline = "Tüm zamanların en mükemmel animasyonlarından biri olan Film, ayaklarınızı yerden kesecek! Kendini esrarengiz bir yaratığa dönüşen prensin şatosunda bulan Belle’in maceralarına göz atın.",
-            whyWatch = "TMDB'de 11.121 oyla ★7.7: animasyon sevenlerin ortak kararı.",
+            whyWatch = "TMDB'de 11.137 oyla ★7.7: animasyon sevenlerin ortak kararı.",
             posterPath = "/erfm2nSEU958S5HljJoopZzsePM.jpg",
             tmdbId = 10020,
             trailerKey = "UUVpyeS_fVw",
@@ -3768,7 +3768,7 @@ internal object GeneratedMovies {
             platforms = listOf("Diğer"),
             genre = "Korku / Gerilim",
             logline = "Küçük bir sahil kasabasının tek geçim kaynağı yaz ayları boyunca kasabaya tatil yapmaya gelen turistlerin bıraktığı paradır.",
-            whyWatch = "TMDB'de 12.141 oyla ★7.7: korku sevenlerin ortak kararı.",
+            whyWatch = "TMDB'de 12.166 oyla ★7.7: korku sevenlerin ortak kararı.",
             posterPath = "/tZB1crCkYi3DI90lwYgZlnmeRw6.jpg",
             tmdbId = 578,
             trailerKey = "N9hzLQUGr34",
@@ -3782,12 +3782,12 @@ internal object GeneratedMovies {
             originalTitle = "The Exorcist",
             year = 1973,
             durationMins = 122,
-            imdb = 7.8,
+            imdb = 7.7,
             moodTag = "horror",
             platforms = listOf("Diğer"),
             genre = "Korku",
             logline = "Bir sokaktaki bir evde küçük bir kıza alışılmadık şeyler olur. Son çare olarak onu kurtarması için bir adam çağrılır.",
-            whyWatch = "★7.8 puanıyla kendini kanıtlamış bir korku filmi.",
+            whyWatch = "★7.7 puanıyla kendini kanıtlamış bir korku filmi.",
             posterPath = "/stZa9Qy4gTRlc6tDVUCSGxIH4XA.jpg",
             tmdbId = 9552,
             trailerKey = "BU2eYAO31Cc",
