@@ -87,6 +87,9 @@ class ShotsTest {
     lists = listOf(UserList("a", if (lang == "tr") "Kış geceleri" else "Winter nights", listOf("t129", "t120", "t671", "t11"))),
   )
 
+  /** Görüntülerde tanınan yapımlar çıksın */
+  private val known = Filters(Kind.MOVIE, minRating = 8.0, fromYear = 2000)
+
   private fun launch(user: UserState = demo, seed: Int = 11) { app = appState(FakePlatform(), user, seed = seed); rule.setContent { MakaraRoot(app, NoAds) }; settle() }
   private fun settle() { rule.waitForIdle(); rule.mainClock.advanceTimeBy(1200); rule.waitForIdle() }
   private fun go(block: () -> Unit) { rule.runOnIdle(block); settle() }
@@ -106,8 +109,8 @@ class ShotsTest {
 
   @Test fun spin() { launch(); shot("01-makara"); go { app.open(Route.Result("t157336", Via.REEL)) }; shot("02-sonuc") }
   @Test fun discover() { launch(); go { app.select(Tab.DISCOVER) }; shot("03-kesfet"); go { app.open(Route.Detail("t27205")) }; shot("04-ayrinti") }
-  @Test fun together() { launch(); go { app.select(Tab.TOGETHER) }; shot("05-birlikte"); tap("mode_duel"); shot("06-duello") }
-  @Test fun match() { launch(seed = 21); go { app.open(Route.Match) }; tap("match_ready"); shot("07-eslesme") }
+  @Test fun together() { launch(demo.copy(filters = known)); go { app.select(Tab.TOGETHER) }; shot("05-birlikte"); tap("mode_duel"); shot("06-duello") }
+  @Test fun match() { launch(demo.copy(filters = known), seed = 21); go { app.open(Route.Match) }; tap("match_ready"); shot("07-eslesme") }
   @Test fun journal() { launch(); go { app.select(Tab.JOURNAL) }; shot("08-defter"); tap("journal_stats"); shot("09-ozet"); tap("journal_lists"); shot("10-listeler") }
   @Test fun light() {
     launch(demo.copy(settings = demo.settings.copy(dark = false), filters = Filters(Kind.MOVIE, Mood.LAUGH, 120, setOf("netflix", "prime")))); shot("11-makara-acik")
