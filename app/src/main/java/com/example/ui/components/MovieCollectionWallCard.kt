@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import com.example.ui.theme.NeonTokens
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -78,9 +79,9 @@ fun MovieCollectionWallCard(
     Card(
         modifier = modifier
             .fillMaxWidth()
-            .border(1.dp, CinemaBorder, RoundedCornerShape(20.dp))
+            .border(1.dp, CinemaBorder, NeonTokens.ShapeLarge)
             .testTag("profile_collection_wall"),
-        shape = RoundedCornerShape(20.dp),
+        shape = NeonTokens.ShapeLarge,
         colors = CardDefaults.cardColors(containerColor = CinemaSurface)
     ) {
         Column(
@@ -114,13 +115,13 @@ fun MovieCollectionWallCard(
                     Column {
                         Text(
                             text = "Film Koleksiyonu Duvarı",
-                            fontSize = 15.sp,
+                            fontSize = NeonTokens.TextBodyLarge,
                             fontWeight = FontWeight.Bold,
                             color = TextPrimary
                         )
                         Text(
                             text = "Afişe dokunarak doğrudan paylaşabilirsin",
-                            fontSize = 11.sp,
+                            fontSize = NeonTokens.TextLabel,
                             color = TextSecondary
                         )
                     }
@@ -128,11 +129,11 @@ fun MovieCollectionWallCard(
 
                 Surface(
                     color = PopcornGold.copy(alpha = 0.16f),
-                    shape = RoundedCornerShape(8.dp)
+                    shape = NeonTokens.ShapeSmall
                 ) {
                     Text(
                         text = "${watchedMovies.size} Afiş",
-                        fontSize = 11.sp,
+                        fontSize = NeonTokens.TextLabel,
                         fontWeight = FontWeight.Bold,
                         color = PopcornGold,
                         modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
@@ -164,7 +165,7 @@ fun MovieCollectionWallCard(
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(14.dp))
+                        .clip(NeonTokens.ShapeMedium)
                         .background(CinemaSurfaceVariant)
                         .padding(18.dp)
                         .testTag("collection_wall_empty"),
@@ -176,7 +177,7 @@ fun MovieCollectionWallCard(
                         } else {
                             "İzlediğin filmlerin posterleri burada sinema duvarı olarak sergilenecek! 🎬"
                         },
-                        fontSize = 12.sp,
+                        fontSize = NeonTokens.TextCaption,
                         color = TextSecondary,
                         textAlign = TextAlign.Center
                     )
@@ -216,11 +217,11 @@ fun MovieCollectionWallCard(
                                     modifier = Modifier
                                         .weight(1f)
                                         .aspectRatio(0.68f)
-                                        .clip(RoundedCornerShape(12.dp))
+                                        .clip(NeonTokens.ShapeMedium)
                                         .border(
                                             width = if (isFav) 1.5.dp else 1.dp,
                                             color = if (isFav) NeonPink else CinemaBorder,
-                                            shape = RoundedCornerShape(12.dp)
+                                            shape = NeonTokens.ShapeMedium
                                         )
                                         .clickable { onShareMovie(shareableMovie) }
                                         .testTag("collection_wall_tile_${watched.movieId}")
@@ -254,7 +255,7 @@ fun MovieCollectionWallCard(
                                         ) {
                                             Text(
                                                 text = watched.title,
-                                                fontSize = 10.sp,
+                                                fontSize = NeonTokens.TextMicro,
                                                 fontWeight = FontWeight.Bold,
                                                 color = Color.White,
                                                 maxLines = 1,
@@ -281,7 +282,7 @@ fun MovieCollectionWallCard(
                                     ) {
                                         Surface(
                                             color = Color(0xB8000000),
-                                            shape = RoundedCornerShape(6.dp)
+                                            shape = NeonTokens.ShapeSmall
                                         ) {
                                             Row(
                                                 modifier = Modifier.padding(horizontal = 5.dp, vertical = 2.dp),
@@ -296,7 +297,7 @@ fun MovieCollectionWallCard(
                                                 Spacer(modifier = Modifier.width(2.dp))
                                                 Text(
                                                     text = "${watched.imdb}",
-                                                    fontSize = 9.sp,
+                                                    fontSize = NeonTokens.TextMicro,
                                                     fontWeight = FontWeight.Bold,
                                                     color = Color.White
                                                 )
@@ -341,16 +342,16 @@ private fun WallFilterChip(
 ) {
     Surface(
         color = if (selected) CinemaTheme.colors.selectedChipFill else CinemaSurfaceVariant,
-        shape = RoundedCornerShape(10.dp),
+        shape = NeonTokens.ShapeSmall,
         border = BorderStroke(1.dp, if (selected) ElectricCyan else CinemaBorder),
         modifier = Modifier
-            .clip(RoundedCornerShape(10.dp))
+            .clip(NeonTokens.ShapeSmall)
             .clickable { onClick() }
             .testTag(tag)
     ) {
         Text(
             text = label,
-            fontSize = 11.sp,
+            fontSize = NeonTokens.TextLabel,
             fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
             color = if (selected) ElectricCyan else TextSecondary,
             modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)

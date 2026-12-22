@@ -30,8 +30,9 @@ Bu dosya bizim sunucularımıza gönderilmez.
   JSON dosyası) GitHub'dan (`raw.githubusercontent.com`) indirir. Bu istekte sizinle ilgili hiçbir bilgi
   gönderilmez; GitHub, her internet isteğinde olduğu gibi IP adresinizi görebilir. İndirme başarısız olursa
   uygulamanın içindeki katalog kullanılır.
-- **Fragmanlar** yalnızca "Resmi Fragmanı İzle" düğmesine dokunduğunuzda YouTube uygulamasında
-  veya tarayıcıda açılır. Bu durumda YouTube'un kendi gizlilik politikası geçerlidir.
+- **Fragmanlar** yalnızca "Fragmanı izle" düğmesine dokunduğunuzda, uygulama içindeki bir pencerede
+  YouTube'un resmi gömülü oynatıcısıyla (gizlilik dostu `youtube-nocookie.com`) oynatılır; isterseniz
+  "YouTube'da Aç" ile YouTube'a geçebilirsiniz. Bu durumda YouTube'un kendi gizlilik politikası geçerlidir.
 - **Paylaşım** yalnızca siz "Paylaş" düğmesine dokunduğunuzda, seçtiğiniz uygulama üzerinden yapılır.
 
 ## Çökme raporları
@@ -75,8 +76,8 @@ Uygulamaya reklam ya da yeni bir özellik eklenirse bu politika güncellenir ve 
 - Once a week at most, the app downloads the public film/series catalog JSON from GitHub
   (`raw.githubusercontent.com`); no personal data is sent.
 - Movie posters are loaded from TMDB's image server (`image.tmdb.org`), which can see your IP address like
-  any web request. Trailers open in YouTube only when you tap the trailer button (YouTube's privacy policy
-  applies). Sharing happens only when you tap "Share", through the app you choose.
+  any web request. Trailers play in an in-app window with YouTube's official embedded player
+  (`youtube-nocookie.com`) only when you tap the trailer button (YouTube's privacy policy applies). Sharing happens only when you tap "Share", through the app you choose.
 - Crash reports (stack trace, app version, phone model, Android version) are stored only on your device and
   are sent nowhere unless you tap "Share report"; they contain no personal data.
 - Permissions: Internet (posters), Vibrate (haptic feedback).

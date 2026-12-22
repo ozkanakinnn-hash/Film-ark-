@@ -1,5 +1,7 @@
 package com.example.ui.components
 
+import com.example.ui.theme.NeonBrand
+import com.example.ui.theme.NeonTokens
 import com.example.ui.components.filmIconForGenre
 
 import com.example.ui.components.FilmIconView
@@ -121,9 +123,9 @@ fun MovieFilterComponent(
             .border(
                 1.5.dp,
                 Brush.horizontalGradient(listOf(NeonPurple, PopcornGold)),
-                RoundedCornerShape(24.dp)
+                NeonTokens.ShapeSheet
             ),
-        shape = RoundedCornerShape(24.dp),
+        shape = NeonTokens.ShapeSheet,
         colors = CardDefaults.cardColors(containerColor = CinemaSurface)
     ) {
         Column(
@@ -169,7 +171,7 @@ fun MovieFilterComponent(
 
                 OutlinedButton(
                     onClick = onResetFilters,
-                    shape = RoundedCornerShape(10.dp),
+                    shape = NeonTokens.ShapeSmall,
                     modifier = Modifier
                         .minimumInteractiveComponentSize()
                         .testTag("reset_filters_button")
@@ -183,7 +185,7 @@ fun MovieFilterComponent(
                     Spacer(modifier = Modifier.width(4.dp))
                     Text(
                         text = "Sıfırla",
-                        fontSize = 12.sp,
+                        fontSize = NeonTokens.TextCaption,
                         color = ElectricCyan,
                         fontWeight = FontWeight.SemiBold
                     )
@@ -199,18 +201,18 @@ fun MovieFilterComponent(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(text = "🎬", fontSize = 16.sp)
+                    Text(text = "🎬", fontSize = NeonTokens.TextBodyLarge)
                     Spacer(modifier = Modifier.width(6.dp))
                     Text(
                         text = "Film Türü",
-                        fontSize = 15.sp,
+                        fontSize = NeonTokens.TextBodyLarge,
                         fontWeight = FontWeight.Bold,
                         color = TextPrimary
                     )
                 }
                 Text(
                     text = if (selectedGenres.isEmpty()) "Tümü seçili" else "${selectedGenres.size} tür seçildi",
-                    fontSize = 12.sp,
+                    fontSize = NeonTokens.TextCaption,
                     color = if (selectedGenres.isEmpty()) TextMuted else PopcornGold,
                     fontWeight = FontWeight.SemiBold
                 )
@@ -228,23 +230,23 @@ fun MovieFilterComponent(
                 val isAllSelected = selectedGenres.isEmpty()
                 Box(
                     modifier = Modifier
-                        .clip(RoundedCornerShape(12.dp))
+                        .clip(NeonTokens.ShapeMedium)
                         .clickable { onClearGenres() }
                         .background(if (isAllSelected) CinemaTheme.colors.selectedChipFill else CinemaSurfaceVariant)
                         .border(
                             1.dp,
                             if (isAllSelected) PopcornGold else CinemaBorder,
-                            RoundedCornerShape(12.dp)
+                            NeonTokens.ShapeMedium
                         )
                         .padding(horizontal = 12.dp, vertical = 10.dp)
                         .testTag("genre_chip_all")
                 ) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text(text = "✨", fontSize = 13.sp)
+                        Text(text = "✨", fontSize = NeonTokens.TextBody)
                         Spacer(modifier = Modifier.width(6.dp))
                         Text(
                             text = "Tümü",
-                            fontSize = 13.sp,
+                            fontSize = NeonTokens.TextBody,
                             fontWeight = if (isAllSelected) FontWeight.Bold else FontWeight.Medium,
                             color = if (isAllSelected) PopcornGold else TextSecondary
                         )
@@ -255,13 +257,13 @@ fun MovieFilterComponent(
                     val isSelected = selectedGenres.contains(genre.name)
                     Box(
                         modifier = Modifier
-                            .clip(RoundedCornerShape(12.dp))
+                            .clip(NeonTokens.ShapeMedium)
                             .clickable { onGenreToggle(genre.name) }
                             .background(if (isSelected) CinemaTheme.colors.selectedChipFill else CinemaSurfaceVariant)
                             .border(
                                 1.dp,
                                 if (isSelected) PopcornGold else CinemaBorder,
-                                RoundedCornerShape(12.dp)
+                                NeonTokens.ShapeMedium
                             )
                             .padding(horizontal = 12.dp, vertical = 10.dp)
                             .testTag("genre_chip_${genre.name.lowercase(Locale.ROOT)}")
@@ -271,7 +273,7 @@ fun MovieFilterComponent(
                             Spacer(modifier = Modifier.width(6.dp))
                             Text(
                                 text = genre.name,
-                                fontSize = 13.sp,
+                                fontSize = NeonTokens.TextBody,
                                 fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
                                 color = if (isSelected) PopcornGold else TextPrimary
                             )
@@ -298,23 +300,23 @@ fun MovieFilterComponent(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(text = "📅", fontSize = 16.sp)
+                    Text(text = "📅", fontSize = NeonTokens.TextBodyLarge)
                     Spacer(modifier = Modifier.width(6.dp))
                     Text(
                         text = "Yayın Yılı",
-                        fontSize = 15.sp,
+                        fontSize = NeonTokens.TextBodyLarge,
                         fontWeight = FontWeight.Bold,
                         color = TextPrimary
                     )
                 }
 
                 Surface(
-                    color = if (minYear > 1970 || maxYear < 2026) Color(0x3306B6D4) else Color(0x22FFFFFF),
-                    shape = RoundedCornerShape(8.dp)
+                    color = if (minYear > 1970 || maxYear < 2026) NeonBrand.Turquoise.copy(alpha = 0.2f) else Color(0x22FFFFFF),
+                    shape = NeonTokens.ShapeSmall
                 ) {
                     Text(
                         text = if (minYear == 1970 && maxYear == 2026) "Tüm Yıllar" else "$minYear - $maxYear",
-                        fontSize = 12.sp,
+                        fontSize = NeonTokens.TextCaption,
                         color = ElectricCyan,
                         fontWeight = FontWeight.Bold,
                         modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
@@ -334,20 +336,20 @@ fun MovieFilterComponent(
                     val isSelected = yearOpt.id == selectedYearOptionId
                     Box(
                         modifier = Modifier
-                            .clip(RoundedCornerShape(12.dp))
+                            .clip(NeonTokens.ShapeMedium)
                             .clickable { onYearOptionSelected(yearOpt) }
                             .background(if (isSelected) CinemaTheme.colors.selectedChipFill else CinemaSurfaceVariant)
                             .border(
                                 1.dp,
                                 if (isSelected) ElectricCyan else CinemaBorder,
-                                RoundedCornerShape(12.dp)
+                                NeonTokens.ShapeMedium
                             )
                             .padding(horizontal = 12.dp, vertical = 10.dp)
                             .testTag("year_chip_${yearOpt.id}")
                     ) {
                         Text(
                             text = yearOpt.label,
-                            fontSize = 12.sp,
+                            fontSize = NeonTokens.TextCaption,
                             fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
                             color = if (isSelected) ElectricCyan else TextSecondary
                         )
@@ -381,9 +383,9 @@ fun MovieFilterComponent(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
-                Text(text = "1970", fontSize = 11.sp, color = TextMuted)
-                Text(text = "2000", fontSize = 11.sp, color = TextMuted)
-                Text(text = "2026", fontSize = 11.sp, color = TextMuted)
+                Text(text = "1970", fontSize = NeonTokens.TextLabel, color = TextMuted)
+                Text(text = "2000", fontSize = NeonTokens.TextLabel, color = TextMuted)
+                Text(text = "2026", fontSize = NeonTokens.TextLabel, color = TextMuted)
             }
 
             Spacer(modifier = Modifier.height(22.dp))
@@ -395,23 +397,23 @@ fun MovieFilterComponent(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(text = "⭐️", fontSize = 16.sp)
+                    Text(text = "⭐️", fontSize = NeonTokens.TextBodyLarge)
                     Spacer(modifier = Modifier.width(6.dp))
                     Text(
                         text = "Minimum Puan",
-                        fontSize = 15.sp,
+                        fontSize = NeonTokens.TextBodyLarge,
                         fontWeight = FontWeight.Bold,
                         color = TextPrimary
                     )
                 }
 
                 Surface(
-                    color = if (minRating > 0.0) Color(0x33F59E0B) else Color(0x22FFFFFF),
-                    shape = RoundedCornerShape(8.dp)
+                    color = if (minRating > 0.0) NeonBrand.FuchsiaGlow.copy(alpha = 0.2f) else Color(0x22FFFFFF),
+                    shape = NeonTokens.ShapeSmall
                 ) {
                     Text(
                         text = if (minRating == 0.0) "Tüm Puanlar" else "★ ${String.format(Locale.US, "%.1f", minRating)}+",
-                        fontSize = 12.sp,
+                        fontSize = NeonTokens.TextCaption,
                         fontWeight = FontWeight.Bold,
                         color = if (minRating > 0.0) PopcornGold else TextSecondary,
                         modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
@@ -451,16 +453,16 @@ fun MovieFilterComponent(
                 ).forEach { (score, label) ->
                     val selected = minRating == score
                     Surface(
-                        color = if (selected) Color(0x33F59E0B) else Color.Transparent,
-                        shape = RoundedCornerShape(8.dp),
+                        color = if (selected) NeonBrand.FuchsiaGlow.copy(alpha = 0.2f) else Color.Transparent,
+                        shape = NeonTokens.ShapeSmall,
                         modifier = Modifier
-                            .clip(RoundedCornerShape(8.dp))
+                            .clip(NeonTokens.ShapeSmall)
                             .clickable { onRatingChange(score) }
                             .testTag("rating_chip_${label.replace("+", "_plus")}")
                     ) {
                         Text(
                             text = label,
-                            fontSize = 12.sp,
+                            fontSize = NeonTokens.TextCaption,
                             color = if (selected) PopcornGold else TextMuted,
                             fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
                             modifier = Modifier.padding(horizontal = 8.dp, vertical = 6.dp)
@@ -475,8 +477,8 @@ fun MovieFilterComponent(
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .background(CinemaTheme.colors.calloutSurface, RoundedCornerShape(16.dp))
-                    .border(1.dp, CinemaBorder, RoundedCornerShape(16.dp))
+                    .background(CinemaTheme.colors.calloutSurface, NeonTokens.ShapeLarge)
+                    .border(1.dp, CinemaBorder, NeonTokens.ShapeLarge)
                     .padding(14.dp)
             ) {
                 Column {
@@ -486,23 +488,23 @@ fun MovieFilterComponent(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            Text(text = "🎯", fontSize = 16.sp)
+                            Text(text = "🎯", fontSize = NeonTokens.TextBodyLarge)
                             Spacer(modifier = Modifier.width(6.dp))
                             Text(
                                 text = "Kriterlere Uyan Filmler",
-                                fontSize = 13.sp,
+                                fontSize = NeonTokens.TextBody,
                                 fontWeight = FontWeight.Bold,
                                 color = TextPrimary
                             )
                         }
 
                         Surface(
-                            color = if (isExactMatch) Color(0x3310B981) else Color(0x33F59E0B),
-                            shape = RoundedCornerShape(8.dp)
+                            color = if (isExactMatch) NeonBrand.Turquoise.copy(alpha = 0.16f) else NeonBrand.FuchsiaGlow.copy(alpha = 0.2f),
+                            shape = NeonTokens.ShapeSmall
                         ) {
                             Text(
                                 text = if (isExactMatch) "${matchedMovies.size} Film Hazır 🎉" else "${matchedMovies.size} Yakın Öneri ✨",
-                                fontSize = 12.sp,
+                                fontSize = NeonTokens.TextCaption,
                                 fontWeight = FontWeight.Bold,
                                 color = if (isExactMatch) EmeraldGreen else PopcornGold,
                                 modifier = Modifier
@@ -516,7 +518,7 @@ fun MovieFilterComponent(
                         Spacer(modifier = Modifier.height(6.dp))
                         Text(
                             text = "Tam eşleşme bulunamadı; seçimine en yakın filmler havuza alındı.",
-                            fontSize = 11.sp,
+                            fontSize = NeonTokens.TextLabel,
                             color = PopcornGold
                         )
                     }
@@ -532,7 +534,7 @@ fun MovieFilterComponent(
                             items(matchedMovies.take(6)) { movie ->
                                 Surface(
                                     color = CinemaSurfaceVariant,
-                                    shape = RoundedCornerShape(10.dp),
+                                    shape = NeonTokens.ShapeSmall,
                                     border = androidx.compose.foundation.BorderStroke(1.dp, CinemaBorder)
                                 ) {
                                     Row(
@@ -541,7 +543,7 @@ fun MovieFilterComponent(
                                     ) {
                                         Text(
                                             text = "${movie.title} (${movie.year})",
-                                            fontSize = 11.sp,
+                                            fontSize = NeonTokens.TextLabel,
                                             fontWeight = FontWeight.Medium,
                                             color = TextPrimary,
                                             maxLines = 1
@@ -549,7 +551,7 @@ fun MovieFilterComponent(
                                         Spacer(modifier = Modifier.width(6.dp))
                                         Text(
                                             text = "★${movie.imdb}",
-                                            fontSize = 10.sp,
+                                            fontSize = NeonTokens.TextMicro,
                                             fontWeight = FontWeight.Bold,
                                             color = PopcornGold
                                         )
@@ -561,11 +563,11 @@ fun MovieFilterComponent(
                                 item {
                                     Surface(
                                         color = Color(0x22FFFFFF),
-                                        shape = RoundedCornerShape(10.dp)
+                                        shape = NeonTokens.ShapeSmall
                                     ) {
                                         Text(
                                             text = "+${matchedMovies.size - 6} daha",
-                                            fontSize = 11.sp,
+                                            fontSize = NeonTokens.TextLabel,
                                             color = TextSecondary,
                                             modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
                                         )

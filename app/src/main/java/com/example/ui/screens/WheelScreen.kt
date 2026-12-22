@@ -1,5 +1,14 @@
 package com.example.ui.screens
 
+import com.example.ui.theme.NeonTokens
+import com.example.ui.components.NoirGoldTag
+import com.example.ui.components.NoirIconButton
+import com.example.ui.components.NoirPrimaryButton
+import com.example.ui.components.NoirSecondaryButton
+import com.example.ui.components.NoirSectionHeader
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.ui.text.style.TextOverflow
 import android.view.HapticFeedbackConstants
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
@@ -88,6 +97,8 @@ import androidx.compose.ui.unit.sp
 import com.example.data.model.AudioLanguageOption
 import com.example.data.model.CustomWheelList
 import com.example.data.model.Movie
+import com.example.data.model.kindNoun
+import com.example.data.model.contentNoun
 import com.example.data.audio.rememberWheelFeedbackCoordinator
 import com.example.data.repository.MovieRepository
 import com.example.data.sensor.rememberAccelerometerShakeEffect
@@ -152,6 +163,7 @@ fun WheelScreen(
     onSpinCompleted: (Long) -> Unit,
     onVetoClick: () -> Unit,
     onMarkAsWatched: (Movie) -> Unit = {},
+    onAddToWatchLater: (Movie) -> Unit = {},
     onSelectAlternative: (Movie) -> Unit = {},
     onOpenStoryModal: () -> Unit,
     onBack: () -> Unit
@@ -162,7 +174,10 @@ fun WheelScreen(
     var lastRevealMovie by remember { mutableStateOf<Movie?>(null) }
     BackHandler(enabled = revealMovie != null) { revealMovie = null }
     val reduceMotion = com.example.data.local.LocalReduceMotion.current
+    // Veto mührü animasyonu oynarken gösterilen film; bitince veto uygulanır
+    var vetoStampMovie by remember { mutableStateOf<Movie?>(null) }
     var showDirectShareSheet by remember { mutableStateOf(false) }
+    val shareContext = androidx.compose.ui.platform.LocalContext.current
     var isShakeEnabled by remember { mutableStateOf(true) }
     var isHapticEnabled by remember { mutableStateOf(true) }
     var isSoundEnabled by remember { mutableStateOf(true) }
@@ -222,7 +237,10 @@ fun WheelScreen(
             targetValue = event.targetAngle,
             animationSpec = tween(
                 durationMillis = if (reduceMotion) 1600 else 4400,
-                easing = CubicBezierEasing(0.12f, 0.8f, 0.2f, 1.0f)
+                // Hızlanan başlangıç + uzun yavaşlama (azaltılmış harekette yalnız yavaşlama).
+                // Hedef açı değişmez: iğnenin altındaki dilim her zaman açıklanan filmdir.
+                easing = if (reduceMotion) CubicBezierEasing(0.12f, 0.8f, 0.2f, 1.0f)
+                else CubicBezierEasing(0.36f, 0f, 0.12f, 1.0f)
             )
         ) {
             if (kotlin.math.abs(this.value - lastTickAngle) >= sliceStepAngle) {
@@ -254,878 +272,470 @@ fun WheelScreen(
         }
         onSpinCompleted(event.id)
         lastRevealMovie = event.winner
-        // "Animasyonları azalt" açıksa tam ekran tür sahnesi atlanır
-        revealMovie = if (reduceMotion) null else event.winner
+        // Sonuç ekranı her zaman açılır (animasyonları azalt açıksa animasyonsuz); seçim yapılana kadar kalır
+        revealMovie = event.winner
     }
 
+    val showResult = selectedMovie != null && !isSpinning
+    val isWorstWheel = activeCustomList?.id == com.example.data.repository.SmartWheelLists.WORST
+    val wheelTheme = WheelThemeManager.current
+    val wheelListState = androidx.compose.foundation.lazy.rememberLazyListState()
+    // Sonuç belirince afiş görünsün diye listeyi başa al (çevirme sırasında kullanıcı aşağıda olabilir)
+    LaunchedEffect(showResult, selectedMovie?.id) {
+        if (showResult) wheelListState.scrollToItem(0)
+    }
     Box(modifier = Modifier.fillMaxSize()) {
         LazyColumn(
+            state = wheelListState,
             modifier = Modifier
                 .fillMaxSize()
-                .padding(horizontal = 20.dp)
                 .testTag("wheel_screen_list"),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            item {
-                Spacer(modifier = Modifier.height(24.dp))
-
-                // App Bar
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    IconButton(
-                        onClick = onBack,
-                        modifier = Modifier
-                            .minimumInteractiveComponentSize()
-                            .size(48.dp)
-                            .background(CinemaSurface, CircleShape)
-                            .testTag("wheel_back_button")
-                    ) {
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Geri",
-                            tint = TextPrimary
-                        )
-                    }
-
-
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
-                        IconButton(
-                            onClick = onToggleTheme,
-                            modifier = Modifier
-                                .minimumInteractiveComponentSize()
-                                .size(48.dp)
-                                .background(CinemaSurface, CircleShape)
-                                .testTag("wheel_theme_toggle_button")
-                        ) {
-                            Icon(
-                                imageVector = if (isDarkTheme) Icons.Default.LightMode else Icons.Default.DarkMode,
-                                contentDescription = if (isDarkTheme) "Açık Temaya Geç" else "Koyu Temaya Geç",
-                                tint = PopcornGold
-                            )
-                        }
-
-                        if (selectedMovie != null) {
-                            IconButton(
-                                onClick = { showDirectShareSheet = true },
-                                modifier = Modifier
-                                    .minimumInteractiveComponentSize()
-                                    .size(48.dp)
-                                    .background(CinemaSurface, CircleShape)
-                                    .testTag("open_story_modal_header_button")
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Default.Share,
-                                    contentDescription = "Paylaş",
-                                    tint = PopcornGold
-                                )
-                            }
-                        }
-                    }
+            if (showResult && selectedMovie != null) {
+                // ── Sonuç: afiş öncelikli kahraman alanı (Noir 2.0) ──
+                item(key = "result_hero") {
+                    WheelResultHero(
+                        movie = selectedMovie,
+                        isDarkTheme = isDarkTheme,
+                        onBack = onBack,
+                        onToggleTheme = onToggleTheme,
+                        onShare = { showDirectShareSheet = true }
+                    )
                 }
-
-                Spacer(modifier = Modifier.height(14.dp))
-
-                if (activeCustomList != null) {
-                    val listAccent = Color(activeCustomList.accentColorHex)
-                    Surface(
-                        color = listAccent.copy(alpha = 0.16f),
-                        shape = RoundedCornerShape(14.dp),
-                        border = BorderStroke(1.2.dp, listAccent),
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(bottom = 12.dp)
-                            .semantics(mergeDescendants = true) {}
-                            .clickable { onOpenCustomLists() }
-                            .testTag("wheel_custom_list_badge")
-                    ) {
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(horizontal = 14.dp, vertical = 9.dp),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Text(
-                                text = "${activeCustomList.emoji} Özel Çark: ${activeCustomList.name} (${movies.size} Film)",
-                                fontSize = 12.sp,
-                                fontWeight = FontWeight.Black,
-                                color = TextPrimary,
-                                modifier = Modifier.weight(1f)
-                            )
-                            Spacer(modifier = Modifier.width(8.dp))
-                            Text(
-                                text = "Listeler ✎",
-                                fontSize = 11.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = listAccent
-                            )
-                        }
-                    }
-                }
-
-                val hasActiveNarrowing = selectedGenres.isNotEmpty() || selectedAudioOptions.isNotEmpty() || minYear > 1970 || maxYear < 2026 || minRating > 0.0
-                if (hasActiveNarrowing) {
-                    FlowRow(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(bottom = 12.dp)
-                            .testTag("wheel_active_filters_row"),
-                        horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
-                        verticalArrangement = Arrangement.spacedBy(6.dp)
-                    ) {
-                        selectedGenres.forEach { genre ->
-                            Surface(
-                                color = CinemaTheme.colors.selectedChipFill,
-                                shape = RoundedCornerShape(8.dp),
-                                border = androidx.compose.foundation.BorderStroke(1.dp, NeonPurple)
-                            ) {
-                                Text(
-                                    text = "🎬 $genre",
-                                    fontSize = 11.sp,
-                                    fontWeight = FontWeight.SemiBold,
-                                    color = PopcornGold,
-                                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
-                                )
-                            }
-                        }
-                        selectedAudioOptions.forEach { audioId ->
-                            val label = AudioLanguageOption.entries.find { it.id == audioId }?.label ?: audioId
-                            Surface(
-                                color = Color(0x3306B6D4),
-                                shape = RoundedCornerShape(8.dp),
-                                border = androidx.compose.foundation.BorderStroke(1.dp, ElectricCyan)
-                            ) {
-                                Text(
-                                    text = "🎧 $label",
-                                    fontSize = 11.sp,
-                                    fontWeight = FontWeight.SemiBold,
-                                    color = ElectricCyan,
-                                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
-                                )
-                            }
-                        }
-                        if (minYear > 1970 || maxYear < 2026) {
-                            Surface(
-                                color = Color(0x3306B6D4),
-                                shape = RoundedCornerShape(8.dp),
-                                border = androidx.compose.foundation.BorderStroke(1.dp, ElectricCyan)
-                            ) {
-                                Text(
-                                    text = "📅 $minYear-$maxYear",
-                                    fontSize = 11.sp,
-                                    fontWeight = FontWeight.SemiBold,
-                                    color = ElectricCyan,
-                                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
-                                )
-                            }
-                        }
-                        if (minRating > 0.0) {
-                            Surface(
-                                color = Color(0x33F59E0B),
-                                shape = RoundedCornerShape(8.dp),
-                                border = androidx.compose.foundation.BorderStroke(1.dp, PopcornGold)
-                            ) {
-                                Text(
-                                    text = "★ ${String.format(Locale.US, "%.1f", minRating)}+",
-                                    fontSize = 11.sp,
-                                    fontWeight = FontWeight.SemiBold,
-                                    color = PopcornGold,
-                                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
-                                )
-                            }
-                        }
-                        Surface(
-                            color = CinemaSurfaceVariant,
-                            shape = RoundedCornerShape(8.dp)
-                        ) {
-                            Text(
-                                text = "${movies.size} Film",
-                                fontSize = 11.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = EmeraldGreen,
-                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
-                            )
-                        }
-                    }
-                }
-
-                // Veto Status Banner
-                if (isDecisionLocked) {
-                    Surface(
-                        color = Color(0x3310B981),
-                        shape = RoundedCornerShape(12.dp),
-                        border = androidx.compose.foundation.BorderStroke(1.dp, EmeraldGreen),
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
-                        Row(
-                            modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.Center
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.Lock,
-                                contentDescription = null,
-                                tint = EmeraldGreen,
-                                modifier = Modifier.size(16.dp)
-                            )
-                            Spacer(modifier = Modifier.width(6.dp))
-                            Text(
-                                text = "KADER KİLİTLENDİ! İtiraz yasaktır, mısırları patlatın! 🍿",
-                                fontSize = 12.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = EmeraldGreen
-                            )
-                        }
-                    }
-                } else if (isVetoedOnce) {
-                    Surface(
-                        color = VetoRed.copy(alpha = 0.14f),
-                        shape = RoundedCornerShape(12.dp),
-                        border = androidx.compose.foundation.BorderStroke(1.dp, VetoRed),
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
-                        Row(
-                            modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.Center
-                        ) {
-                            Text(
-                                text = "1 Veto Kullanıldı • Bu tur son karardır! 🔒",
-                                fontSize = 12.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = VetoRed
-                            )
-                        }
-                    }
-                } else {
-                    Surface(
-                        color = CinemaSurfaceVariant,
-                        shape = RoundedCornerShape(12.dp),
-                        border = androidx.compose.foundation.BorderStroke(1.dp, CinemaBorder),
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
-                        Text(
-                            text = "🎯 Günlük 1 Veto Hakkı Mevcuttur (1/1)",
-                            fontSize = 12.sp,
-                            fontWeight = FontWeight.SemiBold,
-                            color = PopcornGold,
-                            textAlign = TextAlign.Center,
-                            modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp)
-                        )
-                    }
-                }
-
-                Spacer(modifier = Modifier.height(14.dp))
-
-                // MINIMUM IMDb PUANI FILTER BAR (Directly updates wheel pool)
-                WheelMinImdbFilterBar(
-                    currentMinRating = minRating,
-                    poolCount = movies.size,
-                    poolTotal = poolTotal,
-                    isSpinning = isSpinning,
-                    onSelectMinRating = onWheelMinRatingChange
-                )
-
-                Spacer(modifier = Modifier.height(14.dp))
-
-                val wheelTheme = WheelThemeManager.current
-
-                // THE INTERACTIVE WHEEL CANVAS
-                WheelCanvas(
-                    movies = movies,
-                    rotationProvider = { wheelRotation.value },
-                    needleDeflectionProvider = { needleAngle.value },
-                    isSpinning = isSpinning,
-                    selectedMovie = selectedMovie,
-                    wheelTheme = wheelTheme,
-                    onWheelClick = {
-                        if (!isSpinning && movies.isNotEmpty()) {
-                            onSpinClick()
-                        }
-                    },
-                    modifier = Modifier
-                        .widthIn(max = 340.dp)
-                        .fillMaxWidth()
-                )
-
-                Spacer(modifier = Modifier.height(6.dp))
-
-                // Active Wheel Theme Palette Indicator Pill
-                Surface(
-                    color = CinemaSurfaceVariant,
-                    shape = RoundedCornerShape(999.dp),
-                    border = BorderStroke(1.dp, wheelTheme.outerRimColor.copy(alpha = 0.45f)),
-                    modifier = Modifier
-                        .semantics(mergeDescendants = true) {}
-                        .testTag("wheel_theme_badge")
-                ) {
-                    Row(
-                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 5.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(6.dp)
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.Palette,
-                            contentDescription = "Aktif çark teması",
-                            tint = wheelTheme.outerRimColor,
-                            modifier = Modifier.size(14.dp)
-                        )
-                        Text(
-                            text = wheelTheme.themeLabel,
-                            fontSize = 11.sp,
-                            fontWeight = FontWeight.SemiBold,
-                            color = TextSecondary
-                        )
-                    }
-                }
-
-                if (isSpinning) {
-                    Spacer(modifier = Modifier.height(8.dp))
-                    Surface(
-                        color = ElectricCyan.copy(alpha = 0.14f),
-                        shape = RoundedCornerShape(999.dp),
-                        border = BorderStroke(1.dp, ElectricCyan.copy(alpha = 0.65f)),
-                        modifier = Modifier
-                            .semantics(mergeDescendants = true) {}
-                            .testTag("wheel_spinning_badge")
-                    ) {
-                        Text(
-                            text = "🎡 Çark Dönüyor • Rotalar Hesaplanıyor...",
-                            fontSize = 11.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = ElectricCyan,
-                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 5.dp)
-                        )
-                    }
-                } else if (selectedMovie != null) {
-                    val revealStyle = selectedMovie.resolveGenreRevealStyle()
-                    Spacer(modifier = Modifier.height(8.dp))
-                    Surface(
-                        color = revealStyle.primaryColor.copy(alpha = 0.16f),
-                        shape = RoundedCornerShape(999.dp),
-                        border = BorderStroke(1.dp, revealStyle.primaryColor.copy(alpha = 0.7f)),
-                        modifier = Modifier
-                            .semantics(mergeDescendants = true) {}
-                            .testTag("wheel_winner_highlight_badge")
-                    ) {
-                        Text(
-                            text = "✨ Seçilen Film Vurgulandı (${revealStyle.badgeLabel}): ${selectedMovie.title}",
-                            fontSize = 11.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = revealStyle.secondaryColor,
-                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 5.dp)
-                        )
-                    }
-                }
-
-                Spacer(modifier = Modifier.height(14.dp))
-
-                // ACCELEROMETER SHAKE-TO-SPIN, HAPTIC VIBRATION & SOUND ENGINE CARD
-                ShakeToSpinSensorCard(
-                    hasAccelerometer = hasAccelerometer,
-                    isShakeEnabled = isShakeEnabled,
-                    isHapticEnabled = isHapticEnabled,
-                    isSoundEnabled = isSoundEnabled,
-                    isSpinning = isSpinning,
-                    shakeIntensity = animatedShakeIntensity,
-                    onToggleShake = { isShakeEnabled = !isShakeEnabled },
-                    onToggleHaptic = { isHapticEnabled = !isHapticEnabled },
-                    onToggleSound = {
-                        val nextEnabled = !isSoundEnabled
-                        isSoundEnabled = nextEnabled
-                        feedbackCoordinator.soundEngine.isEnabled = nextEnabled
-                        if (nextEnabled) {
-                            feedbackCoordinator.soundEngine.playPreviewClick()
-                        } else {
-                            feedbackCoordinator.soundEngine.stopAll()
-                        }
-                    }
-                )
-
-                Spacer(modifier = Modifier.height(14.dp))
-
-                // Spin CTA Button (Manual fallback / accessibility)
-                if (selectedMovie == null || isSpinning) {
-                    val spinPressSource = rememberPressSource()
-                    Button(
-                        onClick = onSpinClick,
-                        enabled = !isSpinning && movies.isNotEmpty(),
-                        interactionSource = spinPressSource,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(56.dp)
-                            .pressScale(spinPressSource)
-                            .testTag("spin_wheel_button"),
-                        colors = ButtonDefaults.buttonColors(containerColor = PopcornGold),
-                        shape = RoundedCornerShape(16.dp)
-                    ) {
-                        if (isSpinning) {
-                            Text(
-                                text = "Kader Dönüyor... 🎡",
-                                fontSize = 17.sp,
-                                fontWeight = FontWeight.Black,
-                                color = MaterialTheme.colorScheme.onPrimary
-                            )
-                        } else {
-                            Icon(
-                                imageVector = Icons.Default.PlayArrow,
-                                contentDescription = null,
-                                tint = MaterialTheme.colorScheme.onPrimary
-                            )
-                            Spacer(modifier = Modifier.width(8.dp))
-                            Text(
-                                text = "Çarkı Çevir! 🍿",
-                                fontSize = 18.sp,
-                                fontWeight = FontWeight.Black,
-                                color = MaterialTheme.colorScheme.onPrimary
-                            )
-                        }
-                    }
-                }
-
-                Spacer(modifier = Modifier.height(16.dp))
-            }
-
-            // Selected Movie Reveal Section
-            if (selectedMovie != null && !isSpinning) {
-                item {
+                item(key = "result_body") {
                     val isHorrorReveal = selectedMovie.isHorrorMovie()
                     LaunchedEffect(selectedMovie.id, isHorrorReveal, isHapticEnabled) {
                         if (isHorrorReveal && isHapticEnabled) {
-                            runCatching {
-                                view.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
-                            }
+                            runCatching { view.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS) }
                         }
                     }
-
-                    AnimatedVisibility(
-                        visible = true,
-                        enter = fadeIn() + slideInVertically { it / 2 }
+                    val colors = CinemaTheme.colors
+                    val isSelectedWatched = watchedMovieIds.contains(selectedMovie.id)
+                    val canVeto = !isVetoedOnce && !isDecisionLocked && !isSelectedWatched
+                    val isFavorite = favoriteMovieIds.contains(selectedMovie.id)
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 20.dp)
                     ) {
-                        Column(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalAlignment = Alignment.CenterHorizontally
+                        FlowRow(
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalArrangement = Arrangement.spacedBy(4.dp)
                         ) {
-                            // Cinematic or Horror Reveal Animation Banner
-                            WheelRevealAnimationBanner(movie = selectedMovie)
-
-                            Spacer(modifier = Modifier.height(14.dp))
-
-                            // Genre-matched Movie Card Border
-                            val revealStyle = selectedMovie.resolveGenreRevealStyle()
-                            val cardBorderBrush = Brush.verticalGradient(
-                                listOf(revealStyle.primaryColor, revealStyle.secondaryColor)
+                            Text("★ ${selectedMovie.imdb}", color = colors.marqueeGold, fontWeight = FontWeight.Bold, fontSize = NeonTokens.TextBody)
+                            Text("·", color = colors.textMuted, fontSize = NeonTokens.TextBody)
+                            Text("${selectedMovie.year}", color = colors.textSecondary, fontSize = NeonTokens.TextBody)
+                            Text("·", color = colors.textMuted, fontSize = NeonTokens.TextBody)
+                            Text(
+                                if (selectedMovie.isSeries) "Dizi · ${selectedMovie.durationLabel()}" else "${selectedMovie.durationMins} dk",
+                                color = colors.textSecondary, fontSize = NeonTokens.TextBody
                             )
-                            Card(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .border(
-                                        1.6.dp,
-                                        cardBorderBrush,
-                                        RoundedCornerShape(24.dp)
-                                    ),
-                                shape = RoundedCornerShape(24.dp),
-                                colors = CardDefaults.cardColors(containerColor = CinemaSurface)
-                            ) {
-                                Column(
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .padding(20.dp)
-                                ) {
-                                    Row(
-                                        modifier = Modifier.fillMaxWidth(),
-                                        verticalAlignment = Alignment.Top
-                                    ) {
-                                        MoviePosterImage(
-                                            title = selectedMovie.title,
-                                            posterPath = selectedMovie.posterPath,
-                                            posterUrl = selectedMovie.posterUrl,
-                                            accentColorHex = selectedMovie.colorHex,
-                                            genre = selectedMovie.genre,
-                                            year = selectedMovie.year,
-                                            cornerRadius = 14.dp,
-                                            testTag = "wheel_movie_poster",
-                                            modifier = Modifier
-                                                .width(92.dp)
-                                                .height(136.dp)
-                                        )
-
-                                        Spacer(modifier = Modifier.width(14.dp))
-
-                                        Column(modifier = Modifier.weight(1f)) {
-                                            Row(
-                                                modifier = Modifier.fillMaxWidth(),
-                                                horizontalArrangement = Arrangement.SpaceBetween,
-                                                verticalAlignment = Alignment.Top
-                                            ) {
-                                                Column(modifier = Modifier.weight(1f).padding(end = 6.dp)) {
-                                                    Text(
-                                                        text = selectedMovie.title,
-                                                        fontSize = 20.sp,
-                                                        fontWeight = FontWeight.Black,
-                                                        color = TextPrimary,
-                                                        lineHeight = 24.sp,
-                                                        modifier = Modifier.testTag("wheel_selected_movie_title")
-                                                    )
-                                                    if (selectedMovie.originalTitle.isNotEmpty() && selectedMovie.originalTitle != selectedMovie.title) {
-                                                        Spacer(modifier = Modifier.height(2.dp))
-                                                        Text(
-                                                            text = selectedMovie.originalTitle,
-                                                            fontSize = 12.sp,
-                                                            color = TextSecondary
-                                                        )
-                                                    }
-                                                }
-
-                                                Surface(
-                                                    color = Color(0x33F59E0B),
-                                                    shape = RoundedCornerShape(10.dp)
-                                                ) {
-                                                    Row(
-                                                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
-                                                        verticalAlignment = Alignment.CenterVertically
-                                                    ) {
-                                                        Icon(
-                                                            imageVector = Icons.Default.Star,
-                                                            contentDescription = null,
-                                                            tint = PopcornGold,
-                                                            modifier = Modifier.size(16.dp)
-                                                        )
-                                                        Spacer(modifier = Modifier.width(4.dp))
-                                                        Text(
-                                                            text = "${selectedMovie.imdb}",
-                                                            fontSize = 13.sp,
-                                                            fontWeight = FontWeight.Bold,
-                                                            color = PopcornGold
-                                                        )
-                                                    }
-                                                }
-                                            }
-
-                                            Spacer(modifier = Modifier.height(8.dp))
-
-                                            Text(
-                                                text = "${selectedMovie.year} • ${if (selectedMovie.isSeries) "Dizi • " + selectedMovie.durationLabel() else "${selectedMovie.durationMins} dakika"}",
-                                                fontSize = 12.sp,
-                                                color = TextSecondary
-                                            )
-                                            Spacer(modifier = Modifier.height(2.dp))
-                                            Text(
-                                                text = selectedMovie.genre,
-                                                fontSize = 12.sp,
-                                                fontWeight = FontWeight.SemiBold,
-                                                color = ElectricCyan
-                                            )
-                                        }
-                                    }
-
-                                    Spacer(modifier = Modifier.height(10.dp))
-
-                                    // Platforms & Audio Badges
-                                    FlowRow(
-                                        modifier = Modifier.fillMaxWidth(),
-                                        horizontalArrangement = Arrangement.spacedBy(6.dp),
-                                        verticalArrangement = Arrangement.spacedBy(6.dp)
-                                    ) {
-                                        selectedMovie.platforms.forEach { platform ->
-                                            Surface(
-                                                color = CinemaSurfaceVariant,
-                                                shape = RoundedCornerShape(8.dp),
-                                                border = androidx.compose.foundation.BorderStroke(1.dp, CinemaBorder)
-                                            ) {
-                                                Text(
-                                                    text = platform,
-                                                    fontSize = 11.sp,
-                                                    fontWeight = FontWeight.SemiBold,
-                                                    color = ElectricCyan,
-                                                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
-                                                )
-                                            }
-                                        }
-                                        Surface(
-                                            color = NeonPurple.copy(alpha = 0.16f),
-                                            shape = RoundedCornerShape(8.dp),
-                                            border = androidx.compose.foundation.BorderStroke(1.dp, NeonPurple.copy(alpha = 0.55f)),
-                                            modifier = Modifier.testTag("wheel_movie_audio_badge")
-                                        ) {
-                                            Text(
-                                                text = "🎧 ${selectedMovie.audioBadgesText()}",
-                                                fontSize = 11.sp,
-                                                fontWeight = FontWeight.SemiBold,
-                                                color = PopcornGold,
-                                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
-                                            )
-                                        }
-                                    }
-
-                                    Spacer(modifier = Modifier.height(14.dp))
-
-                                    // Synopsis
-                                    Text(
-                                        text = selectedMovie.logline,
-                                        fontSize = 13.sp,
-                                        color = TextPrimary,
-                                        lineHeight = 18.sp
-                                    )
-
-                                    Spacer(modifier = Modifier.height(12.dp))
-
-                                    // Witty Recommendation Hook
-                                    Box(
-                                        modifier = Modifier
-                                            .fillMaxWidth()
-                                            .background(CinemaTheme.colors.calloutSurface, RoundedCornerShape(12.dp))
-                                            .border(1.dp, CinemaBorder, RoundedCornerShape(12.dp))
-                                            .padding(12.dp)
-                                    ) {
-                                        Column {
-                                            Text(
-                                                text = "💡 Neden Bu Film?",
-                                                fontSize = 11.sp,
-                                                fontWeight = FontWeight.Bold,
-                                                color = PopcornGold
-                                            )
-                                            Spacer(modifier = Modifier.height(4.dp))
-                                            val personalReason = remember(selectedMovie.id, selectedPlatforms, selectedGenres) {
-                                                com.example.data.repository.buildWhyThisMovie(
-                                                    movie = selectedMovie,
-                                                    profile = com.example.data.repository.TasteProfileRepository.snapshot(),
-                                                    selectedPlatforms = selectedPlatforms,
-                                                    selectedGenres = selectedGenres
-                                                )
-                                            }
-                                            Text(
-                                                text = personalReason,
-                                                fontSize = 12.sp,
-                                                fontWeight = FontWeight.SemiBold,
-                                                color = TextPrimary,
-                                                lineHeight = 16.sp,
-                                                modifier = Modifier.testTag("wheel_why_this_movie")
-                                            )
-                                            Spacer(modifier = Modifier.height(4.dp))
-                                            Text(
-                                                text = selectedMovie.whyWatch,
-                                                fontSize = 12.sp,
-                                                color = TextSecondary,
-                                                lineHeight = 16.sp
-                                            )
-                                        }
-                                    }
-                                }
-                            }
-
-                            Spacer(modifier = Modifier.height(16.dp))
-
-                            val isSelectedWatched = watchedMovieIds.contains(selectedMovie.id)
-
-                            // MARK AS WATCHED ACTION (Excludes from future spins & saves to Profile)
-                            if (isSelectedWatched) {
-                                Surface(
-                                    color = Color(0x3310B981),
-                                    shape = RoundedCornerShape(16.dp),
-                                    border = androidx.compose.foundation.BorderStroke(1.5.dp, EmeraldGreen),
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .testTag("watched_confirmed_badge")
-                                ) {
-                                    Row(
-                                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 14.dp),
-                                        verticalAlignment = Alignment.CenterVertically,
-                                        horizontalArrangement = Arrangement.Center
-                                    ) {
-                                        Icon(
-                                            imageVector = Icons.Default.CheckCircle,
-                                            contentDescription = "İzlendi",
-                                            tint = EmeraldGreen,
-                                            modifier = Modifier.size(20.dp)
-                                        )
-                                        Spacer(modifier = Modifier.width(8.dp))
-                                        Text(
-                                            text = "İzlediklerime Eklendi • Çarktan Çıkarıldı",
-                                            color = EmeraldGreen,
-                                            fontWeight = FontWeight.Bold,
-                                            fontSize = 13.sp
-                                        )
-                                    }
-                                }
-                                Spacer(modifier = Modifier.height(10.dp))
-                            } else {
-                                OutlinedButton(
-                                    onClick = { onMarkAsWatched(selectedMovie) },
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .height(52.dp)
-                                        .testTag("mark_watched_button"),
-                                    shape = RoundedCornerShape(16.dp),
-                                    border = androidx.compose.foundation.BorderStroke(1.5.dp, EmeraldGreen)
-                                ) {
-                                    Icon(
-                                        imageVector = Icons.Default.Visibility,
-                                        contentDescription = "İzledim olarak işaretle",
-                                        tint = EmeraldGreen,
-                                        modifier = Modifier.size(20.dp)
-                                    )
-                                    Spacer(modifier = Modifier.width(8.dp))
-                                    Text(
-                                        text = "Bu Filmi İzledim ✓ (Çarktan Çıkar)",
-                                        color = EmeraldGreen,
-                                        fontWeight = FontWeight.Bold,
-                                        fontSize = 13.sp
-                                    )
-                                }
-                                Spacer(modifier = Modifier.height(10.dp))
-                            }
-
-                            // ACTION BUTTONS: VETO & SOCIAL SHARE
-                            // VETO ACTION: Elides the chosen movie and immediately re-spins the wheel
-                            if (!isVetoedOnce && !isDecisionLocked && !isSelectedWatched) {
-                                OutlinedButton(
-                                    onClick = onVetoClick,
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .height(54.dp)
-                                        .testTag("veto_action_button"),
-                                    shape = RoundedCornerShape(16.dp),
-                                    border = androidx.compose.foundation.BorderStroke(1.5.dp, VetoRed)
-                                ) {
-                                    Icon(
-                                        imageVector = Icons.Default.Block,
-                                        contentDescription = null,
-                                        tint = VetoRed,
-                                        modifier = Modifier.size(20.dp)
-                                    )
-                                    Spacer(modifier = Modifier.width(8.dp))
-                                    Text(
-                                        text = "Bu Filmi VETO ET! (1/1 Hak - Çarkı Yeniden Çevir)",
-                                        color = VetoRed,
-                                        fontWeight = FontWeight.Bold,
-                                        fontSize = 13.sp
-                                    )
-                                }
-
-                                Spacer(modifier = Modifier.height(10.dp))
-                            }
-
-                            // DIRECT SOCIAL SHARE & FAVORITE TOGGLE ROW
-                            val isFavorite = favoriteMovieIds.contains(selectedMovie.id)
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.spacedBy(10.dp)
-                            ) {
-                                Button(
-                                    onClick = { showDirectShareSheet = true },
-                                    modifier = Modifier
-                                        .weight(1.3f)
-                                        .height(52.dp)
-                                        .testTag("wheel_direct_share_button"),
-                                    colors = ButtonDefaults.buttonColors(containerColor = PopcornGold),
-                                    shape = RoundedCornerShape(16.dp)
-                                ) {
-                                    Icon(
-                                        imageVector = Icons.Default.Share,
-                                        contentDescription = "Sosyal medyada paylaş",
-                                        tint = MaterialTheme.colorScheme.onPrimary,
-                                        modifier = Modifier.size(18.dp)
-                                    )
-                                    Spacer(modifier = Modifier.width(6.dp))
-                                    Text(
-                                        text = "Paylaş",
-                                        color = MaterialTheme.colorScheme.onPrimary,
-                                        fontWeight = FontWeight.Black,
-                                        fontSize = 14.sp
-                                    )
-                                }
-
-                                OutlinedButton(
-                                    onClick = { onToggleFavorite(selectedMovie) },
-                                    modifier = Modifier
-                                        .weight(1f)
-                                        .height(52.dp)
-                                        .testTag("wheel_favorite_button"),
-                                    shape = RoundedCornerShape(16.dp),
-                                    border = BorderStroke(
-                                        1.5.dp,
-                                        if (isFavorite) NeonPink else CinemaBorder
-                                    )
-                                ) {
-                                    Icon(
-                                        imageVector = if (isFavorite) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
-                                        contentDescription = if (isFavorite) "Favorilerden çıkar" else "Favorilere ekle",
-                                        tint = if (isFavorite) NeonPink else TextSecondary,
-                                        modifier = Modifier.size(18.dp)
-                                    )
-                                    Spacer(modifier = Modifier.width(6.dp))
-                                    Text(
-                                        text = if (isFavorite) "Favorimde" else "Favorile",
-                                        color = if (isFavorite) NeonPink else TextPrimary,
-                                        fontWeight = FontWeight.Bold,
-                                        fontSize = 13.sp,
-                                        maxLines = 1
-                                    )
-                                }
-                            }
-
-                            Spacer(modifier = Modifier.height(10.dp))
-
-                            // RESMİ FRAGMAN (YouTube'da açılır)
-                            if (selectedMovie.trailerKey != null) {
-                                TrailerButton(movie = selectedMovie)
-                                Spacer(modifier = Modifier.height(10.dp))
-                            }
-
-                            Spacer(modifier = Modifier.height(12.dp))
-
-                            // Spin Again if locked or already watched
-                            if (isDecisionLocked || isSelectedWatched) {
-                                OutlinedButton(
-                                    onClick = onSpinClick,
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .height(48.dp)
-                                        .testTag("spin_again_button"),
-                                    shape = RoundedCornerShape(14.dp)
-                                ) {
-                                    Icon(
-                                        imageVector = Icons.Default.Refresh,
-                                        contentDescription = null,
-                                        tint = TextSecondary,
-                                        modifier = Modifier.size(16.dp)
-                                    )
-                                    Spacer(modifier = Modifier.width(6.dp))
-                                    Text(
-                                        text = "Yeni Bir Film İçin Çevir",
-                                        color = TextSecondary,
-                                        fontSize = 13.sp
-                                    )
-                                }
-                            }
-
-                            Spacer(modifier = Modifier.height(18.dp))
-
-                            val similarAlternatives = remember(selectedMovie.id, excludedWheelMovieIds) {
-                                MovieRepository.findSimilarAlternatives(
-                                    targetMovie = selectedMovie,
-                                    excludedMovieIds = excludedWheelMovieIds,
-                                    limit = 3
+                            Text("·", color = colors.textMuted, fontSize = NeonTokens.TextBody)
+                            Text(selectedMovie.genre, color = colors.textSecondary, fontSize = NeonTokens.TextBody)
+                        }
+                        Spacer(Modifier.height(12.dp))
+                        Text(
+                            text = selectedMovie.logline,
+                            fontSize = NeonTokens.TextBody,
+                            lineHeight = 21.sp,
+                            color = colors.textSecondary
+                        )
+                        Spacer(Modifier.height(14.dp))
+                        FlowRow(
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalArrangement = Arrangement.spacedBy(4.dp)
+                        ) {
+                            if (selectedMovie.platforms.isNotEmpty()) {
+                                Text("İzle:", color = colors.textMuted, fontSize = NeonTokens.TextBody)
+                                Text(
+                                    selectedMovie.platforms.joinToString("  ·  "),
+                                    color = colors.textPrimary,
+                                    fontWeight = FontWeight.SemiBold,
+                                    fontSize = NeonTokens.TextBody
                                 )
                             }
-
-                            SimilarMoviesSection(
-                                targetMovie = selectedMovie,
-                                isTargetWatched = isSelectedWatched,
-                                recommendations = similarAlternatives,
-                                onSelectAlternative = onSelectAlternative
+                            Text(
+                                text = selectedMovie.audioBadgesText(),
+                                color = colors.textMuted,
+                                fontSize = NeonTokens.TextBody,
+                                modifier = Modifier.testTag("wheel_movie_audio_badge")
                             )
+                        }
+                        Spacer(Modifier.height(20.dp))
 
-                            Spacer(modifier = Modifier.height(40.dp))
+                        // Birincil eylem: fragman (YouTube'da açılır)
+                        if (selectedMovie.trailerKey != null) {
+                            TrailerButton(movie = selectedMovie)
+                            Spacer(Modifier.height(10.dp))
+                        }
+
+                        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                            if (isSelectedWatched) {
+                                Row(
+                                    modifier = Modifier
+                                        .weight(1f)
+                                        .height(50.dp)
+                                        .background(colors.filmTeal.copy(alpha = 0.12f), NeonTokens.ShapeLarge)
+                                        .border(1.dp, colors.filmTeal.copy(alpha = 0.45f), NeonTokens.ShapeLarge)
+                                        .semantics(mergeDescendants = true) {}
+                                        .testTag("watched_confirmed_badge"),
+                                    horizontalArrangement = Arrangement.Center,
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    Icon(Icons.Default.CheckCircle, contentDescription = "İzlendi", tint = colors.filmTeal, modifier = Modifier.size(19.dp))
+                                    Spacer(Modifier.width(8.dp))
+                                    Text("İzlendi · Çarktan çıkarıldı", color = colors.filmTeal, fontWeight = FontWeight.Bold, fontSize = NeonTokens.TextBody)
+                                }
+                            } else {
+                                NoirSecondaryButton(
+                                    text = "İzledim",
+                                    icon = Icons.Default.Check,
+                                    onClick = { onMarkAsWatched(selectedMovie) },
+                                    modifier = Modifier
+                                        .weight(1f)
+                                        .testTag("mark_watched_button")
+                                )
+                            }
+                            if (canVeto) {
+                                NoirSecondaryButton(
+                                    text = "Veto · 1",
+                                    icon = Icons.Default.Refresh,
+                                    onClick = { vetoStampMovie = selectedMovie },
+                                    modifier = Modifier
+                                        .weight(1f)
+                                        .testTag("veto_action_button")
+                                )
+                            }
+                        }
+                        Spacer(Modifier.height(10.dp))
+                        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                            NoirSecondaryButton(
+                                text = "Paylaş",
+                                icon = Icons.Default.Share,
+                                onClick = { showDirectShareSheet = true },
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .testTag("wheel_direct_share_button")
+                            )
+                            NoirSecondaryButton(
+                                text = if (isFavorite) "Favorimde" else "Favorile",
+                                icon = if (isFavorite) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
+                                contentColor = if (isFavorite) colors.rosePremiere else colors.textPrimary,
+                                onClick = { onToggleFavorite(selectedMovie) },
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .testTag("wheel_favorite_button")
+                            )
+                        }
+                        if (isDecisionLocked || isSelectedWatched) {
+                            Spacer(Modifier.height(10.dp))
+                            NoirSecondaryButton(
+                                text = "Yeni bir ${movies.contentNoun().lowercase(java.util.Locale.forLanguageTag("tr"))} için çevir",
+                                icon = Icons.Default.Refresh,
+                                onClick = onSpinClick,
+                                contentColor = colors.textSecondary,
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .testTag("spin_again_button")
+                            )
+                        }
+                        if (isDecisionLocked || isVetoedOnce) {
+                            Spacer(Modifier.height(10.dp))
+                            Text(
+                                text = if (isDecisionLocked) "Karar kilitlendi · İtiraz yok, mısırlar hazır" else "Veto kullanıldı · Bu tur son karar",
+                                color = colors.textMuted,
+                                fontSize = NeonTokens.TextCaption,
+                                textAlign = TextAlign.Center,
+                                modifier = Modifier.fillMaxWidth()
+                            )
+                        }
+
+                        Spacer(Modifier.height(22.dp))
+                        // Neden bu film?
+                        val personalReason = remember(selectedMovie.id, selectedPlatforms, selectedGenres) {
+                            com.example.data.repository.buildWhyThisMovie(
+                                movie = selectedMovie,
+                                profile = com.example.data.repository.TasteProfileRepository.snapshot(),
+                                selectedPlatforms = selectedPlatforms,
+                                selectedGenres = selectedGenres
+                            )
+                        }
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .background(colors.surface, NeonTokens.ShapeLarge)
+                                .border(1.dp, colors.border, NeonTokens.ShapeLarge)
+                                .padding(16.dp)
+                        ) {
+                            Text("Neden bu ${selectedMovie.kindNoun.lowercase(java.util.Locale.forLanguageTag("tr"))}?", color = colors.marqueeGold, fontWeight = FontWeight.Bold, fontSize = NeonTokens.TextCaption)
+                            Spacer(Modifier.height(6.dp))
+                            Text(
+                                text = personalReason,
+                                color = colors.textPrimary,
+                                fontSize = NeonTokens.TextBody,
+                                lineHeight = 20.sp,
+                                fontWeight = FontWeight.Medium,
+                                modifier = Modifier.testTag("wheel_why_this_movie")
+                            )
+                            Spacer(Modifier.height(6.dp))
+                            Text(selectedMovie.whyWatch, color = colors.textSecondary, fontSize = NeonTokens.TextBody, lineHeight = 19.sp)
+                        }
+                        Spacer(Modifier.height(16.dp))
+                        WheelRevealAnimationBanner(movie = selectedMovie)
+                        Spacer(Modifier.height(20.dp))
+                        val similarAlternatives = remember(selectedMovie.id, excludedWheelMovieIds) {
+                            MovieRepository.findSimilarAlternatives(
+                                targetMovie = selectedMovie,
+                                excludedMovieIds = excludedWheelMovieIds,
+                                limit = 3
+                            )
+                        }
+                        SimilarMoviesSection(
+                            targetMovie = selectedMovie,
+                            isTargetWatched = isSelectedWatched,
+                            recommendations = similarAlternatives,
+                            onSelectAlternative = onSelectAlternative
+                        )
+                        Spacer(Modifier.height(28.dp))
+                        HorizontalDivider(color = colors.border)
+                        Spacer(Modifier.height(20.dp))
+                        NoirSectionHeader(title = "Çark", modifier = Modifier.fillMaxWidth())
+                        Spacer(Modifier.height(8.dp))
+                    }
+                }
+            } else {
+                item(key = "top_bar") {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 14.dp)
+                            .padding(top = 8.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        NoirIconButton(
+                            icon = Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = "Geri",
+                            onClick = onBack,
+                            modifier = Modifier.testTag("wheel_back_button")
+                        )
+                        Column(
+                            modifier = Modifier.weight(1f),
+                            horizontalAlignment = Alignment.CenterHorizontally
+                        ) {
+                            Text(
+                                text = "Karar çarkı",
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.Bold,
+                                color = CinemaTheme.colors.textPrimary
+                            )
+                            Text(
+                                text = "${movies.size} ${movies.contentNoun().lowercase(java.util.Locale.forLanguageTag("tr"))}",
+                                fontSize = NeonTokens.TextCaption,
+                                color = CinemaTheme.colors.textMuted
+                            )
                         }
                     }
+                    Spacer(Modifier.height(16.dp))
+                }
+            }
+
+            // ── Çark bölümü ──
+            item(key = "wheel_section") {
+                val colors = CinemaTheme.colors
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 20.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    if (isWorstWheel) {
+                        com.example.ui.components.WorstWheelHeader(modifier = Modifier.padding(bottom = 12.dp))
+                    } else if (activeCustomList != null) {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(bottom = 12.dp)
+                                .clip(NeonTokens.ShapeLarge)
+                                .background(colors.surface)
+                                .border(1.dp, colors.border, NeonTokens.ShapeLarge)
+                                .clickable { onOpenCustomLists() }
+                                .semantics(mergeDescendants = true) {}
+                                .padding(horizontal = 14.dp, vertical = 12.dp)
+                                .testTag("wheel_custom_list_badge"),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(
+                                text = "${activeCustomList.emoji}  ${activeCustomList.name} · ${movies.size} yapım",
+                                fontSize = NeonTokens.TextBody,
+                                fontWeight = FontWeight.SemiBold,
+                                color = colors.textPrimary,
+                                modifier = Modifier.weight(1f),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                            Text("Listeler", fontSize = NeonTokens.TextBody, fontWeight = FontWeight.SemiBold, color = colors.marqueeGold)
+                        }
+                    }
+
+                    val hasActiveNarrowing = selectedGenres.isNotEmpty() || selectedAudioOptions.isNotEmpty() || minYear > 1970 || maxYear < 2026 || minRating > 0.0
+                    if (hasActiveNarrowing) {
+                        val pills = buildList {
+                            addAll(selectedGenres)
+                            selectedAudioOptions.forEach { id -> add(AudioLanguageOption.entries.find { it.id == id }?.label ?: id) }
+                            if (minYear > 1970 || maxYear < 2026) add("$minYear–$maxYear")
+                            if (minRating > 0.0) add("★ ${String.format(Locale.US, "%.1f", minRating)}+")
+                        }
+                        FlowRow(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(bottom = 8.dp)
+                                .testTag("wheel_active_filters_row"),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+                            verticalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            pills.forEach { label ->
+                                Text(
+                                    text = label,
+                                    fontSize = NeonTokens.TextCaption,
+                                    fontWeight = FontWeight.SemiBold,
+                                    color = colors.textSecondary,
+                                    modifier = Modifier
+                                        .background(colors.surface, RoundedCornerShape(50))
+                                        .border(1.dp, colors.border, RoundedCornerShape(50))
+                                        .padding(horizontal = 12.dp, vertical = 7.dp)
+                                )
+                            }
+                        }
+                    }
+
+                    WheelCanvas(
+                        movies = movies,
+                        showRatings = isWorstWheel,
+                        rotationProvider = { wheelRotation.value },
+                        needleDeflectionProvider = { needleAngle.value },
+                        isSpinning = isSpinning,
+                        selectedMovie = selectedMovie,
+                        wheelTheme = wheelTheme,
+                        onWheelClick = {
+                            if (!isSpinning && movies.isNotEmpty()) onSpinClick()
+                        },
+                        modifier = Modifier
+                            .widthIn(max = 380.dp)
+                            .fillMaxWidth()
+                    )
+
+                    Row(
+                        modifier = Modifier
+                            .semantics(mergeDescendants = true) {}
+                            .testTag("wheel_theme_badge"),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Icon(Icons.Default.Palette, contentDescription = "Aktif çark teması", tint = colors.textMuted, modifier = Modifier.size(13.dp))
+                        Spacer(Modifier.width(6.dp))
+                        Text(wheelTheme.themeLabel, fontSize = NeonTokens.TextCaption, color = colors.textMuted)
+                    }
+
+                    if (isSpinning) {
+                        Spacer(Modifier.height(8.dp))
+                        Text(
+                            text = "Çark dönüyor…",
+                            fontSize = NeonTokens.TextCaption,
+                            fontWeight = FontWeight.SemiBold,
+                            color = colors.marqueeGold,
+                            modifier = Modifier
+                                .semantics(mergeDescendants = true) {}
+                                .testTag("wheel_spinning_badge")
+                        )
+                    } else if (selectedMovie != null) {
+                        Spacer(Modifier.height(8.dp))
+                        Text(
+                            text = "Seçilen: ${selectedMovie.title}",
+                            fontSize = NeonTokens.TextCaption,
+                            fontWeight = FontWeight.SemiBold,
+                            color = colors.marqueeGold,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier
+                                .semantics(mergeDescendants = true) {}
+                                .testTag("wheel_winner_highlight_badge")
+                        )
+                    }
+
+                    if (!showResult) {
+                        Spacer(Modifier.height(22.dp))
+                        Text(
+                            text = if (isSpinning) "Kader dönüyor" else "Hazırsan çevir",
+                            style = MaterialTheme.typography.headlineMedium.copy(fontSize = NeonTokens.TextTitleLarge, letterSpacing = (-0.8).sp),
+                            color = colors.textPrimary
+                        )
+                        Spacer(Modifier.height(6.dp))
+                        Text(
+                            text = when {
+                                isDecisionLocked -> "Karar kilitlendi · İtiraz yok, mısırlar hazır"
+                                isVetoedOnce -> "Veto kullanıldı · Bu tur son karar"
+                                else -> "${movies.size} ${movies.contentNoun().lowercase(java.util.Locale.forLanguageTag("tr"))} · Beğenmezsen 1 veto hakkın var"
+                            },
+                            fontSize = NeonTokens.TextBody,
+                            color = colors.textSecondary,
+                            textAlign = TextAlign.Center
+                        )
+                    }
+
+                    if (selectedMovie == null || isSpinning) {
+                        Spacer(Modifier.height(22.dp))
+                        NoirPrimaryButton(
+                            text = if (isSpinning) "Çark dönüyor…" else if (isWorstWheel) "Kendi isteğinle çevir" else "Çarkı çevir",
+                            icon = Icons.Default.Refresh,
+                            onClick = onSpinClick,
+                            enabled = !isSpinning && movies.isNotEmpty(),
+                            danger = isWorstWheel,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .testTag("spin_wheel_button")
+                        )
+                        if (hasAccelerometer && isShakeEnabled && !isSpinning) {
+                            Spacer(Modifier.height(12.dp))
+                            Text("ya da telefonu salla", fontSize = NeonTokens.TextCaption, color = colors.textMuted)
+                        }
+                    }
+
+                    Spacer(Modifier.height(28.dp))
+                    if (isWorstWheel) {
+                        // Bu çarkta puan filtresi yok: Rezalet Ölçer bilgi kartı
+                        com.example.ui.components.RezaletMeter(movies = movies, poolTotal = poolTotal)
+                    } else {
+                        WheelMinImdbFilterBar(
+                            currentMinRating = minRating,
+                            poolCount = movies.size,
+                            poolNoun = movies.contentNoun(),
+                            poolTotal = poolTotal,
+                            isSpinning = isSpinning,
+                            onSelectMinRating = onWheelMinRatingChange
+                        )
+                    }
+                    Spacer(Modifier.height(12.dp))
+                    ShakeToSpinSensorCard(
+                        hasAccelerometer = hasAccelerometer,
+                        isShakeEnabled = isShakeEnabled,
+                        isHapticEnabled = isHapticEnabled,
+                        isSoundEnabled = isSoundEnabled,
+                        isSpinning = isSpinning,
+                        shakeIntensity = animatedShakeIntensity,
+                        onToggleShake = { isShakeEnabled = !isShakeEnabled },
+                        onToggleHaptic = { isHapticEnabled = !isHapticEnabled },
+                        onToggleSound = {
+                            val nextEnabled = !isSoundEnabled
+                            isSoundEnabled = nextEnabled
+                            feedbackCoordinator.soundEngine.isEnabled = nextEnabled
+                            if (nextEnabled) {
+                                feedbackCoordinator.soundEngine.playPreviewClick()
+                            } else {
+                                feedbackCoordinator.soundEngine.stopAll()
+                            }
+                        }
+                    )
+                    Spacer(Modifier.height(32.dp))
                 }
             }
         }
@@ -1140,9 +750,38 @@ fun WheelScreen(
             if (movieForReveal != null) {
                 GenreRevealOverlay(
                     movie = movieForReveal,
-                    onFinished = { revealMovie = null }
+                    onFinished = { revealMovie = null },
+                    actions = com.example.ui.components.RevealActions(
+                        canVeto = !isVetoedOnce && !isDecisionLocked,
+                        onVeto = {
+                            revealMovie = null
+                            onVetoClick()
+                        },
+                        onWatchLater = {
+                            onAddToWatchLater(movieForReveal)
+                            revealMovie = null
+                        },
+                        onShare = { com.example.ui.components.shareMovieNative(shareContext, movieForReveal) },
+                        onClose = { revealMovie = null }
+                    ),
+                    stampText = if (activeCustomList?.id == com.example.data.repository.SmartWheelLists.WORST) {
+                        "Bunu sen istedin! 🤷"
+                    } else {
+                        null
+                    }
                 )
             }
+        }
+
+        // Veto mührü: afişe kırmızı VETO damgası vurulur, bitince çark yeniden döner
+        vetoStampMovie?.let { vetoed ->
+            com.example.ui.components.VetoStampOverlay(
+                movie = vetoed,
+                onFinished = {
+                    vetoStampMovie = null
+                    onVetoClick()
+                }
+            )
         }
     }
 
@@ -1175,6 +814,7 @@ private val WheelImdbPresets = listOf(
 private fun WheelMinImdbFilterBar(
     currentMinRating: Double,
     poolCount: Int,
+    poolNoun: String = "Film",
     poolTotal: Int = poolCount,
     isSpinning: Boolean,
     onSelectMinRating: (Double) -> Unit
@@ -1182,9 +822,9 @@ private fun WheelMinImdbFilterBar(
     Card(
         modifier = Modifier
             .fillMaxWidth()
-            .border(1.dp, CinemaBorder, RoundedCornerShape(16.dp))
+            .border(1.dp, CinemaBorder, NeonTokens.ShapeLarge)
             .testTag("wheel_min_imdb_filter_bar"),
-        shape = RoundedCornerShape(16.dp),
+        shape = NeonTokens.ShapeLarge,
         colors = CardDefaults.cardColors(containerColor = CinemaSurface)
     ) {
         Column(
@@ -1207,21 +847,21 @@ private fun WheelMinImdbFilterBar(
                     Spacer(modifier = Modifier.width(6.dp))
                     Text(
                         text = "Minimum Puan",
-                        fontSize = 13.sp,
+                        fontSize = NeonTokens.TextBody,
                         fontWeight = FontWeight.Bold,
                         color = TextPrimary
                     )
                 }
 
                 Surface(
-                    color = EmeraldGreen.copy(alpha = 0.16f),
-                    shape = RoundedCornerShape(8.dp)
+                    color = CinemaSurfaceVariant,
+                    shape = NeonTokens.ShapeSmall
                 ) {
                     Text(
-                        text = if (poolTotal > poolCount) "$poolCount/$poolTotal Film" else "$poolCount Film",
-                        fontSize = 11.sp,
+                        text = if (poolTotal > poolCount) "$poolCount/$poolTotal $poolNoun" else "$poolCount $poolNoun",
+                        fontSize = NeonTokens.TextLabel,
                         fontWeight = FontWeight.Bold,
-                        color = EmeraldGreen,
+                        color = TextSecondary,
                         modifier = Modifier
                             .padding(horizontal = 8.dp, vertical = 4.dp)
                             .testTag("wheel_pool_count_badge")
@@ -1240,19 +880,19 @@ private fun WheelMinImdbFilterBar(
                     val isSelected = kotlin.math.abs(currentMinRating - preset.minRating) < 0.05
                     Surface(
                         color = if (isSelected) PopcornGold else CinemaSurfaceVariant,
-                        shape = RoundedCornerShape(10.dp),
+                        shape = NeonTokens.ShapeSmall,
                         border = BorderStroke(
                             1.dp,
                             if (isSelected) PopcornGold else CinemaBorder
                         ),
                         modifier = Modifier
-                            .clip(RoundedCornerShape(10.dp))
+                            .clip(NeonTokens.ShapeSmall)
                             .clickable(enabled = !isSpinning) { onSelectMinRating(preset.minRating) }
                             .testTag(preset.tag)
                     ) {
                         Text(
                             text = if (preset.minRating > 0.0) "★ ${preset.label}" else preset.label,
-                            fontSize = 12.sp,
+                            fontSize = NeonTokens.TextCaption,
                             fontWeight = if (isSelected) FontWeight.Black else FontWeight.SemiBold,
                             color = if (isSelected) MaterialTheme.colorScheme.onPrimary else TextSecondary,
                             modifier = Modifier.padding(horizontal = 11.dp, vertical = 7.dp)
@@ -1346,7 +986,7 @@ private fun ShakeToSpinSensorCard(
                     modifier = Modifier
                         .fillMaxWidth(fraction = shakeIntensity.coerceIn(0.04f, 1f))
                         .fillMaxHeight()
-                        .background(Brush.horizontalGradient(listOf(ElectricCyan, PopcornGold)))
+                        .background(PopcornGold)
                 )
             }
         }
@@ -1358,7 +998,7 @@ private fun WheelSettingChip(
     icon: androidx.compose.ui.graphics.vector.ImageVector,
     title: String,
     enabled: Boolean,
-    accent: Color,
+    @Suppress("UNUSED_PARAMETER") accent: Color,
     statusText: String,
     onClick: () -> Unit,
     clickTag: String,
@@ -1367,12 +1007,12 @@ private fun WheelSettingChip(
     modifier: Modifier = Modifier
 ) {
     Surface(
-        color = if (enabled) accent.copy(alpha = 0.12f) else CinemaSurface,
-        shape = RoundedCornerShape(12.dp),
-        border = BorderStroke(1.dp, if (enabled) accent.copy(alpha = 0.5f) else CinemaBorder),
+        color = if (enabled) CinemaSurfaceVariant else CinemaSurface,
+        shape = NeonTokens.ShapeMedium,
+        border = BorderStroke(1.dp, CinemaBorder),
         modifier = modifier
             .minimumInteractiveComponentSize()
-            .clip(RoundedCornerShape(12.dp))
+            .clip(NeonTokens.ShapeMedium)
             .clickable(onClickLabel = "$title ayarını değiştir") { onClick() }
             .semantics { this.contentDescription = contentDescription }
             .testTag(clickTag)
@@ -1391,16 +1031,16 @@ private fun WheelSettingChip(
             Column {
                 Text(
                     text = title,
-                    fontSize = 11.sp,
+                    fontSize = NeonTokens.TextLabel,
                     fontWeight = FontWeight.SemiBold,
                     color = if (enabled) TextPrimary else TextSecondary,
                     maxLines = 1
                 )
                 Text(
                     text = statusText,
-                    fontSize = 10.sp,
+                    fontSize = NeonTokens.TextMicro,
                     fontWeight = FontWeight.Bold,
-                    color = if (enabled) accent else TextMuted,
+                    color = if (enabled) PopcornGold else TextMuted,
                     maxLines = 1,
                     modifier = Modifier.testTag(statusTag)
                 )
@@ -1409,3 +1049,92 @@ private fun WheelSettingChip(
     }
 }
 
+/** Sonuç ekranı kahraman alanı: tam genişlik afiş, aşağı doğru zemine eriyen geçiş, cam düğmeler. */
+@Composable
+private fun WheelResultHero(
+    movie: Movie,
+    isDarkTheme: Boolean,
+    onBack: () -> Unit,
+    onToggleTheme: () -> Unit,
+    onShare: () -> Unit
+) {
+    val colors = CinemaTheme.colors
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(460.dp)
+    ) {
+        MoviePosterImage(
+            title = movie.title,
+            posterPath = movie.posterPath,
+            posterUrl = movie.posterUrl,
+            accentColorHex = movie.colorHex,
+            genre = movie.genre,
+            year = movie.year,
+            cornerRadius = 0.dp,
+            showFallbackTitleBadge = false,
+            testTag = "wheel_movie_poster",
+            modifier = Modifier.fillMaxSize()
+        )
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(
+                    Brush.verticalGradient(
+                        0f to Color.Black.copy(alpha = 0.35f),
+                        0.22f to Color.Transparent,
+                        0.52f to Color.Transparent,
+                        0.80f to colors.background.copy(alpha = 0.82f),
+                        1f to colors.background
+                    )
+                )
+        )
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 14.dp, vertical = 8.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            NoirIconButton(
+                icon = Icons.AutoMirrored.Filled.ArrowBack,
+                contentDescription = "Geri",
+                onClick = onBack,
+                onImage = true,
+                modifier = Modifier.testTag("wheel_back_button")
+            )
+            Spacer(Modifier.weight(1f))
+            NoirIconButton(
+                icon = Icons.Default.Share,
+                contentDescription = "Paylaş",
+                onClick = onShare,
+                onImage = true,
+                modifier = Modifier.testTag("open_story_modal_header_button")
+            )
+        }
+        Column(
+            modifier = Modifier
+                .align(Alignment.BottomStart)
+                .padding(horizontal = 20.dp)
+                .padding(bottom = 14.dp)
+        ) {
+            NoirGoldTag(text = "Çarkın seçimi", onImage = true)
+            Spacer(Modifier.height(10.dp))
+            Text(
+                text = movie.title,
+                style = MaterialTheme.typography.displaySmall.copy(
+                    fontSize = if (movie.title.length > 22) 30.sp else 36.sp,
+                    lineHeight = if (movie.title.length > 22) 33.sp else 38.sp,
+                    letterSpacing = (-1.1).sp
+                ),
+                color = colors.textPrimary,
+                maxLines = 3,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.testTag("wheel_selected_movie_title")
+            )
+            if (movie.originalTitle.isNotEmpty() && movie.originalTitle != movie.title) {
+                Spacer(Modifier.height(2.dp))
+                Text(movie.originalTitle, fontSize = NeonTokens.TextBody, color = colors.textSecondary)
+            }
+        }
+    }
+}

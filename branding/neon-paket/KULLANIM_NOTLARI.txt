@@ -1,0 +1,28 @@
+NE IZLESEK? – NEON SINEMA GORSEL PAKETI
+
+TASARIM KARARI
+- Ana arka plan: #09090D
+- Koyu bordo: #65152D
+- Vurgu fuşya: #B51F4B
+- Derin petrol mavisi: #123A3B
+- Metin: #F4F0ED
+- Ikincil metin: #9B9699
+
+PAKET ICERIGI
+- 00 ve 06-09: tam ekran tasarim/moodboard referanslari
+- 01: logo referans kirpimi
+- 02: karar carki referans kirpimi
+- 03: renk paleti referans kirpimi
+- 04: film grain, glow ve isik efektleri referansi
+- 05: film seridi ve arka plan referansi
+
+ONEMLI
+Bu PNG'ler tasarim referansidir; telefon ekranlarinin veya moodboard'un tamamini uygulama arka plani olarak kullanmayin. Logo, karar carki, ikonlar, kartlar ve gecis animasyonlarini uygulamanin mevcut teknolojisiyle ayri UI/SVG/Lottie/CSS/native bilesenleri olarak yeniden olusturun. Film afislerinde mevcut gercek API/veri kaynagini kullanin. Referans gorsellerindeki ornek film posterleri ve metinler dekoratif ornektir; gercek veri gibi kullanilmasin.
+
+GECIS EFEKTLERI ICIN UYGULAMA NOTU
+- Sayfa gecisi: 180-260 ms fade + hafif translateY
+- Poster secimi: 180 ms scale 1.00 -> 1.035
+- Karar carki: ease-out donus, secim tamamlaninca kisa neon glow
+- Film detay acilisi: posterden detay ekranina shared-element benzeri gecis
+- Reduced Motion aciksa hareketleri kapat veya azalt
+- Surekli parlayan animasyonlari ve agir blur'u sinirla

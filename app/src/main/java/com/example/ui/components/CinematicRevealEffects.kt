@@ -118,7 +118,7 @@ enum class GenreRevealStyle(
         subline = "Konfetiler patladı, yüz kasların bugünkü mesaiye hazır mı?",
         primaryColor = Color(0xFFF59E0B),
         secondaryColor = Color(0xFF34D399),
-        backdropStart = Color(0xFF1E1405),
+        backdropStart = Color(0xFF2A0F1B),
         backdropEnd = Color(0xFF38230A),
         icon = Icons.Default.Celebration
     ),

@@ -26,6 +26,9 @@ interface WatchedMovieDao {
     @Query("UPDATE watched_movies SET isFavorite = :isFavorite WHERE movieId = :movieId")
     suspend fun updateFavorite(movieId: String, isFavorite: Boolean)
 
+    @Query("UPDATE watched_movies SET userRating = :rating WHERE movieId = :movieId")
+    suspend fun updateUserRating(movieId: String, rating: Int)
+
     @Query("DELETE FROM watched_movies WHERE movieId = :movieId")
     suspend fun deleteWatchedMovieById(movieId: String)
 

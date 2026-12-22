@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import com.example.ui.theme.NeonTokens
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
@@ -105,10 +106,10 @@ fun DecisionHistoryDashboard(
                 Brush.horizontalGradient(
                     listOf(PopcornGold.copy(alpha = 0.55f), NeonPurple.copy(alpha = 0.55f))
                 ),
-                RoundedCornerShape(22.dp)
+                NeonTokens.ShapeLarge
             )
             .testTag("decision_history_dashboard"),
-        shape = RoundedCornerShape(22.dp),
+        shape = NeonTokens.ShapeLarge,
         colors = CardDefaults.cardColors(containerColor = CinemaSurface)
     ) {
         Column(
@@ -146,13 +147,13 @@ fun DecisionHistoryDashboard(
                     Column {
                         Text(
                             text = "Veritabanı Karar Dashboard'u",
-                            fontSize = 16.sp,
+                            fontSize = NeonTokens.TextBodyLarge,
                             fontWeight = FontWeight.ExtraBold,
                             color = TextPrimary
                         )
                         Text(
                             text = "Seçim geçmişinden en sık çıkan tür & filmler",
-                            fontSize = 11.sp,
+                            fontSize = NeonTokens.TextLabel,
                             color = TextSecondary
                         )
                     }
@@ -160,11 +161,11 @@ fun DecisionHistoryDashboard(
 
                 Surface(
                     color = EmeraldGreen.copy(alpha = 0.16f),
-                    shape = RoundedCornerShape(8.dp)
+                    shape = NeonTokens.ShapeSmall
                 ) {
                     Text(
                         text = "ROOM DB",
-                        fontSize = 10.sp,
+                        fontSize = NeonTokens.TextMicro,
                         fontWeight = FontWeight.Black,
                         color = EmeraldGreen,
                         modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
@@ -178,23 +179,23 @@ fun DecisionHistoryDashboard(
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .background(CinemaSurfaceVariant, RoundedCornerShape(16.dp))
+                        .background(CinemaSurfaceVariant, NeonTokens.ShapeLarge)
                         .padding(18.dp)
                         .testTag("dashboard_empty_state"),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-                    Text(text = "🗃️", fontSize = 28.sp)
+                    Text(text = "🗃️", fontSize = NeonTokens.TextDisplay)
                     Spacer(modifier = Modifier.height(6.dp))
                     Text(
                         text = "Analiz için veritabanı kaydı bekleniyor",
-                        fontSize = 14.sp,
+                        fontSize = NeonTokens.TextBody,
                         fontWeight = FontWeight.Bold,
                         color = TextPrimary
                     )
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
                         text = dashboard.insightText,
-                        fontSize = 12.sp,
+                        fontSize = NeonTokens.TextCaption,
                         color = TextSecondary
                     )
                 }
@@ -240,7 +241,7 @@ fun DecisionHistoryDashboard(
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .background(CinemaSurfaceVariant.copy(alpha = 0.7f), RoundedCornerShape(16.dp))
+                        .background(CinemaSurfaceVariant.copy(alpha = 0.7f), NeonTokens.ShapeLarge)
                         .padding(14.dp)
                         .testTag("dashboard_top_genres_section")
                 ) {
@@ -259,7 +260,7 @@ fun DecisionHistoryDashboard(
                             Spacer(modifier = Modifier.width(6.dp))
                             Text(
                                 text = "En Sık Seçilen Türler",
-                                fontSize = 14.sp,
+                                fontSize = NeonTokens.TextBody,
                                 fontWeight = FontWeight.Bold,
                                 color = TextPrimary
                             )
@@ -267,7 +268,7 @@ fun DecisionHistoryDashboard(
                         if (dashboard.dominantGenre != null) {
                             Text(
                                 text = "#1 ${dashboard.dominantGenre!!.genre}",
-                                fontSize = 11.sp,
+                                fontSize = NeonTokens.TextLabel,
                                 fontWeight = FontWeight.Bold,
                                 color = PopcornGold
                             )
@@ -281,7 +282,7 @@ fun DecisionHistoryDashboard(
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(16.dp)
-                            .clip(RoundedCornerShape(8.dp))
+                            .clip(NeonTokens.ShapeSmall)
                             .testTag("dashboard_genres_spectrum_canvas")
                     ) {
                         val totalWidth = size.width
@@ -332,7 +333,7 @@ fun DecisionHistoryDashboard(
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .background(CinemaSurfaceVariant.copy(alpha = 0.7f), RoundedCornerShape(16.dp))
+                        .background(CinemaSurfaceVariant.copy(alpha = 0.7f), NeonTokens.ShapeLarge)
                         .padding(14.dp)
                         .testTag("dashboard_top_movies_section")
                 ) {
@@ -351,7 +352,7 @@ fun DecisionHistoryDashboard(
                             Spacer(modifier = Modifier.width(6.dp))
                             Text(
                                 text = "En Sık Seçilen Filmler",
-                                fontSize = 14.sp,
+                                fontSize = NeonTokens.TextBody,
                                 fontWeight = FontWeight.Bold,
                                 color = TextPrimary
                             )
@@ -359,11 +360,11 @@ fun DecisionHistoryDashboard(
                         if (dashboard.repeatPickMovieCount > 0) {
                             Surface(
                                 color = PopcornGold.copy(alpha = 0.16f),
-                                shape = RoundedCornerShape(8.dp)
+                                shape = NeonTokens.ShapeSmall
                             ) {
                                 Text(
                                     text = "${dashboard.repeatPickMovieCount} tekrar seçim",
-                                    fontSize = 10.sp,
+                                    fontSize = NeonTokens.TextMicro,
                                     fontWeight = FontWeight.Bold,
                                     color = PopcornGold,
                                     modifier = Modifier.padding(horizontal = 7.dp, vertical = 3.dp)
@@ -404,7 +405,7 @@ fun DecisionHistoryDashboard(
                             Spacer(modifier = Modifier.width(6.dp))
                             Text(
                                 text = "Karar Modu Dağılımı",
-                                fontSize = 13.sp,
+                                fontSize = NeonTokens.TextBody,
                                 fontWeight = FontWeight.Bold,
                                 color = TextPrimary
                             )
@@ -432,12 +433,12 @@ fun DecisionHistoryDashboard(
                         .fillMaxWidth()
                         .background(
                             CinemaTheme.colors.selectedChipFill.copy(alpha = 0.7f),
-                            RoundedCornerShape(12.dp)
+                            NeonTokens.ShapeMedium
                         )
                         .border(
                             1.dp,
                             CinemaBorder,
-                            RoundedCornerShape(12.dp)
+                            NeonTokens.ShapeMedium
                         )
                         .padding(12.dp)
                         .testTag("dashboard_insight_box"),
@@ -452,7 +453,7 @@ fun DecisionHistoryDashboard(
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
                         text = dashboard.insightText,
-                        fontSize = 12.sp,
+                        fontSize = NeonTokens.TextCaption,
                         lineHeight = 17.sp,
                         color = TextPrimary,
                         modifier = Modifier.weight(1f)
@@ -473,8 +474,8 @@ private fun DashboardKpiTile(
 ) {
     Column(
         modifier = modifier
-            .background(CinemaSurfaceVariant, RoundedCornerShape(14.dp))
-            .border(1.dp, accent.copy(alpha = 0.25f), RoundedCornerShape(14.dp))
+            .background(CinemaSurfaceVariant, NeonTokens.ShapeMedium)
+            .border(1.dp, accent.copy(alpha = 0.25f), NeonTokens.ShapeMedium)
             .padding(vertical = 10.dp, horizontal = 6.dp)
             .semantics(mergeDescendants = true) {}
             .testTag(tag),
@@ -482,7 +483,7 @@ private fun DashboardKpiTile(
     ) {
         Text(
             text = value,
-            fontSize = 18.sp,
+            fontSize = NeonTokens.TextTitleSmall,
             fontWeight = FontWeight.Black,
             color = accent,
             maxLines = 1
@@ -490,7 +491,7 @@ private fun DashboardKpiTile(
         Spacer(modifier = Modifier.height(2.dp))
         Text(
             text = label,
-            fontSize = 10.sp,
+            fontSize = NeonTokens.TextMicro,
             color = TextSecondary,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis
@@ -527,7 +528,7 @@ private fun TopGenreProgressRow(
                 Spacer(modifier = Modifier.width(6.dp))
                 Text(
                     text = stat.genre,
-                    fontSize = 12.sp,
+                    fontSize = NeonTokens.TextCaption,
                     fontWeight = FontWeight.SemiBold,
                     color = TextPrimary,
                     maxLines = 1,
@@ -536,7 +537,7 @@ private fun TopGenreProgressRow(
             }
             Text(
                 text = "${stat.selectionCount} seçim • %${stat.sharePercent} (${stat.uniqueMovieCount} film)",
-                fontSize = 11.sp,
+                fontSize = NeonTokens.TextLabel,
                 fontWeight = FontWeight.Medium,
                 color = TextSecondary
             )
@@ -578,9 +579,9 @@ private fun TopMovieLeaderboardRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(14.dp))
+            .clip(NeonTokens.ShapeMedium)
             .background(CinemaSurface)
-            .border(1.dp, CinemaBorder.copy(alpha = 0.55f), RoundedCornerShape(14.dp))
+            .border(1.dp, CinemaBorder.copy(alpha = 0.55f), NeonTokens.ShapeMedium)
             .clickable(onClick = onClick)
             .padding(10.dp)
             .testTag("dashboard_movie_row_${stat.movie.id}"),
@@ -620,7 +621,7 @@ private fun TopMovieLeaderboardRow(
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = stat.movie.title,
-                fontSize = 13.sp,
+                fontSize = NeonTokens.TextBody,
                 fontWeight = FontWeight.Bold,
                 color = TextPrimary,
                 maxLines = 1,
@@ -628,7 +629,7 @@ private fun TopMovieLeaderboardRow(
             )
             Text(
                 text = "${stat.movie.genre} • ${stat.movie.year}",
-                fontSize = 11.sp,
+                fontSize = NeonTokens.TextLabel,
                 color = TextMuted,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
@@ -647,14 +648,14 @@ private fun TopMovieLeaderboardRow(
                     Spacer(modifier = Modifier.width(2.dp))
                     Text(
                         text = "${stat.movie.imdb}",
-                        fontSize = 11.sp,
+                        fontSize = NeonTokens.TextLabel,
                         fontWeight = FontWeight.Bold,
                         color = PopcornGold
                     )
                 }
                 Text(
                     text = "• ${stat.lastSelectedDateText}",
-                    fontSize = 10.sp,
+                    fontSize = NeonTokens.TextMicro,
                     color = TextSecondary,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
@@ -666,11 +667,11 @@ private fun TopMovieLeaderboardRow(
 
         Surface(
             color = accentColor.copy(alpha = 0.18f),
-            shape = RoundedCornerShape(10.dp)
+            shape = NeonTokens.ShapeSmall
         ) {
             Text(
                 text = "${stat.selectionCount}x seçildi",
-                fontSize = 11.sp,
+                fontSize = NeonTokens.TextLabel,
                 fontWeight = FontWeight.ExtraBold,
                 color = accentColor,
                 modifier = Modifier
@@ -688,8 +689,8 @@ private fun ModeBreakdownChip(
 ) {
     Surface(
         color = CinemaSurfaceVariant,
-        shape = RoundedCornerShape(10.dp),
-        modifier = Modifier.border(1.dp, accent.copy(alpha = 0.3f), RoundedCornerShape(10.dp))
+        shape = NeonTokens.ShapeSmall,
+        modifier = Modifier.border(1.dp, accent.copy(alpha = 0.3f), NeonTokens.ShapeSmall)
     ) {
         Row(
             modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
@@ -703,7 +704,7 @@ private fun ModeBreakdownChip(
             Spacer(modifier = Modifier.width(6.dp))
             Text(
                 text = "${stat.modeCategory}: ${stat.selectionCount}",
-                fontSize = 11.sp,
+                fontSize = NeonTokens.TextLabel,
                 fontWeight = FontWeight.SemiBold,
                 color = TextPrimary
             )

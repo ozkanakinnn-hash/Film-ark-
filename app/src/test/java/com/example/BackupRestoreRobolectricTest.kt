@@ -42,6 +42,7 @@ class BackupRestoreRobolectricTest {
         RoomRepository.recordSavedDecision(a, "Karar Çarkı")
         WatchedMovieRepository.markAsWatched(b)
         WatchedMovieRepository.updateNote(b.id, "Harikaydı")
+        WatchedMovieRepository.setRating(b.id, 4)
         WatchedMovieRepository.toggleFavorite(a.id)
         WatchLaterRepository.toggle(b.id)
         Thread.sleep(300) // arka plan Room yazımları
@@ -61,6 +62,7 @@ class BackupRestoreRobolectricTest {
         assertTrue(RoomRepository.savedDecisions.value.any { it.movie.id == a.id })
         assertTrue(WatchedMovieRepository.watchedMovieIds.value.contains(b.id))
         assertEquals("Harikaydı", WatchedMovieRepository.watchedMovies.value.first { it.movieId == b.id }.personalNote)
+        assertEquals(4, WatchedMovieRepository.watchedMovies.value.first { it.movieId == b.id }.userRating)
         assertTrue(WatchedMovieRepository.favoriteMovieIds.value.contains(a.id))
         assertTrue(WatchLaterRepository.ids.value.contains(b.id))
     }

@@ -90,7 +90,8 @@ object WatchedMovieRepository {
             personalNote = existing?.personalNote ?: "",
             wantToRewatch = false,
             isFavorite = isFav,
-            posterPath = movie.posterPath ?: existing?.posterPath
+            posterPath = movie.posterPath ?: existing?.posterPath,
+            userRating = existing?.userRating ?: 0
         )
         val updated = listOf(entity) + _watchedMovies.value.filterNot { it.movieId == movie.id }
         syncDerivedFlows(updated)
@@ -113,6 +114,19 @@ object WatchedMovieRepository {
             ioScope.launch {
                 localDao.updatePersonalNote(movieId, trimmed)
             }
+        }
+    }
+
+    /** 1–5 yıldız; aynı yıldıza tekrar dokunmak (ya da 0) puanı siler. Yalnız izlenen yapımlar puanlanır. */
+    fun setRating(movieId: String, rating: Int) {
+        if (_watchedMovies.value.none { it.movieId == movieId }) return
+        val value = rating.coerceIn(0, 5)
+        val updated = _watchedMovies.value.map { item ->
+            if (item.movieId == movieId) item.copy(userRating = value) else item
+        }
+        syncDerivedFlows(updated)
+        dao?.let { localDao ->
+            ioScope.launch { localDao.updateUserRating(movieId, value) }
         }
     }
 

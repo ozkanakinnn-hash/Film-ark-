@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import com.example.ui.theme.NeonTokens
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
@@ -122,10 +123,10 @@ fun GenreStatisticsPanel(
                 brush = Brush.horizontalGradient(
                     listOf(PopcornGold.copy(alpha = 0.65f), ElectricCyan.copy(alpha = 0.65f))
                 ),
-                shape = RoundedCornerShape(22.dp)
+                shape = NeonTokens.ShapeLarge
             )
             .testTag("genre_statistics_panel"),
-        shape = RoundedCornerShape(22.dp),
+        shape = NeonTokens.ShapeLarge,
         colors = CardDefaults.cardColors(containerColor = CinemaSurface)
     ) {
         Column(
@@ -165,13 +166,13 @@ fun GenreStatisticsPanel(
                     Column {
                         Text(
                             text = "Çark & Beğeni Tür İstatistikleri",
-                            fontSize = 15.sp,
+                            fontSize = NeonTokens.TextBodyLarge,
                             fontWeight = FontWeight.Black,
                             color = TextPrimary
                         )
                         Text(
                             text = "Çarktan çıkanlar ile favori türlerinin canlı analizi",
-                            fontSize = 11.sp,
+                            fontSize = NeonTokens.TextLabel,
                             color = TextSecondary
                         )
                     }
@@ -225,7 +226,7 @@ fun GenreStatisticsPanel(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .background(CinemaSurfaceVariant, RoundedCornerShape(12.dp))
+                    .background(CinemaSurfaceVariant, NeonTokens.ShapeMedium)
                     .padding(4.dp),
                 horizontalArrangement = Arrangement.spacedBy(6.dp)
             ) {
@@ -236,14 +237,14 @@ fun GenreStatisticsPanel(
                             .weight(1f)
                             .minimumInteractiveComponentSize()
                             .height(48.dp)
-                            .clip(RoundedCornerShape(10.dp))
+                            .clip(NeonTokens.ShapeSmall)
                             .background(
                                 if (isSelected) CinemaTheme.colors.selectedChipFill else Color.Transparent
                             )
                             .border(
                                 width = if (isSelected) 1.dp else 0.dp,
                                 color = if (isSelected) PopcornGold else Color.Transparent,
-                                shape = RoundedCornerShape(10.dp)
+                                shape = NeonTokens.ShapeSmall
                             )
                             .clickable { filterMode = mode }
                             .testTag(mode.tag),
@@ -251,7 +252,7 @@ fun GenreStatisticsPanel(
                     ) {
                         Text(
                             text = mode.label,
-                            fontSize = 11.sp,
+                            fontSize = NeonTokens.TextLabel,
                             fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
                             color = if (isSelected) PopcornGold else TextSecondary,
                             maxLines = 1,
@@ -317,7 +318,7 @@ fun GenreStatisticsPanel(
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(14.dp))
+                    .clip(NeonTokens.ShapeMedium)
                     .background(
                         Brush.linearGradient(
                             listOf(
@@ -329,7 +330,7 @@ fun GenreStatisticsPanel(
                     .border(
                         1.dp,
                         Brush.horizontalGradient(listOf(NeonPurple.copy(alpha = 0.6f), PopcornGold.copy(alpha = 0.6f))),
-                        RoundedCornerShape(14.dp)
+                        NeonTokens.ShapeMedium
                     )
                     .padding(12.dp)
                     .testTag("genre_stats_insight_box")
@@ -345,7 +346,7 @@ fun GenreStatisticsPanel(
                         Spacer(modifier = Modifier.width(6.dp))
                         Text(
                             text = "KARAR & BEĞENİ ANALİZİ",
-                            fontSize = 10.sp,
+                            fontSize = NeonTokens.TextMicro,
                             fontWeight = FontWeight.Black,
                             letterSpacing = 0.9.sp,
                             color = PopcornGold
@@ -354,7 +355,7 @@ fun GenreStatisticsPanel(
                     Spacer(modifier = Modifier.height(6.dp))
                     Text(
                         text = stats.insightSummary,
-                        fontSize = 12.sp,
+                        fontSize = NeonTokens.TextCaption,
                         color = TextPrimary,
                         lineHeight = 17.sp
                     )
@@ -395,7 +396,7 @@ private fun StatsKpiTile(
     Surface(
         modifier = modifier,
         color = CinemaSurfaceVariant,
-        shape = RoundedCornerShape(12.dp),
+        shape = NeonTokens.ShapeMedium,
         border = BorderStroke(1.dp, accent.copy(alpha = 0.35f))
     ) {
         Column(
@@ -406,7 +407,7 @@ private fun StatsKpiTile(
         ) {
             Text(
                 text = value,
-                fontSize = 15.sp,
+                fontSize = NeonTokens.TextBodyLarge,
                 fontWeight = FontWeight.Black,
                 color = accent,
                 maxLines = 1,
@@ -415,7 +416,7 @@ private fun StatsKpiTile(
             Spacer(modifier = Modifier.height(2.dp))
             Text(
                 text = label,
-                fontSize = 10.sp,
+                fontSize = NeonTokens.TextMicro,
                 fontWeight = FontWeight.SemiBold,
                 color = TextSecondary,
                 maxLines = 1,
@@ -549,7 +550,7 @@ private fun DonutDistributionSection(
                         filterMode == GenreChartFilterMode.LIKED -> "$totalLikedMovies"
                         else -> "$totalSpunMovies"
                     },
-                    fontSize = 18.sp,
+                    fontSize = NeonTokens.TextTitleSmall,
                     fontWeight = FontWeight.Black,
                     color = PopcornGold
                 )
@@ -559,14 +560,14 @@ private fun DonutDistributionSection(
                         filterMode == GenreChartFilterMode.LIKED -> "Beğeni"
                         else -> "Dönüş"
                     },
-                    fontSize = 10.sp,
+                    fontSize = NeonTokens.TextMicro,
                     fontWeight = FontWeight.SemiBold,
                     color = TextSecondary
                 )
                 dominantGenre?.let {
                     Text(
                         text = it,
-                        fontSize = 9.sp,
+                        fontSize = NeonTokens.TextMicro,
                         fontWeight = FontWeight.Bold,
                         color = ElectricCyan,
                         maxLines = 1,
@@ -586,7 +587,7 @@ private fun DonutDistributionSection(
             if (filterMode == GenreChartFilterMode.COMPARE) {
                 Text(
                     text = "Dış Halka: Çark • İç Halka: Beğeni",
-                    fontSize = 10.sp,
+                    fontSize = NeonTokens.TextMicro,
                     fontWeight = FontWeight.Bold,
                     color = TextMuted
                 )
@@ -617,7 +618,7 @@ private fun DonutDistributionSection(
                         Spacer(modifier = Modifier.width(6.dp))
                         Text(
                             text = item.genre,
-                            fontSize = 11.sp,
+                            fontSize = NeonTokens.TextLabel,
                             fontWeight = FontWeight.Bold,
                             color = TextPrimary,
                             maxLines = 1,
@@ -630,7 +631,7 @@ private fun DonutDistributionSection(
                             GenreChartFilterMode.SPUN -> "${item.spunCount} (%$pct)"
                             GenreChartFilterMode.LIKED -> "${item.likedCount} (%$pct)"
                         },
-                        fontSize = 11.sp,
+                        fontSize = NeonTokens.TextLabel,
                         fontWeight = FontWeight.SemiBold,
                         color = color
                     )
@@ -653,9 +654,9 @@ private fun VerticalGenreComparisonChart(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(16.dp))
+            .clip(NeonTokens.ShapeLarge)
             .background(CinemaSurfaceVariant)
-            .border(1.dp, CinemaBorder, RoundedCornerShape(16.dp))
+            .border(1.dp, CinemaBorder, NeonTokens.ShapeLarge)
             .padding(14.dp)
     ) {
         Row(
@@ -673,7 +674,7 @@ private fun VerticalGenreComparisonChart(
                 Spacer(modifier = Modifier.width(6.dp))
                 Text(
                     text = "Tür Bazlı Sütun Grafiği",
-                    fontSize = 12.sp,
+                    fontSize = NeonTokens.TextCaption,
                     fontWeight = FontWeight.Bold,
                     color = TextPrimary
                 )
@@ -793,7 +794,7 @@ private fun VerticalGenreComparisonChart(
             items.forEach { item ->
                 Text(
                     text = item.genre,
-                    fontSize = 10.sp,
+                    fontSize = NeonTokens.TextMicro,
                     fontWeight = FontWeight.SemiBold,
                     color = TextSecondary,
                     textAlign = TextAlign.Center,
@@ -844,7 +845,7 @@ private fun GenreHorizontalBreakdownList(
                         Spacer(modifier = Modifier.width(6.dp))
                         Text(
                             text = item.genre,
-                            fontSize = 12.sp,
+                            fontSize = NeonTokens.TextCaption,
                             fontWeight = FontWeight.Bold,
                             color = TextPrimary,
                             maxLines = 1,
@@ -861,7 +862,7 @@ private fun GenreHorizontalBreakdownList(
                             GenreChartFilterMode.LIKED ->
                                 "${item.likedCount} kez beğenildi (%$likedPct)"
                         },
-                        fontSize = 10.sp,
+                        fontSize = NeonTokens.TextMicro,
                         fontWeight = FontWeight.SemiBold,
                         color = TextSecondary
                     )
@@ -923,9 +924,9 @@ private fun GenreStatsEmptyPlaceholder(mode: GenreChartFilterMode) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(16.dp))
+            .clip(NeonTokens.ShapeLarge)
             .background(CinemaSurfaceVariant)
-            .border(1.dp, CinemaBorder, RoundedCornerShape(16.dp))
+            .border(1.dp, CinemaBorder, NeonTokens.ShapeLarge)
             .padding(20.dp)
             .testTag("genre_stats_empty_state"),
         horizontalAlignment = Alignment.CenterHorizontally
@@ -944,7 +945,7 @@ private fun GenreStatsEmptyPlaceholder(mode: GenreChartFilterMode) {
                 else ->
                     "Henüz çark veya beğeni verisi oluşmadı"
             },
-            fontSize = 14.sp,
+            fontSize = NeonTokens.TextBody,
             fontWeight = FontWeight.Bold,
             color = TextPrimary,
             textAlign = TextAlign.Center
@@ -957,7 +958,7 @@ private fun GenreStatsEmptyPlaceholder(mode: GenreChartFilterMode) {
                 else ->
                     "Çarkı çevirdikçe ve beğendiğin filmleri favoriledikçe grafiklerin burada güncellenecek."
             },
-            fontSize = 11.sp,
+            fontSize = NeonTokens.TextLabel,
             color = TextSecondary,
             textAlign = TextAlign.Center,
             lineHeight = 16.sp
@@ -976,7 +977,7 @@ private fun LegendDotLabel(color: Color, label: String) {
         Spacer(modifier = Modifier.width(4.dp))
         Text(
             text = label,
-            fontSize = 10.sp,
+            fontSize = NeonTokens.TextMicro,
             fontWeight = FontWeight.SemiBold,
             color = TextSecondary
         )
@@ -987,12 +988,12 @@ private fun LegendDotLabel(color: Color, label: String) {
 private fun StatsSmallBadge(text: String, color: Color) {
     Surface(
         color = CinemaSurface,
-        shape = RoundedCornerShape(8.dp),
+        shape = NeonTokens.ShapeSmall,
         border = BorderStroke(1.dp, color.copy(alpha = 0.45f))
     ) {
         Text(
             text = text,
-            fontSize = 11.sp,
+            fontSize = NeonTokens.TextLabel,
             fontWeight = FontWeight.SemiBold,
             color = color,
             modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
