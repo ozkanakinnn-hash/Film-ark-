@@ -120,10 +120,10 @@ fun DuelScreen() {
       AnimatedContent(b, Modifier.weight(1f), transitionSpec = {
         if (calm) fadeIn() togetherWith fadeOut() else (slideInHorizontally(tween(320)) { it } + fadeIn()) togetherWith (slideOutHorizontally(tween(320)) { -it } + fadeOut())
       }) { shown ->
-        // Bir film şeridindeki iki kare
-        Column(Modifier.fillMaxSize().background(c.surface).padding(vertical = 6.dp)) {
-          Perforation(Modifier.fillMaxWidth().height(22.dp))
-          Row(Modifier.weight(1f).padding(horizontal = 12.dp, vertical = 8.dp), Arrangement.spacedBy(10.dp)) {
+        // Dikey film şeridinde alt alta iki kare; afişler kırpılmadan büyük görünür
+        Row(Modifier.fillMaxSize().background(c.surface).padding(horizontal = 6.dp)) {
+          Perforation(Modifier.fillMaxHeight().width(20.dp), vertical = true)
+          Column(Modifier.weight(1f).padding(horizontal = 6.dp, vertical = 10.dp), Arrangement.spacedBy(10.dp)) {
             shown.pair?.toList()?.forEachIndexed { i, t ->
               Contender(t, Modifier.weight(1f).testTag("duel_$i")) {
                 app.haptic(Haptic.TICK)
@@ -135,7 +135,7 @@ fun DuelScreen() {
               }
             }
           }
-          Perforation(Modifier.fillMaxWidth().height(22.dp))
+          Perforation(Modifier.fillMaxHeight().width(20.dp), vertical = true)
         }
       }
       Spacer(Modifier.height(16.dp))
@@ -151,11 +151,11 @@ private fun newDuel(app: AppState): Bracket? {
 @Composable
 private fun Contender(t: Title, modifier: Modifier, onClick: () -> Unit) {
   val app = LocalApp.current; val s = LocalStrings.current; val c = LocalPalette.current; val type = LocalType.current
-  Column(modifier.fillMaxHeight().clip(Shape.frame).background(c.raised).clickable(role = Role.Button, onClick = onClick)) {
-    Poster(t, app.english, Modifier.fillMaxWidth().weight(1f), 500)
-    Column(Modifier.padding(12.dp).height(124.dp)) {
-      Text(t.name(app.english), style = type.section, color = c.ink, maxLines = 2, overflow = TextOverflow.Ellipsis)
-      Text(s.meta(t), Modifier.padding(top = 4.dp), style = type.label, color = c.muted, maxLines = 3, overflow = TextOverflow.Ellipsis)
+  Row(modifier.fillMaxWidth().clip(Shape.frame).background(c.raised).clickable(role = Role.Button, onClick = onClick), verticalAlignment = Alignment.CenterVertically) {
+    Poster(t, app.english, Modifier.fillMaxHeight().aspectRatio(2f / 3f, matchHeightConstraintsFirst = true), 500)
+    Column(Modifier.weight(1f).padding(12.dp)) {
+      Text(t.name(app.english), style = type.section, color = c.ink, maxLines = 4, overflow = TextOverflow.Ellipsis)
+      Text(s.meta(t), Modifier.padding(top = 4.dp), style = type.small, color = c.muted, maxLines = 4, overflow = TextOverflow.Ellipsis)
     }
   }
 }
@@ -196,7 +196,7 @@ fun MatchScreen() {
           Text(s.matchOf(index + 1, deck.size), style = type.bodyStrong, color = c.muted)
         }
         Column(Modifier.weight(1f).fillMaxWidth().padding(horizontal = Gutter, vertical = 10.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-          Poster(t, app.english, Modifier.weight(1f).aspectRatio(2f / 3f, matchHeightConstraintsFirst = true).clip(Shape.panel), 500)
+          Box(Modifier.weight(1f), Alignment.Center) { Poster(t, app.english, Modifier.aspectRatio(2f / 3f, matchHeightConstraintsFirst = true).clip(Shape.panel), 500) }
           Text(t.name(app.english), Modifier.padding(top = 12.dp), style = type.title, color = c.ink, textAlign = TextAlign.Center, maxLines = 2, overflow = TextOverflow.Ellipsis)
           Text(s.meta(t), style = type.small, color = c.muted, textAlign = TextAlign.Center)
         }

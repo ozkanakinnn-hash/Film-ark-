@@ -156,9 +156,15 @@ fun Reel(
 
 /** Film kenarındaki perforasyon; düello ve paylaşım kartında kare ayırıcı. */
 @Composable
-fun Perforation(modifier: Modifier = Modifier) {
+fun Perforation(modifier: Modifier = Modifier, vertical: Boolean = false) {
   val c = LocalPalette.current
   Canvas(modifier) {
+    if (vertical) {
+      val h = size.width * 0.55f; val step = h * 1.9f
+      val n = (size.height / step).toInt(); val lead = (size.height - (n - 1) * step - h) / 2
+      repeat(n) { drawRoundRect(c.line, Offset(size.width * 0.2f, lead + it * step), Size(size.width * 0.6f, h), androidx.compose.ui.geometry.CornerRadius(h * 0.25f)) }
+      return@Canvas
+    }
     val w = size.height * 0.55f; val step = w * 1.9f
     val n = ceil(size.width / step).toInt()
     val lead = (size.width - (n - 1) * step - w) / 2

@@ -58,3 +58,11 @@ fun appState(platform: FakePlatform = FakePlatform(), user: UserState = UserStat
   val repo = CatalogRepository(platform.files, offline(), now, { Real.file.generatedAt }) { Real.text }
   return AppState(platform, repo, UserStore(platform.files, scope), ads, scope, now, Random(seed), Dispatchers.Unconfined).also { it.load() }
 }
+
+/** Robolectric kitaplıkların sağlayıcısını başlatmaz; Compose kaynakları (logo, katalog) bağlamı buradan alır. */
+fun initResources() {
+  @Suppress("UNCHECKED_CAST")
+  val c = Class.forName("org.jetbrains.compose.resources.AndroidContextProvider") as Class<android.content.ContentProvider>
+  val info = android.content.pm.ProviderInfo().apply { authority = "akin.ai5.resources.AndroidContextProvider" }
+  org.robolectric.Robolectric.buildContentProvider(c).create(info)
+}

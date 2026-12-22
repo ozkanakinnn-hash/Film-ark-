@@ -48,6 +48,7 @@ import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.clipPath
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -78,12 +79,14 @@ fun ResultScreen(route: Route.Result) {
       }.background(c.bg),
     ) {
       Poster(t, app.english, Modifier.fillMaxWidth().align(Alignment.TopCenter).fillMaxSize().padding(bottom = 210.dp), 780)
-      Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0f to c.bg.copy(alpha = 0.55f), 0.14f to c.bg.copy(alpha = 0f), 0.38f to c.bg.copy(alpha = 0f), 0.66f to c.bg.copy(alpha = 0.95f), 0.72f to c.bg)))
+      Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0f to c.bg.copy(alpha = 0.55f), 0.14f to c.bg.copy(alpha = 0f))))
       Row(Modifier.fillMaxWidth().statusBarsPadding().padding(8.dp), Arrangement.SpaceBetween) {
         RoundIcon { IconAction(Icons.close, s.close, { app.resetVetoRight(); app.back() }, Modifier.testTag("result_close")) }
         RoundIcon { IconAction(Icons.share, s.share, { sharing = true }, Modifier.testTag("result_share")) }
       }
-      Column(Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(horizontal = 20.dp).navigationBarsPadding().padding(bottom = 16.dp)) {
+      // Karartma yazının boyuna uyar; büyük yazı ayarında da okunur kalır
+      val fade = with(LocalDensity.current) { 150.dp.toPx() }
+      Column(Modifier.align(Alignment.BottomCenter).fillMaxWidth().background(Brush.verticalGradient(0f to c.bg.copy(alpha = 0f), 0.65f to c.bg.copy(alpha = 0.88f), 1f to c.bg, endY = fade)).padding(top = 104.dp).padding(horizontal = 20.dp).navigationBarsPadding().padding(bottom = 16.dp)) {
         Text(if (decided) s.decided else if (route.via == Via.DUEL) s.champion else if (t.isSeries) s.tonightSeries else s.tonight, style = type.bodyStrong, color = c.accentText)
         Text(t.name(app.english), Modifier.padding(top = 2.dp).testTag("result_title").semantics { heading() }, style = type.hero, color = c.ink, maxLines = 3, overflow = TextOverflow.Ellipsis)
         Text(s.meta(t), Modifier.padding(top = 6.dp), style = type.body, color = c.ink)

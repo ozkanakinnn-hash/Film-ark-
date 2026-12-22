@@ -43,7 +43,9 @@ class Taste(user: UserState, catalog: Catalog) {
   private fun add(genre: String, by: Double) { score[genre] = (score[genre] ?: 0.0) + by }
 
   fun genreScore(genre: String) = score[genre] ?: 0.0
-  fun weight(t: Title): Double = (1.0 + t.genres.take(2).sumOf(::genreScore)).coerceIn(0.2, 4.0)
+  /** İyi ve çok izlenmiş yapımlar biraz öne çıkar; az bilinenler de çıkabilsin diye fark ölçülü kalır. */
+  fun weight(t: Title): Double = (1.0 + t.genres.take(2).sumOf(::genreScore)).coerceIn(0.2, 4.0) *
+    (0.5 + ((t.rating - 5.0) / 3.0).coerceIn(0.0, 1.0)) * (0.5 + (ln(1.0 + t.votes) / 9.0).coerceIn(0.0, 1.0))
 }
 
 /** Ağırlıklı rastgele seçim; [exclude] mümkünse atlanır. */

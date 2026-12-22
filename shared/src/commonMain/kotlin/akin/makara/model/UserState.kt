@@ -20,7 +20,7 @@ val ALL_GENRES = listOf("action", "adventure", "animation", "comedy", "crime", "
   "history", "horror", "music", "mystery", "romance", "scifi", "thriller", "war", "western")
 
 val PLATFORMS: Map<String, String> = linkedMapOf(
-  "netflix" to "Netflix", "prime" to "Prime Video", "disney" to "Disney+", "hbo" to "HBO Max", "apple" to "Apple TV+", "mubi" to "MUBI",
+  "netflix" to "Netflix", "prime" to "Prime Video", "disney" to "Disney+", "hbo" to "HBO Max", "apple" to "Apple TV+", "mubi" to "MUBI", "tvplus" to "TV+", "crunchyroll" to "Crunchyroll",
   "tod" to "TOD", "gain" to "GAİN", "exxen" to "Exxen", "tabii" to "tabii", "puhu" to "puhutv",
   "hulu" to "Hulu", "paramount" to "Paramount+", "peacock" to "Peacock",
 )

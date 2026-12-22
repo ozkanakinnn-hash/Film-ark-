@@ -22,17 +22,21 @@ GENRES = {28: "action", 12: "adventure", 16: "animation", 35: "comedy", 80: "cri
 TV_KEYWORDS = {"horror": ("horror", "supernatural horror", "psychological horror", "zombie", "slasher", "haunted house"),
                "romance": ("romance", "love", "romantic comedy", "love triangle", "romantic drama"),
                "thriller": ("thriller", "psychological thriller", "suspense", "crime thriller", "serial killer")}
+# Mağaza yaş sınırı: açık cinsellik/uç şiddet içeren yapımlar alınmaz
+EXPLICIT_WORDS = {"softcore", "unsimulated sex", "sexploitation", "hentai", "pink film", "erotic movie", "erotic thriller film", "torture porn", "gore"}
+EXPLICIT_RATINGS = {"NC-17", "X"}
+EXPLICIT_IDS = {("movie", i) for i in (5879, 5336, 73861, 37169, 74998, 283445)}
 TV_EXCLUDED = {10763, 10764, 10766, 10767}  # haber, reality, pembe dizi, talk show
 PLATFORMS = {
     "Netflix": "netflix", "Netflix Standard with Ads": "netflix", "Netflix basic with Ads": "netflix",
     "Amazon Prime Video": "prime", "Amazon Prime Video with Ads": "prime", "Disney Plus": "disney",
-    "HBO Max": "hbo", "Max": "hbo", "BluTV": "hbo", "MUBI": "mubi", "Apple TV Plus": "apple", "Apple TV+": "apple", "Apple TV": "apple",
-    "TOD TV": "tod", "TOD": "tod", "Gain": "gain", "Exxen": "exxen", "Tabii": "tabii", "tabii": "tabii", "puhutv": "puhu", "PuhuTV": "puhu",
+    "HBO Max": "hbo", "Max": "hbo", "BluTV": "hbo", "MUBI": "mubi", "MUBI Amazon Channel": "mubi", "Apple TV Plus": "apple", "Apple TV+": "apple", "Apple TV": "apple",
+    "TV+": "tvplus", "Crunchyroll": "crunchyroll", "TOD TV": "tod", "TOD": "tod", "Gain": "gain", "Exxen": "exxen", "Tabii": "tabii", "tabii": "tabii", "puhutv": "puhu", "PuhuTV": "puhu",
     "Hulu": "hulu", "Paramount Plus": "paramount", "Paramount+ Essential": "paramount", "Paramount Plus Essential": "paramount",
     "Paramount Plus Premium": "paramount", "Peacock Premium": "peacock", "Peacock Premium Plus": "peacock",
 }
 # Türkiye'de abonelikle izlenen hizmetlerin adları (kimlikler API'den öğrenilir)
-TR_WANTED = {"netflix", "prime", "disney", "hbo", "mubi", "apple", "tod", "gain", "exxen", "tabii", "puhu"}
+TR_WANTED = {"netflix", "prime", "disney", "hbo", "mubi", "apple", "tod", "gain", "exxen", "tabii", "puhu", "tvplus", "crunchyroll"}
 
 UNKNOWN = {}
 _lock, _next = threading.Lock(), [0.0]
@@ -148,10 +152,15 @@ def trailer(videos, lang):
 
 
 def detail(kind, tid):
-    extra = "credits" if kind == "movie" else "keywords,aggregate_credits"
+    extra = "credits,keywords,release_dates" if kind == "movie" else "keywords,aggregate_credits"
     d = api(f"/{kind}/{tid}", language="tr-TR", include_video_language="tr,en,null",
             append_to_response=f"videos,watch/providers,translations,{extra}")
-    if not d.get("poster_path") or d.get("adult"):
+    if not d.get("poster_path") or d.get("adult") or (kind, tid) in EXPLICIT_IDS:
+        return None
+    kw = d.get("keywords") or {}
+    words = {k["name"].lower() for k in kw.get("results", kw.get("keywords", []))}
+    us = next((r["release_dates"] for r in (d.get("release_dates") or {}).get("results", []) if r["iso_3166_1"] == "US"), [])
+    if words & EXPLICIT_WORDS or any(r.get("certification") in EXPLICIT_RATINGS for r in us):
         return None
     en = next((t["data"] for t in d.get("translations", {}).get("translations", []) if t["iso_639_1"] == "en"), {})
     movie = kind == "movie"
@@ -159,7 +168,6 @@ def detail(kind, tid):
     over_tr, over_en = clean(d.get("overview")), clean(en.get("overview"))
     genres = list(dict.fromkeys(GENRES[g["id"]] for g in d.get("genres", []) if g["id"] in GENRES))
     if not movie:
-        words = {k["name"].lower() for k in (d.get("keywords") or {}).get("results", [])}
         for g in ("thriller", "romance", "horror"):
             if g not in genres and words & set(TV_KEYWORDS[g]):
                 genres.insert(0 if g == "horror" else min(1, len(genres)), g)

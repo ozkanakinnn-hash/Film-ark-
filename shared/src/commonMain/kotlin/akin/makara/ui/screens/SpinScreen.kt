@@ -33,6 +33,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -41,6 +42,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
@@ -91,7 +93,10 @@ fun SpinScreen() {
     }
   }
 
-  Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
+  BoxWithConstraints(Modifier.fillMaxSize()) { val tall = maxHeight
+  // Uzun ekranda cümle üstte, makara ortada, kaynaklar altta; kısa ekranda kayar
+  Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).heightIn(min = tall), Arrangement.SpaceBetween) {
+    Column {
     Row(Modifier.fillMaxWidth().padding(start = Gutter, end = 8.dp, top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
       Text("MAKARA", Modifier.weight(1f), style = type.section, color = c.accentText)
       IconAction(Icons.search, s.search, { app.open(Route.Search) }, Modifier.testTag("home_search"))
@@ -99,6 +104,7 @@ fun SpinScreen() {
     }
     if (app.source == Source.All) Sentence(app.user.filters) { sheet = it }
     else SourceHead()
+    }
 
     if (pool.isEmpty()) {
       Empty(s.poolEmptyTitle, s.poolEmptyBody, action = if (app.source == Source.All) s.resetFilters else s.sourceAll,
@@ -115,16 +121,18 @@ fun SpinScreen() {
           },
           onTick = { app.haptic(Haptic.TICK) },
           onStop = { app.haptic(Haptic.THUD); app.open(Route.Result(it.id, Via.REEL)) },
-          modifier = Modifier.padding(horizontal = 22.dp).widthIn(max = 400.dp).fillMaxWidth(),
+          modifier = Modifier.padding(horizontal = 16.dp).widthIn(max = 400.dp).fillMaxWidth(),
         )
       }
-      Row(Modifier.fillMaxWidth().padding(start = Gutter, end = 8.dp, top = 14.dp), verticalAlignment = Alignment.CenterVertically) {
+    }
+    Column(Modifier.padding(bottom = 18.dp)) {
+      if (pool.isNotEmpty()) Row(Modifier.fillMaxWidth().padding(start = Gutter, end = 8.dp, top = 14.dp), verticalAlignment = Alignment.CenterVertically) {
         Text(s.poolCount(pool.size), Modifier.weight(1f).testTag("pool_count"), style = type.small, color = c.muted)
         if (app.source == Source.All) TextAction(s.moreFilters + (app.user.filters.extraCount.takeIf { it > 0 }?.let { " ($it)" } ?: ""), { sheet = Sheet.MORE }, Modifier.testTag("more_filters"))
       }
+      Sources()
     }
-    Sources()
-    Spacer(Modifier.height(24.dp))
+  }
   }
 
   sheet?.let { which ->

@@ -78,7 +78,7 @@ fun DetailScreen(id: String, onOpen: (Title) -> Unit) {
         Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0f to c.bg.copy(alpha = 0.4f), 0.3f to c.bg.copy(alpha = 0f), 1f to c.bg)))
       }
       Row(Modifier.padding(horizontal = Gutter).offset(y = (-64).dp), Arrangement.spacedBy(16.dp), Alignment.Bottom) {
-        Poster(t, app.english, Modifier.width(116.dp).aspectRatio(2f / 3f).clip(Shape.frame))
+        Poster(t, app.english, Modifier.width(116.dp).aspectRatio(2f / 3f).clip(Shape.frame), named = false)
         Column(Modifier.weight(1f)) {
           Text(t.name(app.english), Modifier.semantics { heading() }, style = type.title, color = c.ink)
           t.original?.takeIf { it != t.name(app.english) }?.let { Text(it, style = type.small, color = c.muted) }

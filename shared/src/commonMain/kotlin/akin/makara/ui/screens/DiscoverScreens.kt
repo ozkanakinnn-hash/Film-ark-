@@ -18,6 +18,7 @@ import akin.makara.ui.parts.SectionHead
 import akin.makara.ui.parts.TitleRow
 import akin.makara.ui.parts.TopBar
 import akin.makara.ui.theme.Icons
+import akin.makara.ui.theme.DarkPalette
 import akin.makara.ui.theme.LocalPalette
 import akin.makara.ui.theme.LocalType
 import akin.makara.ui.theme.Shape
@@ -134,10 +135,10 @@ private fun Lead(t: Title, onOpen: (Title) -> Unit) {
   val app = LocalApp.current; val s = LocalStrings.current; val c = LocalPalette.current; val type = LocalType.current
   Box(Modifier.padding(horizontal = Gutter).fillMaxWidth().aspectRatio(16f / 10f).clip(Shape.panel).background(c.raised).clickable(role = Role.Button) { onOpen(t) }, Alignment.BottomStart) {
     AsyncImage(posterUrl(t.backdrop!!, 780), null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
-    Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0.35f to c.surface.copy(alpha = 0f), 1f to c.surface.copy(alpha = 0.96f))))
+    Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0.3f to DarkPalette.bg.copy(alpha = 0f), 0.75f to DarkPalette.bg.copy(alpha = 0.82f), 1f to DarkPalette.bg.copy(alpha = 0.95f))))
     Column(Modifier.padding(16.dp)) {
-      Text(t.name(app.english), style = type.title, color = c.ink, maxLines = 2, overflow = TextOverflow.Ellipsis)
-      Text(s.meta(t), style = type.small, color = c.ink)
+      Text(t.name(app.english), style = type.title, color = DarkPalette.ink, maxLines = 2, overflow = TextOverflow.Ellipsis)
+      Text(s.meta(t), style = type.small, color = DarkPalette.ink)
     }
   }
 }

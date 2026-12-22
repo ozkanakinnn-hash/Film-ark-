@@ -24,18 +24,25 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -54,15 +61,17 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 
-/** Afiş. Görsel gelene kadar (ya da çevrimdışıyken) yapımın adı yazılı kart görünür. */
+/** Afiş. Görsel gelene kadar (ya da çevrimdışıyken) yapımın adı, ad zaten yanında yazıyorsa ([named] = false) makara simgesi görünür. */
 @Composable
-fun Poster(t: Title, english: Boolean, modifier: Modifier = Modifier, width: Int = 342) {
+fun Poster(t: Title, english: Boolean, modifier: Modifier = Modifier, width: Int = 342, named: Boolean = width == 342) {
   val c = LocalPalette.current
   var loaded by remember(t.id) { mutableStateOf(false) }
   Box(modifier.background(c.raised), contentAlignment = Alignment.Center) {
-    if (!loaded) Text(t.name(english), Modifier.padding(8.dp), style = LocalType.current.name, color = c.muted, textAlign = TextAlign.Center, maxLines = 4, overflow = TextOverflow.Ellipsis)
+    if (!loaded && !named) Icon(Icons.reel, null, Modifier.fillMaxSize(0.36f).sizeIn(maxWidth = 72.dp, maxHeight = 72.dp), c.line)
+    else if (!loaded) Text(t.name(english), Modifier.padding(8.dp), style = LocalType.current.name, color = c.muted, textAlign = TextAlign.Center, maxLines = 4, overflow = TextOverflow.Ellipsis)
     t.poster?.let {
       AsyncImage(posterUrl(it, width), contentDescription = null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop, onSuccess = { loaded = true })
     }
@@ -116,14 +125,17 @@ fun QuietButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier
   val c = LocalPalette.current
   Surface(onClick, modifier.heightIn(min = 50.dp), enabled = enabled, shape = Shape.control, color = if (selected) c.raised else Color.Transparent,
     contentColor = tint ?: c.ink, border = BorderStroke(1.dp, c.line)) {
-    Row(Modifier.padding(horizontal = 16.dp, vertical = 10.dp), Arrangement.Center, Alignment.CenterVertically) { ButtonContent(text, icon) }
+    Row(Modifier.padding(horizontal = 12.dp, vertical = 10.dp), Arrangement.Center, Alignment.CenterVertically) { ButtonContent(text, icon) }
   }
 }
 
 @Composable
 private fun RowScope.ButtonContent(text: String, icon: ImageVector?) {
   if (icon != null) { Icon(icon, null, Modifier.size(20.dp)); Spacer(Modifier.width(9.dp)) }
-  Text(text, style = LocalType.current.bodyStrong, textAlign = TextAlign.Center)
+  // Uzun çeviri ya da büyük yazı ayarında sözcük bölünmesin: tek satıra sığana kadar küçülür
+  val style = LocalType.current.bodyStrong
+  BasicText(text, style = style.copy(color = LocalContentColor.current, textAlign = TextAlign.Center), maxLines = 1, softWrap = false,
+    autoSize = TextAutoSize.StepBased(minFontSize = 11.sp, maxFontSize = style.fontSize, stepSize = 0.5.sp))
 }
 
 @Composable
@@ -141,8 +153,11 @@ fun IconAction(icon: ImageVector, label: String, onClick: () -> Unit, modifier: 
 @Composable
 fun Choice(text: String, selected: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
   val c = LocalPalette.current
+  // Yana kayan şeritte seçilen düğme görünür alana gelir
+  val view = remember { BringIntoViewRequester() }
+  LaunchedEffect(selected) { if (selected) view.bringIntoView() }
   Row(
-    modifier.heightIn(min = 44.dp).clip(Shape.control).background(if (selected) c.lamp else c.raised)
+    modifier.bringIntoViewRequester(view).heightIn(min = 44.dp).clip(Shape.control).background(if (selected) c.lamp else c.raised)
       .selectable(selected, role = Role.Checkbox, onClick = onClick).padding(horizontal = 16.dp, vertical = 10.dp),
     Arrangement.Center, Alignment.CenterVertically,
   ) { Text(text, style = LocalType.current.bodyStrong, color = if (selected) c.onLamp else c.ink, textAlign = TextAlign.Center) }

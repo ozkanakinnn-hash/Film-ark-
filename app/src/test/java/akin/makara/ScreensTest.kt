@@ -22,6 +22,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
+import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -37,6 +38,8 @@ class ScreensTest {
   @get:Rule val rule = createAndroidComposeRule<ComponentActivity>()
   private val platform = FakePlatform()
   private lateinit var app: AppState
+
+  @Before fun resources() = initResources()
 
   private fun launch(user: UserState = UserState(settings = Settings(onboarded = true, language = "tr", dark = true, reduceMotion = true))) {
     app = appState(platform, user)
@@ -133,6 +136,11 @@ class ScreensTest {
     rule.onNodeWithTag("backup").performScrollTo().performClick(); assertNotNull(platform.exported)
     platform.toImport = "bozuk"; rule.onNodeWithTag("restore").performScrollTo().performClick(); rule.waitForIdle()
     rule.onNodeWithText("This isn't a Makara backup. Choose another file.").assertIsDisplayed()
+  }
+
+  @Test fun `paketin içindeki katalog okunabilir`() {
+    val text = kotlinx.coroutines.runBlocking { akin.makara.resources.Res.readBytes("files/catalog.json").decodeToString() }
+    assertTrue(text.startsWith("{\"format\": \"makara-catalog\""))
   }
 
   @Test fun `geri tuşu sırayla kapatır, kökte sisteme bırakır`() {
