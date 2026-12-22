@@ -39,5 +39,5 @@ KEYSTORE_PATH=… STORE_PASSWORD=… KEY_PASSWORD=… ./gradlew :app:bundleClean
 
 ## Yayın
 - Play metni `store/play/magaza-metni.md`, App Store metni `iosApp/magaza/metin.json`, web sayfaları `store/web` (yayın yeri Butcee deposu `gh-pages` dalı, `makara/` klasörü; göndermek için kullanıcı izni gerekir).
-- iPhone: `ios-magaza.yml` (durum | kimlik | magaza) ve `ios-release.yml` (imzalı yükleme). İkisi de incelemeye göndermez.
+- iPhone: `ios-magaza.yml` (durum | kimlik | magaza) ve `ios-release.yml` (imzalı yükleme). İkisi de incelemeye göndermez; gönderen tek betik `asc_gonder.py` (yalnızca kullanıcı açıkça isteyince, Butcee deposundaki `makara-ios.yml` ile).
 - Anahtar deposu, şifre, `.p8` depoya girmez.
