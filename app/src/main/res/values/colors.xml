@@ -1,5 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <!-- Neon Sinema zemin rengi (açılış ekranı). Uygulama içi renkler: ui/theme/Color.kt (NeonBrand) -->
-    <color name="neon_noir">#FF09090D</color>
-</resources>
