@@ -8,6 +8,11 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.layout.Box
+import androidx.compose.ui.ExperimentalComposeUiApi
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -20,6 +25,7 @@ class MakaraApplication : Application() {
   val state by lazy { createAppState(platform, ads, http, CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)).also { it.load() } }
 }
 
+@OptIn(ExperimentalComposeUiApi::class)
 class MainActivity : ComponentActivity() {
   private val host get() = application as MakaraApplication
 
@@ -28,7 +34,8 @@ class MainActivity : ComponentActivity() {
     super.onCreate(savedInstanceState)
     host.platform.attach(this)
     AdHost.activity = this
-    setContent { MakaraRoot(host.state, host.ads, host.http) }
+    // Etiketler resource-id olarak görünür: emülatör denemesi ve Play'in otomatik testi ekranı tanır
+    setContent { Box(Modifier.semantics { testTagsAsResourceId = true }) { MakaraRoot(host.state, host.ads, host.http) } }
   }
 
   override fun onDestroy() {
