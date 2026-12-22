@@ -1,86 +1,25 @@
-# Gizlilik Politikası — Ne İzlesek?
+# Makara gizlilik politikası
 
-_Son güncelleme: 15 Kasım 2026_
+Son güncelleme: 22 Aralık 2026. Android ve iPhone sürümleri için geçerlidir.
 
-**Ne İzlesek?** ücretsiz, reklamsız ve ticari amaç taşımayan bir Android uygulamasıdır.
-Bu politika, uygulamanın hangi verileri nasıl işlediğini açıklar.
+- Hesap yoktur; ad, e-posta, telefon ya da konum istenmez.
+- Kişisel veri toplanmaz, satılmaz, paylaşılmaz. Reklam, analiz ve takip kodu yoktur.
 
-## Özet
-- Hesap açmanız istenmez; adınız, e-postanız ya da telefon numaranız sorulmaz.
-- Kişisel veri **toplamıyoruz**, sunuculara **göndermiyoruz** ve kimseyle **paylaşmıyoruz**.
-- Uygulamada reklam, analiz (analytics) ya da takip SDK'sı **yoktur**.
+**Telefonda duranlar:** sevdiğin türler, izleneceklerin, izlediklerin, yıldızların, notların, kararların, listelerin ve ayarların. Uygulamayı silince silinir. Android'in otomatik bulut yedeklemesi bu uygulama için kapalıdır. iPhone'da cihaz yedeğin (iCloud ya da bilgisayar) uygulama verilerini de içerebilir; bunu iPhone ayarlarından yönetirsin. "Yedek al" düğmesi verilerini senin seçtiğin yere dosya olarak kaydeder.
 
-## Cihazınızda saklanan bilgiler
-Aşağıdaki bilgiler yalnızca telefonunuzda (uygulamanın yerel veritabanında) tutulur ve uygulamayı
-sildiğinizde silinir:
-- İzlediğiniz, favorilediğiniz ve notladığınız filmler,
-- Geçmiş çark kararları ve istatistikler,
-- Oluşturduğunuz özel çark listeleri,
-- Tema tercihi ve günlük öneri durumu.
+**İnternet bağlantıları:**
+- Afişler ve görseller TMDB'den gelir (`image.tmdb.org`).
+- Güncel katalog dosyası en fazla 12 saatte bir GitHub'dan denetlenir (`raw.githubusercontent.com`).
+- Her internet bağlantısında olduğu gibi bu hizmetler IP adresini görebilir. Uygulama onlara ne izlediğini, ne aradığını ya da başka bir kişisel bilgi göndermez.
+- Fragman düğmesi YouTube'u açar; orada YouTube'un gizlilik politikası geçerlidir.
+- Paylaşım yalnızca sen "Paylaş" dediğinde, senin seçtiğin uygulamayla yapılır.
 
-**Yedekleme:** Uygulama verileri Google Drive'a otomatik yedeklenmez ve yeni telefona otomatik aktarılmaz
-(Android otomatik yedeklemesi kapalıdır). Verilerinizi taşımak isterseniz Profil ekranındaki "Yedekle"
-düğmesiyle **kendi seçtiğiniz** bir dosyaya kaydedip yeni telefonda "Geri Yükle" ile açabilirsiniz.
-Bu dosya bizim sunucularımıza gönderilmez.
+**İzinler:** internet ve titreşim.
 
-## İnternet bağlantısı
-- **Film afişleri** TMDB'nin görsel sunucusundan (`image.tmdb.org`) yüklenir. Her internet isteğinde
-  olduğu gibi IP adresiniz bu sunucu tarafından görülebilir. Uygulama TMDB'ye kişisel bilgi göndermez.
-- **Katalog güncellemesi:** Uygulama haftada en fazla bir kez, güncel film ve dizi listesini (herkese açık bir
-  JSON dosyası) GitHub'dan (`raw.githubusercontent.com`) indirir. Bu istekte sizinle ilgili hiçbir bilgi
-  gönderilmez; GitHub, her internet isteğinde olduğu gibi IP adresinizi görebilir. İndirme başarısız olursa
-  uygulamanın içindeki katalog kullanılır.
-- **Fragmanlar** yalnızca "Fragmanı izle" düğmesine dokunduğunuzda, uygulama içindeki bir pencerede
-  YouTube'un resmi gömülü oynatıcısıyla (gizlilik dostu `youtube-nocookie.com`) oynatılır; isterseniz
-  "YouTube'da Aç" ile YouTube'a geçebilirsiniz. Bu durumda YouTube'un kendi gizlilik politikası geçerlidir.
-- **Paylaşım** yalnızca siz "Paylaş" düğmesine dokunduğunuzda, seçtiğiniz uygulama üzerinden yapılır.
+**Çocuklar:** uygulama çocuklara yönelik değildir ve kimseden bilerek veri toplamaz.
 
-## Çökme raporları
-Uygulama beklenmedik şekilde kapanırsa hata ayrıntısı (hata izi, uygulama sürümü, telefon modeli ve Android
-sürümü) yalnızca telefonunuzda saklanır. Bir sonraki açılışta size gösterilir; **siz "Raporu Paylaş"
-demedikçe hiçbir yere gönderilmez**. "Kapat" derseniz silinir. Rapor kişisel bilgi içermez.
+**Değişiklik:** ileride reklam eklenirse bu sayfa ve mağaza bildirimleri önceden güncellenir, gerekli yerlerde onay istenir.
 
-## İzinler
-- **İnternet:** afişleri yüklemek için.
-- **Titreşim:** çark dönerken dokunsal geri bildirim için.
-- İvmeölçer (telefonu sallayarak çevirme) özel izin gerektirmez; veriler kaydedilmez.
+**İletişim:** https://github.com/ozkanakinnn-hash/Film-ark-/issues
 
-## Çocuklar
-Uygulama çocuklardan bilerek veri toplamaz.
-
-## Veri kaynakları
-Film bilgileri ve afişleri [TMDB](https://www.themoviedb.org/)'den alınır. Bu ürün TMDB API'sini kullanır
-ancak TMDB tarafından onaylanmamış veya sertifikalandırılmamıştır. Platform bilgileri JustWatch
-tarafından sağlanır.
-
-## Ticari markalar
-Uygulamada anılan Netflix, Prime Video, Disney+, HBO Max, Mubi, Gain, TOD ve Apple TV+ ilgili sahiplerinin
-ticari markalarıdır. Bu adlar yalnızca bir filmin hangi platformda olduğunu belirtmek için yazıyla kullanılır;
-logoları kullanılmaz. Ne İzlesek? bu hizmetlerle bağlantılı değildir ve onlar tarafından onaylanmamıştır.
-
-## Değişiklikler
-Uygulamaya reklam ya da yeni bir özellik eklenirse bu politika güncellenir ve güncelleme tarihi değişir.
-
----
-
-# Privacy Policy — Ne İzlesek? (English)
-
-**Ne İzlesek?** is a free, ad-free, non-commercial Android app.
-
-- No account is required; we do not ask for your name, email or phone number.
-- We do **not** collect personal data, send it to servers, or share it with anyone.
-- The app contains **no** advertising, analytics or tracking SDKs.
-- Watched/favorite movies, decision history, custom lists and settings are stored **only on your device**
-  and are deleted when you uninstall the app. Android auto-backup is disabled; you can export a backup file
-  yourself from the Profile screen.
-- Once a week at most, the app downloads the public film/series catalog JSON from GitHub
-  (`raw.githubusercontent.com`); no personal data is sent.
-- Movie posters are loaded from TMDB's image server (`image.tmdb.org`), which can see your IP address like
-  any web request. Trailers play in an in-app window with YouTube's official embedded player
-  (`youtube-nocookie.com`) only when you tap the trailer button (YouTube's privacy policy applies). Sharing happens only when you tap "Share", through the app you choose.
-- Crash reports (stack trace, app version, phone model, Android version) are stored only on your device and
-  are sent nowhere unless you tap "Share report"; they contain no personal data.
-- Permissions: Internet (posters), Vibrate (haptic feedback).
-
-This product uses the TMDB API but is not endorsed or certified by TMDB. Streaming availability data is
-provided by JustWatch.
+Bu ürün TMDB API'sini kullanır ancak TMDB tarafından onaylanmamış veya sertifikalandırılmamıştır. Platform bilgisi JustWatch'tan gelir.

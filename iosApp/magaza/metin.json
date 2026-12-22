@@ -1,0 +1,24 @@
+{
+ "tr": {
+  "name": "Makara: Ne İzlesek?",
+  "subtitle": "Film ve dizi seçici",
+  "privacyPolicyUrl": "https://ozkanakinnn-hash.github.io/Butcee/makara/gizlilik.html",
+  "supportUrl": "https://ozkanakinnn-hash.github.io/Butcee/makara/support.html",
+  "marketingUrl": "https://ozkanakinnn-hash.github.io/Butcee/makara/",
+  "keywords": "film,dizi,öneri,izlenecek,çark,rastgele,seç,sinema,liste,fragman,vizyon,karar,puan,takip",
+  "promotionalText": "Cümleyi doldur, makarayı çevir, bu akşamın filmi belli olsun.",
+  "description": "Ne izlesek diye bir saat aramak yok. Makara, bu akşamın filmini ya da dizisini senin yerine seçer.\n\nCÜMLEYİ DOLDUR\n\"Bu akşam film izleyelim. Canım komik bir şey istiyor. En çok 2 saat vaktim var.\" Sözcüklere dokun, değiştir; makara yalnızca sana uyanları taşısın.\n\nMAKARAYI ÇEVİR\n3.700'den fazla film ve dizi arasından biri çıkar. Beğenmedin mi? Bir kez veto hakkın var. Sonra patlamış mısırı hazırla.\n\nBİRLİKTE KARAR VERİN\nDüello: sekiz aday, üç tur, bir şampiyon.\nEşleşme: tek telefon, iki kişi. Sırayla beğenin, ikinizin de istediği ortaya çıksın.\n\nKEŞFET\nHaftanın konuşulanları, vizyondakiler, yakında gelecekler ve hangi yapımın hangi platformda olduğu. Katalog haftada iki kez yenilenir.\n\nDEFTERİNİ TUT\nİzlenecekler, izlediklerin, yıldızların, notların, kendi listelerin ve özetin. Kararını afişli bir kartla paylaş.\n\nSENDE KALIR\nHesap yok, reklam yok, takip yok. Verilerin telefonunda durur, istersen yedeğini alırsın.\n\nTürkçe ve İngilizce. Açık ve koyu görünüm.\n\nBu ürün TMDB API'sini kullanır ancak TMDB tarafından onaylanmamış veya sertifikalandırılmamıştır. Platform bilgisi JustWatch'tan alınır."
+ },
+ "en-US": {
+  "name": "Makara: What to Watch",
+  "subtitle": "Movie and series picker",
+  "privacyPolicyUrl": "https://ozkanakinnn-hash.github.io/Butcee/makara/privacy-policy.html",
+  "supportUrl": "https://ozkanakinnn-hash.github.io/Butcee/makara/support.html",
+  "marketingUrl": "https://ozkanakinnn-hash.github.io/Butcee/makara/",
+  "keywords": "movie,film,series,tv,show,random,picker,wheel,spin,watchlist,recommend,trailer,cinema,decide,couple",
+  "promotionalText": "Fill in the sentence, spin the reel, press play.",
+  "description": "Stop scrolling for an hour. Makara picks tonight's movie or series for you.\n\nFILL IN THE SENTENCE\n\"Tonight let's watch a movie. I'm in the mood for something funny. I have 2 hours at most.\" Tap a word to change it and the reel only carries what fits.\n\nSPIN THE REEL\nOne title comes up out of more than 3,700 movies and series. Not feeling it? You get one veto. Then make the popcorn.\n\nDECIDE TOGETHER\nDuel: eight contenders, three rounds, one champion.\nMatch: one phone, two people. Take turns picking and see what you both want to watch.\n\nDISCOVER\nThis week's most talked about titles, what's in cinemas, what's coming soon and where each title streams. The catalogue is refreshed twice a week.\n\nKEEP A JOURNAL\nWatchlist, watched titles, stars, notes, your own lists and a summary. Share your pick as a poster card.\n\nYOURS ALONE\nNo account, no ads, no tracking. Your data stays on your phone, and you can back it up whenever you like.\n\nEnglish and Turkish. Light and dark.\n\nThis product uses the TMDB API but is not endorsed or certified by TMDB. Streaming availability is provided by JustWatch."
+ },
+ "copyright": "2026 akin ai",
+ "reviewNotes": "Makara helps people decide what to watch. No account or sign-in is needed. This version contains no ads, no in-app purchases and no analytics.\n\nHow to test:\n1. Complete or skip the three short welcome steps.\n2. On the Makara tab tap any underlined word to change the filter, then tap the SPIN button in the middle of the reel.\n3. On the result screen tap \"We're watching this\" or use the single veto.\n4. Together tab: Duel and Match (two people share one phone).\n5. Journal tab: watchlist, watched titles, decisions, lists and summary.\n\nMovie and series information and images come from The Movie Database (TMDB) API, used with the required attribution (Settings, About). Streaming availability is provided by JustWatch. The app does not stream or download any video; trailers open in YouTube. The language can be changed in Settings."
+}
