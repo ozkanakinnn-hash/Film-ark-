@@ -1,6 +1,6 @@
 import XCTest
 
-/// Gerçek iOS derlemesinde baştan sona akış: karşılama, makarayı çevirme, karar, sekmeler, ayarlar.
+/// Gerçek iOS derlemesinde baştan sona akış: karşılama, makarayı çevirme, karar, sekmeler.
 final class FlowTests: XCTestCase {
   private let app = XCUIApplication()
 
@@ -31,6 +31,7 @@ final class FlowTests: XCTestCase {
     find("result_accept").tap()
     find("result_close").tap()
     find("tab_discover").tap()
+    _ = find("open_search")
     shot("4-kesfet")
     find("tab_together").tap()
     find("mode_duel").tap()
