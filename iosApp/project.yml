@@ -1,0 +1,63 @@
+# Makara — iPhone uygulaması. Xcode projesi bu dosyadan üretilir:
+#   brew install xcodegen && cd iosApp && xcodegen generate
+# Uygulamanın tamamı ortak Kotlin modülündedir (shared); burada yalnızca giriş noktası vardır.
+# Reklamlı sürüm: xcodegen generate --spec project.ads.yml (bkz. docs/REKLAM.md)
+name: Makara
+options:
+  deploymentTarget: { iOS: "15.0" }
+  createIntermediateGroups: true
+settings:
+  base:
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    VERSIONING_SYSTEM: apple-generic
+targets:
+  Makara:
+    type: application
+    platform: iOS
+    sources: [iosApp]
+    info:
+      path: iosApp/Info.plist
+      properties:
+        CFBundleDisplayName: Makara
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleDevelopmentRegion: tr
+        CFBundleLocalizations: [tr, en]
+        UILaunchScreen: { UIColorName: LaunchBackground }
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIRequiresFullScreen: true
+        CADisableMinimumFrameDurationOnPhone: true
+        ITSAppUsesNonExemptEncryption: false
+        AppStoreID: ""   # App Store kaydı açılınca uygulamanın sayısal kimliği
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: akin.ai5
+        PRODUCT_NAME: Makara
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        SWIFT_VERSION: "5.0"
+        ENABLE_USER_SCRIPT_SANDBOXING: NO
+        FRAMEWORK_SEARCH_PATHS: ["$(inherited)", "$(SRCROOT)/../shared/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)"]
+        OTHER_LDFLAGS: ["$(inherited)", "-framework", "Shared"]
+        CODE_SIGN_STYLE: Automatic
+    preBuildScripts:
+      - name: Kotlin ortak modülünü derle
+        basedOnDependencyAnalysis: false
+        script: |
+          cd "$SRCROOT/.."
+          ./gradlew :shared:embedAndSignAppleFrameworkForXcode
+  MakaraUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [MakaraUITests]
+    dependencies: [{ target: Makara }]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: akin.ai5.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        SWIFT_VERSION: "5.0"
+schemes:
+  Makara:
+    build: { targets: { Makara: all, MakaraUITests: [test] } }
+    test: { targets: [MakaraUITests] }

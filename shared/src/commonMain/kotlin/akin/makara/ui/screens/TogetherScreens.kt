@@ -152,7 +152,7 @@ private fun newDuel(app: AppState): Bracket? {
 private fun Contender(t: Title, modifier: Modifier, onClick: () -> Unit) {
   val app = LocalApp.current; val s = LocalStrings.current; val c = LocalPalette.current; val type = LocalType.current
   Row(modifier.fillMaxWidth().clip(Shape.frame).background(c.raised).clickable(role = Role.Button, onClick = onClick), verticalAlignment = Alignment.CenterVertically) {
-    Poster(t, app.english, Modifier.fillMaxHeight().aspectRatio(2f / 3f, matchHeightConstraintsFirst = true), 500)
+    Poster(t, app.english, Modifier.fillMaxHeight().weight(1.15f), 500)
     Column(Modifier.weight(1f).padding(12.dp)) {
       Text(t.name(app.english), style = type.section, color = c.ink, maxLines = 4, overflow = TextOverflow.Ellipsis)
       Text(s.meta(t), Modifier.padding(top = 4.dp), style = type.small, color = c.muted, maxLines = 4, overflow = TextOverflow.Ellipsis)
