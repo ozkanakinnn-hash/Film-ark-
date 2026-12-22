@@ -18,6 +18,10 @@ GENRES = {28: "action", 12: "adventure", 16: "animation", 35: "comedy", 80: "cri
           10751: "family", 14: "fantasy", 36: "history", 27: "horror", 10402: "music", 9648: "mystery", 10749: "romance",
           878: "scifi", 53: "thriller", 10752: "war", 37: "western",
           10759: "action", 10762: "family", 10765: "scifi", 10768: "war"}
+# TMDB'de dizilerin korku/romantik/gerilim türü yoktur; anahtar kelimeden çıkarılır
+TV_KEYWORDS = {"horror": ("horror", "supernatural horror", "psychological horror", "zombie", "slasher", "haunted house"),
+               "romance": ("romance", "love", "romantic comedy", "love triangle", "romantic drama"),
+               "thriller": ("thriller", "psychological thriller", "suspense", "crime thriller", "serial killer")}
 TV_EXCLUDED = {10763, 10764, 10766, 10767}  # haber, reality, pembe dizi, talk show
 PLATFORMS = {
     "Netflix": "netflix", "Netflix Standard with Ads": "netflix", "Netflix basic with Ads": "netflix",
@@ -30,6 +34,7 @@ PLATFORMS = {
 # Türkiye'de abonelikle izlenen hizmetlerin adları (kimlikler API'den öğrenilir)
 TR_WANTED = {"netflix", "prime", "disney", "hbo", "mubi", "apple", "tod", "gain", "exxen", "tabii", "puhu"}
 
+UNKNOWN = {}
 _lock, _next = threading.Lock(), [0.0]
 
 
@@ -88,6 +93,11 @@ def queries(kind):
     date = "primary_release_date" if kind == "movie" else "first_air_date"
     low, mid, tr_min = (300, 1200, 40) if kind == "movie" else (120, 400, 12)
     q = []
+    if kind == "tv":
+        for word in ("horror", "romance", "thriller"):
+            kw = next((k["id"] for k in api("/search/keyword", query=word).get("results", []) if k["name"] == word), None)
+            if kw:
+                q.append((8, {"with_keywords": kw, "sort_by": "vote_count.desc", "vote_count.gte": low // 2}))
     for key, ids in provider_ids(kind).items():
         for sort, votes in (("popularity.desc", low // 3), ("vote_average.desc", low)):
             q.append((8, dict(watch_region="TR", with_watch_providers="|".join(ids), sort_by=sort,
@@ -138,7 +148,7 @@ def trailer(videos, lang):
 
 
 def detail(kind, tid):
-    extra = "release_dates,credits" if kind == "movie" else "content_ratings,aggregate_credits"
+    extra = "credits" if kind == "movie" else "keywords,aggregate_credits"
     d = api(f"/{kind}/{tid}", language="tr-TR", include_video_language="tr,en,null",
             append_to_response=f"videos,watch/providers,translations,{extra}")
     if not d.get("poster_path") or d.get("adult"):
@@ -148,6 +158,11 @@ def detail(kind, tid):
     date = d.get("release_date" if movie else "first_air_date") or ""
     over_tr, over_en = clean(d.get("overview")), clean(en.get("overview"))
     genres = list(dict.fromkeys(GENRES[g["id"]] for g in d.get("genres", []) if g["id"] in GENRES))
+    if not movie:
+        words = {k["name"].lower() for k in (d.get("keywords") or {}).get("results", [])}
+        for g in ("thriller", "romance", "horror"):
+            if g not in genres and words & set(TV_KEYWORDS[g]):
+                genres.insert(0 if g == "horror" else min(1, len(genres)), g)
     title = d.get("title" if movie else "name")
     if not (title and over_tr and genres and len(date) >= 4):
         return None
@@ -161,6 +176,10 @@ def detail(kind, tid):
     platforms = {}
     for region in ("TR", "US"):
         names = [PLATFORMS.get(p["provider_name"]) for p in (d.get("watch/providers", {}).get("results", {}).get(region, {}).get("flatrate") or [])]
+        if region == "TR":
+            for p in d.get("watch/providers", {}).get("results", {}).get("TR", {}).get("flatrate") or []:
+                if p["provider_name"] not in PLATFORMS:
+                    UNKNOWN[p["provider_name"]] = UNKNOWN.get(p["provider_name"], 0) + 1
         names = list(dict.fromkeys(n for n in names if n))
         if names:
             platforms[region] = names
@@ -241,6 +260,7 @@ def main():
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w", encoding="utf-8") as f:
         f.write(text)
+    print("Eşlenmeyen TR platformları:", sorted(UNKNOWN.items(), key=lambda x: -x[1])[:15])
     print("TOPLAM", len(rows), "yapım,", len(text.encode()) // 1024, "KB,", {k: len(v) for k, v in s.items()})
 
 
