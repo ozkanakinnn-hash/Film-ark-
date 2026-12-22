@@ -13,7 +13,8 @@
 ```bash
 ./gradlew :app:testCleanDebugUnitTest :app:lintCleanDebug
 ./gradlew :app:compileAdsDebugKotlin :shared:compileKotlinIosArm64
-SHOTS=/tmp/shots SHOT_LANG=tr ./gradlew :app:testCleanDebugUnitTest --tests '*ShotsTest'   # ekran görüntüleri
+SHOTS=/tmp/shots SHOT_LANG=tr ./gradlew :app:testCleanDebugUnitTest --rerun --tests '*ShotsTest'   # ekran görüntüleri (--rerun şart, yoksa önbellekten gelir)
+python3 tools/store_shots.py /tmp/shots                                                 # mağaza görselleri
 KEYSTORE_PATH=… STORE_PASSWORD=… KEY_PASSWORD=… ./gradlew :app:bundleCleanRelease          # imzalı AAB
 ```
 - Gradle daemon'u UTF-8 olmadan başlamışsa "Failed to create MD5 hash" hatası çıkar: `./gradlew --stop`, LC_ALL ver, `app/build/intermediates/built_in_kotlinc/cleanDebugUnitTest` klasörünü sil.

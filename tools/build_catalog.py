@@ -153,8 +153,8 @@ def trailer(videos, lang):
 
 def detail(kind, tid):
     extra = "credits,keywords,release_dates" if kind == "movie" else "keywords,aggregate_credits"
-    d = api(f"/{kind}/{tid}", language="tr-TR", include_video_language="tr,en,null",
-            append_to_response=f"videos,watch/providers,translations,{extra}")
+    d = api(f"/{kind}/{tid}", language="tr-TR", include_video_language="tr,en,null", include_image_language="en",
+            append_to_response=f"images,videos,watch/providers,translations,{extra}")
     if not d.get("poster_path") or d.get("adult") or (kind, tid) in EXPLICIT_IDS:
         return None
     kw = d.get("keywords") or {}
@@ -199,12 +199,15 @@ def detail(kind, tid):
     vids = d.get("videos", {}).get("results", [])
     t_tr, t_en = trailer(vids, "tr"), trailer(vids, "en")
     title_en = en.get("title" if movie else "name") or (d.get("original_title" if movie else "original_name") if d.get("original_language") == "en" else None) or title
+    # İngilizce arayüzde Türkçe başlıklı afiş görünmesin
+    en_posters = sorted((d.get("images") or {}).get("posters", []), key=lambda p: (-(p.get("vote_count") or 0), -(p.get("vote_average") or 0)))
+    poster_en = next((p["file_path"] for p in en_posters if p.get("iso_639_1") == "en"), None)
     item = {
         "id": f"{'t' if movie else 'tv'}{d['id']}", "title": title, "titleEn": title_en if title_en != title else None,
         "original": d.get("original_title" if movie else "original_name"), "lang": d.get("original_language"),
         "date": date, "mins": mins or None, "rating": round(d.get("vote_average") or 0, 1), "votes": d.get("vote_count") or 0,
         "genres": genres[:4], "platforms": platforms or None, "about": over_tr, "aboutEn": over_en or None,
-        "poster": d["poster_path"], "backdrop": d.get("backdrop_path"), "trailer": t_tr, "trailerEn": t_en if t_en != t_tr else None,
+        "poster": d["poster_path"], "posterEn": poster_en if poster_en != d["poster_path"] else None, "backdrop": d.get("backdrop_path"), "trailer": t_tr, "trailerEn": t_en if t_en != t_tr else None,
         "cast": [c["name"] for c in cast[:5]] or None, "makers": makers or None,
         "seasons": None if movie else d.get("number_of_seasons"), "episodes": None if movie else d.get("number_of_episodes"),
     }

@@ -20,6 +20,7 @@ data class Title(
   val about: String = "",
   val aboutEn: String? = null,
   val poster: String? = null,
+  val posterEn: String? = null,
   val backdrop: String? = null,
   val trailer: String? = null,
   val trailerEn: String? = null,
@@ -34,6 +35,7 @@ data class Title(
   fun name(english: Boolean) = if (english) titleEn ?: title else title
   fun about(english: Boolean) = if (english) aboutEn ?: about else about
   fun trailerKey(english: Boolean) = if (english) trailerEn ?: trailer else trailer ?: trailerEn
+  fun poster(english: Boolean) = if (english) posterEn ?: poster else poster
   fun platformsIn(region: String) = platforms[region].orEmpty()
   /** 10 oydan az puan yanıltıcıdır, gösterilmez. */
   val shownRating: Double? get() = rating.takeIf { votes >= 10 && it > 0 }
@@ -79,7 +81,7 @@ class Catalog(val file: CatalogFile, val today: String) {
       f.format == "makara-catalog" && f.version == 2 && f.items.size >= 500 &&
         f.items.all { t ->
           ID.matches(t.id) && t.title.isNotBlank() &&
-            (t.poster == null || IMAGE.matches(t.poster)) && (t.backdrop == null || IMAGE.matches(t.backdrop)) &&
+            listOfNotNull(t.poster, t.posterEn).all(IMAGE::matches) && (t.backdrop == null || IMAGE.matches(t.backdrop)) &&
             (t.trailer == null || TRAILER.matches(t.trailer)) && (t.trailerEn == null || TRAILER.matches(t.trailerEn))
         }
   }

@@ -68,11 +68,11 @@ import coil3.compose.AsyncImage
 @Composable
 fun Poster(t: Title, english: Boolean, modifier: Modifier = Modifier, width: Int = 342, named: Boolean = width == 342) {
   val c = LocalPalette.current
-  var loaded by remember(t.id) { mutableStateOf(false) }
+  var loaded by remember(t.id, english) { mutableStateOf(false) }
   Box(modifier.background(c.raised), contentAlignment = Alignment.Center) {
     if (!loaded && !named) Icon(Icons.reel, null, Modifier.fillMaxSize(0.36f).sizeIn(maxWidth = 72.dp, maxHeight = 72.dp), c.line)
     else if (!loaded) Text(t.name(english), Modifier.padding(8.dp), style = LocalType.current.name, color = c.muted, textAlign = TextAlign.Center, maxLines = 4, overflow = TextOverflow.Ellipsis)
-    t.poster?.let {
+    t.poster(english)?.let {
       AsyncImage(posterUrl(it, width), contentDescription = null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop, onSuccess = { loaded = true })
     }
   }
